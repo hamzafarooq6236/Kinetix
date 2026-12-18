@@ -1,0 +1,689 @@
+{
+  "date": "26 October 2026",
+  "scope": "Local UI artifact checks only; not implemented-system ACL, integration, NFR or empirical usability testing.",
+  "captures": 66,
+  "successfulCaptures": 66,
+  "distinctScreens": 22,
+  "stateRenders": 112,
+  "responsiveChecks": 88,
+  "uncontainedHorizontalOverflow": [],
+  "fieldCount": 130,
+  "missingFields": [],
+  "interactionChecks": [
+    {
+      "label": "Public role choices omit Admin",
+      "pass": true
+    },
+    {
+      "label": "Unchecked contract acknowledgment does not open workspace",
+      "pass": true
+    },
+    {
+      "label": "Client acknowledgment alone waits for Freelancer",
+      "pass": true
+    },
+    {
+      "label": "Selected Freelancer can complete the same-version acknowledgment",
+      "pass": true
+    },
+    {
+      "label": "Missing QA output cannot be accepted",
+      "pass": true
+    },
+    {
+      "label": "Override needs a reason and confirmation",
+      "pass": true
+    },
+    {
+      "label": "Override records Approved rather than Paid",
+      "pass": true
+    },
+    {
+      "label": "Client acceptance does not clear a project hold",
+      "pass": true
+    },
+    {
+      "label": "One-credit origin survives pending proposal state",
+      "pass": true
+    },
+    {
+      "label": "Pending proposals remain invisible",
+      "pass": true
+    },
+    {
+      "label": "Admin cannot publish a missing required score",
+      "pass": true
+    },
+    {
+      "label": "Admin has no marketplace role switcher",
+      "pass": true
+    },
+    {
+      "label": "Partial settlement net is Rs 3,680",
+      "pass": true
+    },
+    {
+      "label": "Partial settlement refund is Rs 6,480",
+      "pass": true
+    },
+    {
+      "label": "Partial settlement fees are Rs 640",
+      "pass": true
+    },
+    {
+      "label": "Full refund returns original funding",
+      "pass": true
+    },
+    {
+      "label": "Another open concern prevents unfreeze",
+      "pass": true
+    },
+    {
+      "label": "Explicit unfreeze becomes available after all concerns resolve",
+      "pass": true
+    },
+    {
+      "label": "Token ceiling never bypasses mandatory checks",
+      "pass": true
+    },
+    {
+      "label": "Client navigation preserves the project party",
+      "pass": true
+    },
+    {
+      "label": "Client task view does not offer Freelancer start-work control",
+      "pass": true
+    },
+    {
+      "label": "Freelancer cannot see other applicants in own offer view",
+      "pass": true
+    },
+    {
+      "label": "Freelancer cannot select itself for contract award",
+      "pass": true
+    },
+    {
+      "label": "Ordinary acceptance preserves original Pass 92",
+      "pass": true
+    },
+    {
+      "label": "Ordinary acceptance retains its actual basis",
+      "pass": true
+    },
+    {
+      "label": "Held ordinary acceptance preserves QA and basis",
+      "pass": true
+    },
+    {
+      "label": "Entering override retains low-confidence result",
+      "pass": true
+    },
+    {
+      "label": "Uncertain-result override preserves original Pass 92 and confidence",
+      "pass": true
+    },
+    {
+      "label": "QA override preserves its entered reason",
+      "pass": true
+    },
+    {
+      "label": "Held override preserves original result and basis",
+      "pass": true
+    },
+    {
+      "label": "Recorded financial disposition controls are locked",
+      "pass": true
+    },
+    {
+      "label": "Recorded allocation ignores attempted preview recalculation",
+      "pass": true
+    },
+    {
+      "label": "Recorded settlement reason remains intact",
+      "pass": true
+    },
+    {
+      "label": "Credit variant exposes event history in first desktop viewport",
+      "pass": true
+    },
+    {
+      "label": "Freelancer activates own Client profile without changing identity",
+      "pass": true
+    },
+    {
+      "label": "AI registry exposes trigger and output metadata",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "screen": "M01",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M01",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M01",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M01",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M02",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M02",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M02",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M02",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M03",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M03",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M03",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M03",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M04",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M04",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M04",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M04",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M05",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M05",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M05",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M05",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M06",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M06",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M06",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M06",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M07",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M07",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M07",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M07",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M08",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M08",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M08",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M08",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M09",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M09",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M09",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M09",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M10",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M10",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M10",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M10",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M11",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M11",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M11",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M11",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M12",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M12",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M12",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M12",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M13",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M13",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M13",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M13",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M14",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M14",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M14",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M14",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M15",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M15",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M15",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M15",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M16",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M16",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M16",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M16",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M17",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M17",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M17",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M17",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M18",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M18",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M18",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M18",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M19",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M19",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M19",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M19",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M20",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M20",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M20",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M20",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M21",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M21",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M21",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M21",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    },
+    {
+      "screen": "M22",
+      "width": 320,
+      "documentWidth": 320,
+      "panels": []
+    },
+    {
+      "screen": "M22",
+      "width": 390,
+      "documentWidth": 390,
+      "panels": []
+    },
+    {
+      "screen": "M22",
+      "width": 768,
+      "documentWidth": 768,
+      "panels": []
+    },
+    {
+      "screen": "M22",
+      "width": 1440,
+      "documentWidth": 1440,
+      "panels": []
+    }
+  ]
+}

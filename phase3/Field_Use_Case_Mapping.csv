@@ -1,0 +1,131 @@
+Screen,Screen title,Field ID,Label,Type,Required,Validation / visibility,Use cases
+M01,Account access,M01-F01,Email address,Email,True,Normalized unique email at registration; neutral recovery response.,UC-01; UC-02; UC-03; UC-04; UC-05; UC-09
+M01,Account access,M01-F02,Password,Password,True,15-128 characters; reject compromised values at the service boundary.,UC-01; UC-02; UC-03; UC-04; UC-05; UC-09
+M01,Account access,M01-F03,Starting role,Choice,True,Client or Freelancer only; no Admin option.,UC-01; UC-02; UC-03; UC-04; UC-05; UC-09
+M01,Account access,M01-F04,Display name,Text,True,Required for registration; saved to the shared profile.,UC-01; UC-02; UC-03; UC-04; UC-05; UC-09
+M02,Role profiles and mock identity,M02-F01,Display name,Text,True,Own shared profile only.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F02,Contact email,Read-only,True,Confirmation status cannot be self-awarded.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F03,Timezone,Choice,True,Default Asia/Karachi; dates are labeled PKT.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F04,Skills,Text,True,Required for Freelancer activation; normalized skill terms.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F05,Availability,Choice,True,"Available, Limited or Unavailable.",UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F06,Minimum project budget (PKR),Money,False,Nonnegative decimal; affects eligibility.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F07,Synthetic verification reference,Text,True,Synthetic reference and declaration only.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F08,Mock identity declaration,Checkbox,True,Required before request; no real identity document upload.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F09,Freelancer headline,Text,True,Required for Freelancer profile completion.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F10,Freelancer description,Long text,True,Required role description.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F11,Supported work category,Choice,True,At least one supported category for Freelancer activation.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F12,Client classification,Choice,True,Individual or Organization.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F13,Organization name,Text,False,Optional for an Organization Client.,UC-01; UC-06; UC-07; UC-08; UC-35
+M02,Role profiles and mock identity,M02-F14,Portfolio reference,Text,False,Optional; raw private credentials are separate.,UC-01; UC-06; UC-07; UC-08; UC-35
+M03,Reputation Passport and competence,M03-F01,Skill or credential title,Text,True,Identify the competence evidence.,UC-36; UC-37; UC-61
+M03,Reputation Passport and competence,M03-F02,Issuer,Text,True,Record the supplied issuer; do not invent test scores.,UC-36; UC-37; UC-61
+M03,Reputation Passport and competence,M03-F03,Issue date,Date,True,Valid date not after expiry.,UC-36; UC-37; UC-61
+M03,Reputation Passport and competence,M03-F04,Expiry date,Date,False,Optional; expired evidence loses its separate contribution.,UC-36; UC-37; UC-61
+M03,Reputation Passport and competence,M03-F05,Evidence file,File,True,"PDF/PNG/JPEG, at most 10 MB; private raw file.",UC-36; UC-37; UC-61
+M03,Reputation Passport and competence,M03-F06,Credential reference,Text,False,Optional issuer/reference information.,UC-36; UC-37; UC-61
+M03,Reputation Passport and competence,M03-F07,Relevant skills,Text,True,Identify the skills supported by the evidence.,UC-36; UC-37; UC-61
+M03,Reputation Passport and competence,M03-F08,Issuer assessment score,Text,False,Only if explicitly evidenced by the external issuer; otherwise Not Assessed.,UC-36; UC-37; UC-61
+M04,Client dashboard,M04-F01,Project status filter,Choice,False,Filter the Client's own projects.,UC-09; UC-17; UC-18
+M04,Client dashboard,M04-F02,Report format,Choice,True,"PDF or CSV; at most 5,000 permitted rows.",UC-09; UC-17; UC-18
+M04,Client dashboard,M04-F03,Notification state,Read-only,False,Unread/read state belongs to the current account.,UC-09; UC-17; UC-18
+M05,Freelancer dashboard,M05-F01,Work status filter,Choice,False,Own hired projects only.,UC-09; UC-17; UC-18; UC-40; UC-61
+M05,Freelancer dashboard,M05-F02,Report format,Choice,True,Own permitted PDF/CSV data.,UC-09; UC-17; UC-18; UC-40; UC-61
+M05,Freelancer dashboard,M05-F03,Credit history type,Choice,False,"Charges, reservations, rewards and refunds are distinct.",UC-09; UC-17; UC-18; UC-40; UC-61
+M06,Matched Opportunities,M06-F01,Search matched projects,Search,False,Search only the existing eligible feed.,UC-38
+M06,Matched Opportunities,M06-F02,Work category,Choice,False,Filter eligible items; does not expand visibility.,UC-38
+M06,Matched Opportunities,M06-F03,Invitation filter,Choice,False,All eligible or priority invitations only.,UC-38
+M07,ScopeScribe guided brief,M07-F01,Project title,Text,True,Required core PRD item.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F02,Work category,Choice,True,Supported work category.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F03,Problem and goals,Long text,True,Required; actual Client input.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F04,Project budget (PKR),Money,True,Positive base budget; milestone bases must sum to it.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F05,Delivery deadline (PKT),Date,True,Milestone dates fit this deadline.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F06,Target users,Text,True,Required core PRD item.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F07,Deliverables,Long text,True,Named outputs; no open-ended invented scope.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F08,Constraints and exclusions,Long text,True,Explicit None is allowed when confirmed.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F09,Required skills,Text,True,Normalized required skill terms.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F10,Revisions per milestone,Integer,True,Initial visible default 2; mutually agreed later.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F11,Milestone title,Text,True,Named milestone deliverable.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F12,Milestone base (PKR),Money,True,All milestone bases sum to project budget.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F13,Milestone date (PKT),Date,True,Within project deadline.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F14,Milestone acceptance criteria,Long text,True,Observable mandatory pass conditions.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F15,Explicit exclusions,Long text,True,Confirmed None is permitted; do not invent exclusions.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F16,Overall success criteria,Long text,True,Required core PRD item.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F17,Technical preferences,Text,False,Optional checklist item 15.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F18,Reference assets,Text,False,Optional checklist item 16.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F19,Dependencies,Text,False,Optional checklist item 17.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F20,Risks and assumptions,Text,False,Optional checklist item 18.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F21,Communication preferences,Text,False,Optional checklist item 19.,UC-20; UC-21
+M07,ScopeScribe guided brief,M07-F22,Preferred start window,Text,False,Optional checklist item 20.,UC-20; UC-21
+M08,PRD review and approval,M08-F01,PRD version,Read-only,True,The exact version is retained with approval.,UC-21; UC-22
+M08,PRD review and approval,M08-F02,Checklist coverage,Read-only,True,All 14 core; at least 16 of 20 total.,UC-21; UC-22
+M08,PRD review and approval,M08-F03,Client approval acknowledgment,Checkbox,True,Explicit review/approval of the shown version.,UC-21; UC-22
+M08,PRD review and approval,M08-F04,Posting screening status,Read-only,True,No missing-output or pending-screening bypass.,UC-21; UC-22
+M09,Ranked talent and explanations,M09-F01,Candidate filter,Choice,False,Only stored eligible candidates.,UC-23; UC-24
+M09,Ranked talent and explanations,M09-F02,Candidate decision,Choice,True,"Shortlist, reject or invite; no contract award here.",UC-23; UC-24
+M09,Ranked talent and explanations,M09-F03,Shortlist confirmation,Checkbox,True,Required when the returned shortlist is below threshold.,UC-23; UC-24
+M10,Project details and proposal,M10-F01,Proposed approach,Long text,True,Relevant approach against the approved PRD.,UC-39; UC-40; UC-65
+M10,Project details and proposal,M10-F02,Proposed base amount (PKR),Money,True,Positive amount; both 8% fee effects are disclosed.,UC-39; UC-40; UC-65
+M10,Project details and proposal,M10-F03,Delivery date (PKT),Date,True,Valid date consistent with offered terms.,UC-39; UC-40; UC-65
+M10,Project details and proposal,M10-F04,Relevant evidence links,Text,False,Permitted portfolio/evidence references.,UC-39; UC-40; UC-65
+M10,Project details and proposal,M10-F05,Revision allowance,Integer,True,Visible offered count; initial example 2.,UC-39; UC-40; UC-65
+M10,Project details and proposal,M10-F06,Proposal visibility,Read-only,True,Only after valid required checks/scoring.,UC-39; UC-40; UC-65
+M11,Proposal review and negotiation,M11-F01,Proposal sort,Choice,False,"Stored score, amount, date, verification or status.",UC-25; UC-26; UC-27
+M11,Proposal review and negotiation,M11-F02,Counter-offer base (PKR),Money,True,Positive agreed base; versioned offer.,UC-25; UC-26; UC-27
+M11,Proposal review and negotiation,M11-F03,Counter-offer date (PKT),Date,True,Within mutually proposed terms.,UC-25; UC-26; UC-27
+M11,Proposal review and negotiation,M11-F04,Revision allowance,Integer,True,Explicit versioned term.,UC-25; UC-26; UC-27
+M11,Proposal review and negotiation,M11-F05,Deliverable clarification,Long text,False,Material PRD changes require Client reapproval.,UC-25; UC-26; UC-27
+M12,Contract and amendment review,M12-F01,Contract version,Read-only,True,Same version for both acknowledgments.,UC-14; UC-15; UC-27; UC-28
+M12,Contract and amendment review,M12-F02,Review acknowledgment,Checkbox,True,Explicit party acknowledgment; never impersonate the other party.,UC-14; UC-15; UC-27; UC-28
+M12,Contract and amendment review,M12-F03,Amendment reason,Long text,True,Explain changed unaccepted scope/terms.,UC-14; UC-15; UC-27; UC-28
+M12,Contract and amendment review,M12-F04,Revised milestone base (PKR),Money,True,Only eligible unaccepted work; preserve paid amounts.,UC-14; UC-15; UC-27; UC-28
+M12,Contract and amendment review,M12-F05,Amendment acknowledgment,Checkbox,True,Both parties on the same new version.,UC-14; UC-15; UC-27; UC-28
+M13,Workspace and task board,M13-F01,Milestone filter,Choice,True,Tasks belong to an effective milestone.,UC-12; UC-16
+M13,Workspace and task board,M13-F02,Task title,Text,True,Create/edit description only.,UC-12; UC-16
+M13,Workspace and task board,M13-F03,Task description,Long text,False,Cannot silently amend contractual terms.,UC-12; UC-16
+M13,Workspace and task board,M13-F04,Task state,Read-only / action,True,Role/state gates control transitions.,UC-12; UC-16
+M14,"Delivery, QA and acceptance",M14-F01,Delivery files,File,True,"Allowed project formats; 50 MB/file, 20 files/submission, 500 MB/project.",UC-30; UC-31; UC-32; UC-33; UC-41; UC-42
+M14,"Delivery, QA and acceptance",M14-F02,Submission notes,Long text,False,Refer to agreed acceptance evidence.,UC-30; UC-31; UC-32; UC-33; UC-41; UC-42
+M14,"Delivery, QA and acceptance",M14-F03,QA verdict and confidence,Read-only,True,Preserve original result and version.,UC-30; UC-31; UC-32; UC-33; UC-41; UC-42
+M14,"Delivery, QA and acceptance",M14-F04,Client override reason,Long text,True,Required only for failed/uncertain QA acceptance.,UC-30; UC-31; UC-32; UC-33; UC-41; UC-42
+M14,"Delivery, QA and acceptance",M14-F05,Override confirmation,Checkbox,True,Acknowledge known result; cannot bypass funding/hold.,UC-30; UC-31; UC-32; UC-33; UC-41; UC-42
+M14,"Delivery, QA and acceptance",M14-F06,Revision reason,Long text,True,Identify unmet agreed criteria and allowed round.,UC-30; UC-31; UC-32; UC-33; UC-41; UC-42
+M15,Milestone escrow and payments,M15-F01,Milestone allocation,Choice,True,Fund the selected effective milestone only.,UC-19; UC-29; UC-34
+M15,Milestone escrow and payments,M15-F02,Agreed base (PKR),Read-only,True,Both 8% fees use this base.,UC-19; UC-29; UC-34
+M15,Milestone escrow and payments,M15-F03,Funding confirmation,Checkbox,True,Explicit simulated total/fee acknowledgment.,UC-19; UC-29; UC-34
+M15,Milestone escrow and payments,M15-F04,Concern reason,Long text,True,Required for project-wide hold request.,UC-19; UC-29; UC-34
+M15,Milestone escrow and payments,M15-F05,Financial history,Read-only,True,Own/party-permitted invoices and states only.,UC-19; UC-29; UC-34
+M16,Project chat and summaries,M16-F01,Message,Long text,True,Nonempty human message; authenticated project thread.,UC-13; UC-43
+M16,Project chat and summaries,M16-F02,File reference,Text,False,Only permitted project file references.,UC-13; UC-43
+M16,Project chat and summaries,M16-F03,Summary confidence,Read-only,True,"Operational heuristic, not proof of correctness.",UC-13; UC-43
+M16,Project chat and summaries,M16-F04,Summary decision,Choice,True,Approve/pin or reject; project parties only.,UC-13; UC-43
+M17,Support ticket and responses,M17-F01,Ticket subject,Text,True,"Account, technical or payment request.",UC-10; UC-19; UC-48
+M17,Support ticket and responses,M17-F02,Category,Choice,True,"Account, technical, payment or policy feedback.",UC-10; UC-19; UC-48
+M17,Support ticket and responses,M17-F03,Description or reply,Long text,True,Relevant permitted context; no secrets.,UC-10; UC-19; UC-48
+M17,Support ticket and responses,M17-F04,Admin priority,Choice,True,Admin only; correction needs a reason.,UC-10; UC-19; UC-48
+M17,Support ticket and responses,M17-F05,Admin decision reason,Long text,True,For corrected priority/resolution.,UC-10; UC-19; UC-48
+M18,Feedback and policy suggestions,M18-F01,Suggestion title,Text,True,Feature or policy suggestion.,UC-11; UC-49
+M18,Feedback and policy suggestions,M18-F02,Suggestion details,Long text,True,Describe the proposed improvement.,UC-11; UC-49
+M18,Feedback and policy suggestions,M18-F03,Suggestion type,Choice,True,Feature or policy; issues use support.,UC-11; UC-49
+M18,Feedback and policy suggestions,M18-F04,Moderation reason,Long text,True,Admin only for hide/restore/status decision.,UC-11; UC-49
+M19,Platform and AI operations,M19-F01,Reporting period,Choice,True,Label the period and denominators.,UC-09; UC-17; UC-18; UC-53
+M19,Platform and AI operations,M19-F02,Report format,Choice,True,"Authorized PDF/CSV, at most 5,000 rows.",UC-09; UC-17; UC-18; UC-53
+M19,Platform and AI operations,M19-F03,AI budget usage,Read-only,True,Warn at 80%; hold new external calls at 100%.,UC-09; UC-17; UC-18; UC-53
+M20,Verification and moderation queue,M20-F01,Review queue,Choice,True,"Identity, evidence, submissions or account flags.",UC-44; UC-45; UC-46; UC-47; UC-49
+M20,Verification and moderation queue,M20-F02,Synthetic verification reference,Read-only,True,No real ID image/biometric collection.,UC-44; UC-45; UC-46; UC-47; UC-49
+M20,Verification and moderation queue,M20-F03,Existing risk/score output,Read-only,True,Returned provenance/confidence; absent output stays pending.,UC-44; UC-45; UC-46; UC-47; UC-49
+M20,Verification and moderation queue,M20-F04,Admin review reason,Long text,True,Required for approve/reject/enforcement decisions.,UC-44; UC-45; UC-46; UC-47; UC-49
+M21,Held-project review and settlement,M21-F01,Review purpose,Choice,True,"Support, fraud or payment; access is logged.",UC-50; UC-51
+M21,Held-project review and settlement,M21-F02,Settlement outcome,Choice,True,"Full earned release, full refund or final partial settlement.",UC-50; UC-51
+M21,Held-project review and settlement,M21-F03,Earned base E (PKR),Money,True,0 <= E <= funded base M; no duplicate disposition.,UC-50; UC-51
+M21,Held-project review and settlement,M21-F04,Settlement reason,Long text,True,Required and retained with outcome.,UC-50; UC-51
+M21,Held-project review and settlement,M21-F05,Allocation confirmation,Checkbox,True,Acknowledge conserved amounts and final disposition.,UC-50; UC-51
+M22,"AI registry, call history and audit",M22-F01,Registry function,Choice,True,Fixed 12 functions; cannot add a thirteenth.,UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F02,Confidence threshold,Decimal,True,0-1; human gates remain in force.,UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F03,Monthly provider token budget,Integer,True,"Initial 1,000,000; audited configuration change.",UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F04,Configuration reason,Long text,True,Required; versioned future effect.,UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F05,Audit purpose,Text,True,Required operational purpose for authorized inspection/export.,UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F06,Module,Read-only,True,Selected function module.,UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F07,Tier / identifier,Read-only,True,"Agent or Capability, using the fixed registry ID.",UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F08,Trigger,Read-only,True,Explicit event requesting the selected function.,UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F09,Output type,Read-only,True,Validated returned output type.,UC-52; UC-53; UC-54
+M22,"AI registry, call history and audit",M22-F10,Human gate,Read-only,True,Required acknowledgment or review; cannot bypass mandatory output.,UC-52; UC-53; UC-54

@@ -1,0 +1,66 @@
+﻿Use case,Title,Requirement IDs
+UC-01,Register marketplace account,FR-001; FR-UI-01; FR-UI-02
+UC-02,Confirm email address,FR-002; FR-066; FR-UI-01
+UC-03,Sign in,FR-003; FR-066; FR-067; FR-UI-01
+UC-04,Sign out,FR-004; FR-UI-01
+UC-05,Recover account access,FR-005; FR-066; FR-067; FR-UI-01
+UC-06,Manage profile and active role,FR-006; FR-068; FR-070; FR-UI-02
+UC-07,Activate second marketplace role,FR-007; FR-068; FR-082; FR-UI-02
+UC-08,Request mock identity verification,FR-008; FR-069; FR-UI-02
+UC-09,Read account and event notifications,FR-009; FR-091; FR-105; FR-UI-01; FR-UI-04; FR-UI-05; FR-UI-19
+UC-10,Manage own support ticket,FR-010; FR-103; FR-UI-17
+UC-11,Submit governance feedback and vote,FR-011; FR-106; FR-UI-18
+UC-12,Manage workspace tasks,FR-012; FR-089; FR-UI-13
+UC-13,Use project chat and file references,FR-013; FR-104; FR-UI-16
+UC-14,Propose contract or PRD amendment,FR-014; FR-088; FR-UI-12
+UC-15,Review and acknowledge amendment,FR-015; FR-088; FR-UI-12
+UC-16,Review project context and activity,FR-016; FR-070; FR-089; FR-090; FR-UI-13
+UC-17,View role dashboard and project health,FR-017; FR-073; FR-100; FR-101; FR-102; FR-UI-04; FR-UI-05; FR-UI-19
+UC-18,Export permitted PDF or CSV report,FR-018; FR-102; FR-UI-04; FR-UI-05; FR-UI-19
+UC-19,Raise project concern or cancellation request,FR-019; FR-084; FR-094; FR-096; FR-UI-15; FR-UI-17
+UC-20,Create and edit guided project brief,FR-020; FR-075; FR-076; FR-UI-07
+UC-21,Generate and clarify structured PRD,FR-021; FR-075; FR-076; FR-077; FR-078; FR-108; FR-UI-07; FR-UI-08
+UC-22,Approve PRD and publish eligible project,FR-022; FR-075; FR-076; FR-077; FR-107; FR-UI-08
+UC-23,Run and review talent matching,FR-023; FR-079; FR-080; FR-081; FR-108; FR-UI-09
+UC-24,"Shortlist, reject or invite matched talent",FR-024; FR-080; FR-081; FR-083; FR-UI-09
+UC-25,Review and filter submitted proposals,FR-025; FR-085; FR-086; FR-UI-11
+UC-26,Negotiate proposal counter-offer,FR-026; FR-076; FR-085; FR-UI-11
+UC-27,Select proposal and request contract draft,FR-027; FR-087; FR-108; FR-UI-11; FR-UI-12
+UC-28,Review and acknowledge initial contract,FR-028; FR-087; FR-UI-12
+UC-29,Fund a simulated milestone,FR-029; FR-090; FR-092; FR-093; FR-UI-15
+UC-30,Review delivery and QA evidence,FR-030; FR-090; FR-091; FR-097; FR-098; FR-099; FR-UI-14
+UC-31,Request delivery revision,FR-031; FR-091; FR-UI-14
+UC-32,Accept milestone delivery,FR-032; FR-090; FR-093; FR-097; FR-099; FR-UI-14
+UC-33,Override failed or uncertain QA,FR-033; FR-093; FR-099; FR-UI-14
+UC-34,"Review escrow, earnings and invoices",FR-034; FR-092; FR-UI-15
+UC-35,Maintain Freelancer skills and availability,FR-035; FR-068; FR-069; FR-UI-02
+UC-36,Submit competence evidence for review,FR-036; FR-074; FR-UI-03
+UC-37,Review Reputation Passport and awards,FR-037; FR-069; FR-070; FR-071; FR-072; FR-073; FR-074; FR-UI-03
+UC-38,Browse matched opportunities,FR-038; FR-079; FR-080; FR-081; FR-UI-06
+UC-39,Submit or update eligible proposal,FR-039; FR-079; FR-083; FR-085; FR-107; FR-UI-10
+UC-40,Review Earn-to-Bid balance and history,FR-040; FR-082; FR-083; FR-084; FR-UI-05; FR-UI-10
+UC-41,Submit milestone deliverable,FR-041; FR-089; FR-090; FR-097; FR-098; FR-UI-14
+UC-42,Review QA gaps and revision history,FR-042; FR-097; FR-098; FR-UI-14
+UC-43,Review uncertain conversation summary,FR-043; FR-104; FR-UI-16
+UC-44,Manage account access and enforcement,FR-044; FR-067; FR-106; FR-UI-20
+UC-45,Review mock identity request,FR-045; FR-069; FR-UI-20
+UC-46,Review competence evidence,FR-046; FR-071; FR-074; FR-UI-20
+UC-47,Review held submissions and fraud flags,FR-047; FR-086; FR-107; FR-UI-20
+UC-48,Triage and respond to support tickets,FR-048; FR-103; FR-UI-17
+UC-49,Moderate reported content and feedback,FR-049; FR-106; FR-UI-18; FR-UI-20
+UC-50,Inspect project records for authorized review,FR-050; FR-070; FR-094; FR-110; FR-UI-21
+UC-51,Resolve held funds and project concerns,FR-051; FR-067; FR-094; FR-095; FR-096; FR-UI-21
+UC-52,Configure governed AI registry,FR-052; FR-109; FR-110; FR-UI-22
+UC-53,Monitor AI usage and human interventions,FR-053; FR-102; FR-109; FR-UI-19; FR-UI-22
+UC-54,Inspect and export audit history,FR-054; FR-102; FR-111; FR-UI-22
+UC-55,Execute governed AI assistance,FR-055; FR-108; FR-109; FR-110; FR-111
+UC-56,Verify proposed posting or proposal,FR-056; FR-107; FR-108
+UC-57,Score proposed application,FR-057; FR-086; FR-107; FR-108
+UC-58,Evaluate formal milestone submission,FR-058; FR-090; FR-097; FR-098; FR-099; FR-108
+UC-59,Settle an eligible milestone,FR-059; FR-090; FR-092; FR-093; FR-094
+UC-60,Allocate a held escrow settlement,FR-060; FR-095; FR-096
+UC-61,Award completion evidence and credits,FR-061; FR-071; FR-072; FR-073; FR-074; FR-082; FR-096; FR-UI-03; FR-UI-05
+UC-62,Deliver account and project notifications,FR-062; FR-091; FR-105
+UC-63,Record critical audit event,FR-063; FR-111
+UC-64,Apply proposal credit accounting,FR-064; FR-082; FR-083; FR-084
+UC-65,Withdraw own proposal,FR-065; FR-083; FR-084; FR-085; FR-UI-10

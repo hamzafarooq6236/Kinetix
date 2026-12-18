@@ -1,0 +1,2421 @@
+{
+  "project": "Kinetix",
+  "phase": 3,
+  "date": "26 October 2026",
+  "screen_count": 22,
+  "desktop": {
+    "width": 1440,
+    "height": 1000
+  },
+  "mobile": {
+    "width": 390,
+    "height": 1000
+  },
+  "responsive_widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "screens": [
+    {
+      "id": "M01",
+      "title": "Account access",
+      "role": "Visitor / Account Holder",
+      "default": "register",
+      "variant": "invalid",
+      "states": {
+        "sign-in": "Sign in",
+        "register": "Public registration",
+        "confirmation": "Email confirmation",
+        "recovery": "Password recovery",
+        "invalid": "Inline validation / invalid credentials",
+        "expired": "Expired confirmation link"
+      },
+      "primary_action": "Sign in / create marketplace account",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Public registration offers Client or Freelancer only. Admin access uses the same sign-in entry after private provisioning."
+        },
+        {
+          "id": 2,
+          "text": "Labeled email/password inputs support paste, keyboard focus and a visible password control; missing input stays beside its field."
+        },
+        {
+          "id": 3,
+          "text": "Email confirmation and recovery are separate flows with single-use expiry and neutral recovery responses."
+        },
+        {
+          "id": 4,
+          "text": "The role choice does not skip profile, email or mock-identity gates for marketplace actions."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M01-F01",
+          "label": "Email address",
+          "type": "Email",
+          "required": true,
+          "validation": "Normalized unique email at registration; neutral recovery response."
+        },
+        {
+          "id": "M01-F02",
+          "label": "Password",
+          "type": "Password",
+          "required": true,
+          "validation": "15-128 characters; reject compromised values at the service boundary."
+        },
+        {
+          "id": "M01-F03",
+          "label": "Starting role",
+          "type": "Choice",
+          "required": true,
+          "validation": "Client or Freelancer only; no Admin option."
+        },
+        {
+          "id": "M01-F04",
+          "label": "Display name",
+          "type": "Text",
+          "required": true,
+          "validation": "Required for registration; saved to the shared profile."
+        }
+      ],
+      "use_cases": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-05",
+        "UC-09"
+      ],
+      "expanded_use_cases": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-05",
+        "UC-09"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R18",
+        "R19"
+      ],
+      "source_features": [
+        "7.1 FE-1",
+        "7.9 FE-1"
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Role profiles and mock identity",
+      "role": "Client / Freelancer",
+      "default": "profile",
+      "variant": "activate",
+      "states": {
+        "profile": "Client profile and shared identity",
+        "activate": "Activate Freelancer role",
+        "activate-client": "Activate Client role",
+        "freelancer": "Freelancer profile",
+        "pending": "Mock verification pending",
+        "incomplete": "Second-role fields incomplete"
+      },
+      "primary_action": "Save profile / activate second role",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Identity and email belong to one account; role-specific profiles and activation are separate."
+        },
+        {
+          "id": 2,
+          "text": "An incomplete second role remains inactive. Activation is self-service after its required profile is complete."
+        },
+        {
+          "id": 3,
+          "text": "Mock identity collects a declaration and synthetic reference, never a CNIC image, real ID or biometric."
+        },
+        {
+          "id": 4,
+          "text": "Approval is an Admin decision. One-time credit grants are automatic/idempotent, not editable profile values."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M02-F01",
+          "label": "Display name",
+          "type": "Text",
+          "required": true,
+          "validation": "Own shared profile only."
+        },
+        {
+          "id": "M02-F02",
+          "label": "Contact email",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Confirmation status cannot be self-awarded."
+        },
+        {
+          "id": "M02-F03",
+          "label": "Timezone",
+          "type": "Choice",
+          "required": true,
+          "validation": "Default Asia/Karachi; dates are labeled PKT."
+        },
+        {
+          "id": "M02-F04",
+          "label": "Skills",
+          "type": "Text",
+          "required": true,
+          "validation": "Required for Freelancer activation; normalized skill terms."
+        },
+        {
+          "id": "M02-F05",
+          "label": "Availability",
+          "type": "Choice",
+          "required": true,
+          "validation": "Available, Limited or Unavailable."
+        },
+        {
+          "id": "M02-F06",
+          "label": "Minimum project budget (PKR)",
+          "type": "Money",
+          "required": false,
+          "validation": "Nonnegative decimal; affects eligibility."
+        },
+        {
+          "id": "M02-F07",
+          "label": "Synthetic verification reference",
+          "type": "Text",
+          "required": true,
+          "validation": "Synthetic reference and declaration only."
+        },
+        {
+          "id": "M02-F08",
+          "label": "Mock identity declaration",
+          "type": "Checkbox",
+          "required": true,
+          "validation": "Required before request; no real identity document upload."
+        },
+        {
+          "id": "M02-F09",
+          "label": "Freelancer headline",
+          "type": "Text",
+          "required": true,
+          "validation": "Required for Freelancer profile completion."
+        },
+        {
+          "id": "M02-F10",
+          "label": "Freelancer description",
+          "type": "Long text",
+          "required": true,
+          "validation": "Required role description."
+        },
+        {
+          "id": "M02-F11",
+          "label": "Supported work category",
+          "type": "Choice",
+          "required": true,
+          "validation": "At least one supported category for Freelancer activation."
+        },
+        {
+          "id": "M02-F12",
+          "label": "Client classification",
+          "type": "Choice",
+          "required": true,
+          "validation": "Individual or Organization."
+        },
+        {
+          "id": "M02-F13",
+          "label": "Organization name",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional for an Organization Client."
+        },
+        {
+          "id": "M02-F14",
+          "label": "Portfolio reference",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional; raw private credentials are separate."
+        }
+      ],
+      "use_cases": [
+        "UC-01",
+        "UC-06",
+        "UC-07",
+        "UC-08",
+        "UC-35"
+      ],
+      "expanded_use_cases": [
+        "UC-01",
+        "UC-06",
+        "UC-07",
+        "UC-08",
+        "UC-35"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R05",
+        "R07",
+        "R15",
+        "R18",
+        "R19"
+      ],
+      "source_features": [
+        "7.1 FE-1",
+        "7.1 FE-2",
+        "7.1 FE-3",
+        "7.3 FE-7",
+        "7.4 FE-5"
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Reputation Passport and competence",
+      "role": "Freelancer / permitted Client summary",
+      "default": "passport",
+      "variant": "evidence",
+      "states": {
+        "passport": "Owner Passport",
+        "evidence": "Submit certificate evidence",
+        "client-summary": "Permitted Client summary",
+        "pending": "Evidence pending review",
+        "completion": "Completed-project certificate"
+      },
+      "primary_action": "Submit competence evidence / view completion certificate",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "The owner sees the evidence history; Clients receive permitted verified metadata without raw private uploads."
+        },
+        {
+          "id": 2,
+          "text": "Synthetic example: three qualifying completions, 59 competency points and Silver tier; score provenance is visible."
+        },
+        {
+          "id": 3,
+          "text": "Optional uploaded certificates require Admin approval. There is no built-in test-taking engine or invented issuer grade."
+        },
+        {
+          "id": 4,
+          "text": "A project-linked certificate, verified completion and credit reward require all milestones accepted/paid and no hold."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M03-F01",
+          "label": "Skill or credential title",
+          "type": "Text",
+          "required": true,
+          "validation": "Identify the competence evidence."
+        },
+        {
+          "id": "M03-F02",
+          "label": "Issuer",
+          "type": "Text",
+          "required": true,
+          "validation": "Record the supplied issuer; do not invent test scores."
+        },
+        {
+          "id": "M03-F03",
+          "label": "Issue date",
+          "type": "Date",
+          "required": true,
+          "validation": "Valid date not after expiry."
+        },
+        {
+          "id": "M03-F04",
+          "label": "Expiry date",
+          "type": "Date",
+          "required": false,
+          "validation": "Optional; expired evidence loses its separate contribution."
+        },
+        {
+          "id": "M03-F05",
+          "label": "Evidence file",
+          "type": "File",
+          "required": true,
+          "validation": "PDF/PNG/JPEG, at most 10 MB; private raw file."
+        },
+        {
+          "id": "M03-F06",
+          "label": "Credential reference",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional issuer/reference information."
+        },
+        {
+          "id": "M03-F07",
+          "label": "Relevant skills",
+          "type": "Text",
+          "required": true,
+          "validation": "Identify the skills supported by the evidence."
+        },
+        {
+          "id": "M03-F08",
+          "label": "Issuer assessment score",
+          "type": "Text",
+          "required": false,
+          "validation": "Only if explicitly evidenced by the external issuer; otherwise Not Assessed."
+        }
+      ],
+      "use_cases": [
+        "UC-36",
+        "UC-37",
+        "UC-61"
+      ],
+      "expanded_use_cases": [
+        "UC-36",
+        "UC-37",
+        "UC-61"
+      ],
+      "rules": [
+        "R03",
+        "R04",
+        "R05",
+        "R15",
+        "R19"
+      ],
+      "source_features": [
+        "7.1 FE-3",
+        "7.1 FE-4",
+        "7.1 FE-5",
+        "7.4 FE-5",
+        "7.8 FE-2"
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Client dashboard",
+      "role": "Client",
+      "default": "overview",
+      "variant": "notifications",
+      "states": {
+        "overview": "Projects and next decisions",
+        "notifications": "In-app notifications",
+        "empty": "No projects yet",
+        "loading": "Loading project data",
+        "error": "Project data unavailable"
+      },
+      "primary_action": "Create a project / open next decision",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "The role dashboard shows only the Client account's permitted projects and financial view."
+        },
+        {
+          "id": 2,
+          "text": "Progress and health are distinct. A held project overrides its normal health label."
+        },
+        {
+          "id": 3,
+          "text": "Next decisions lead to PRD, contract, QA or funding screens without granting Freelancer submission authority."
+        },
+        {
+          "id": 4,
+          "text": "PDF/CSV export uses the same permissions; in-app and email delivery are shown separately."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M04-F01",
+          "label": "Project status filter",
+          "type": "Choice",
+          "required": false,
+          "validation": "Filter the Client's own projects."
+        },
+        {
+          "id": "M04-F02",
+          "label": "Report format",
+          "type": "Choice",
+          "required": true,
+          "validation": "PDF or CSV; at most 5,000 permitted rows."
+        },
+        {
+          "id": "M04-F03",
+          "label": "Notification state",
+          "type": "Read-only",
+          "required": false,
+          "validation": "Unread/read state belongs to the current account."
+        }
+      ],
+      "use_cases": [
+        "UC-09",
+        "UC-17",
+        "UC-18"
+      ],
+      "expanded_use_cases": [
+        "UC-09",
+        "UC-17",
+        "UC-18"
+      ],
+      "rules": [
+        "R03",
+        "R15",
+        "R16",
+        "R18",
+        "R19"
+      ],
+      "source_features": [
+        "7.5 FE-6",
+        "7.8 FE-1",
+        "7.8 FE-2",
+        "7.8 FE-4",
+        "7.8 FE-5",
+        "7.8 FE-6",
+        "7.8 FE-7",
+        "7.9 FE-1"
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Freelancer dashboard",
+      "role": "Freelancer",
+      "default": "overview",
+      "variant": "credits",
+      "states": {
+        "overview": "Work, proposals and earnings",
+        "credits": "Earn-to-Bid history",
+        "empty": "No active work",
+        "loading": "Loading role data",
+        "error": "Role data unavailable"
+      },
+      "primary_action": "Open funded work / browse matched opportunities",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Work and earnings are role/ownership scoped. Held or funded money is not counted as settled income."
+        },
+        {
+          "id": 2,
+          "text": "Available credits and reserved credits are displayed separately; initial 10, cost 1, completion +3 and one-time profile +2 remain fixed."
+        },
+        {
+          "id": 3,
+          "text": "Synthetic completion/QA metrics are examples, not completed evaluation results."
+        },
+        {
+          "id": 4,
+          "text": "Credit history identifies free priority invites, pending reservations and qualifying refunds; credits cannot be purchased."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M05-F01",
+          "label": "Work status filter",
+          "type": "Choice",
+          "required": false,
+          "validation": "Own hired projects only."
+        },
+        {
+          "id": "M05-F02",
+          "label": "Report format",
+          "type": "Choice",
+          "required": true,
+          "validation": "Own permitted PDF/CSV data."
+        },
+        {
+          "id": "M05-F03",
+          "label": "Credit history type",
+          "type": "Choice",
+          "required": false,
+          "validation": "Charges, reservations, rewards and refunds are distinct."
+        }
+      ],
+      "use_cases": [
+        "UC-09",
+        "UC-17",
+        "UC-18",
+        "UC-40",
+        "UC-61"
+      ],
+      "expanded_use_cases": [
+        "UC-09",
+        "UC-17",
+        "UC-18",
+        "UC-40",
+        "UC-61"
+      ],
+      "rules": [
+        "R03",
+        "R04",
+        "R05",
+        "R15",
+        "R16",
+        "R18",
+        "R19"
+      ],
+      "source_features": [
+        "7.1 FE-3",
+        "7.1 FE-4",
+        "7.4 FE-5",
+        "7.5 FE-6",
+        "7.8 FE-1",
+        "7.8 FE-2",
+        "7.8 FE-4",
+        "7.8 FE-5",
+        "7.8 FE-6",
+        "7.8 FE-7",
+        "7.9 FE-1"
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Matched Opportunities",
+      "role": "Freelancer",
+      "default": "feed",
+      "variant": "empty",
+      "states": {
+        "feed": "Eligible personalized feed",
+        "empty": "No eligible matches",
+        "loading": "Matching in progress",
+        "unavailable": "Matching service unavailable",
+        "ineligible": "Verification/profile gate"
+      },
+      "primary_action": "Open an eligible matched project",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "This is a personalized eligible feed, not an unrestricted public project board."
+        },
+        {
+          "id": 2,
+          "text": "Priority Top-5 invitations explicitly cost zero; other eligible first proposals use one credit."
+        },
+        {
+          "id": 3,
+          "text": "Self-owned projects and inactive/unverified/ineligible profiles are excluded by account-level checks."
+        },
+        {
+          "id": 4,
+          "text": "Empty and unavailable results stay honest; no ineligible profiles or projects are inserted to fill a list."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M06-F01",
+          "label": "Search matched projects",
+          "type": "Search",
+          "required": false,
+          "validation": "Search only the existing eligible feed."
+        },
+        {
+          "id": "M06-F02",
+          "label": "Work category",
+          "type": "Choice",
+          "required": false,
+          "validation": "Filter eligible items; does not expand visibility."
+        },
+        {
+          "id": "M06-F03",
+          "label": "Invitation filter",
+          "type": "Choice",
+          "required": false,
+          "validation": "All eligible or priority invitations only."
+        }
+      ],
+      "use_cases": [
+        "UC-38"
+      ],
+      "expanded_use_cases": [
+        "UC-38"
+      ],
+      "rules": [
+        "R03",
+        "R07"
+      ],
+      "source_features": [
+        "7.3 FE-1",
+        "7.3 FE-3",
+        "7.3 FE-7"
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "ScopeScribe guided brief",
+      "role": "Client",
+      "default": "brief",
+      "variant": "milestones",
+      "states": {
+        "brief": "Guided brief editor",
+        "milestones": "Milestone and acceptance details",
+        "missing": "Required-field validation",
+        "generating": "PRD generation queued",
+        "unavailable": "Generation unavailable / retry"
+      },
+      "primary_action": "Save draft / generate reviewable PRD",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "A private draft can be saved incomplete; generation never treats invented values as confirmed requirements."
+        },
+        {
+          "id": 2,
+          "text": "Budgets use PKR, dates show PKT, and project milestones share one hired Freelancer."
+        },
+        {
+          "id": 3,
+          "text": "Deliverables, measurable acceptance criteria and a visible revision allowance belong to the scope."
+        },
+        {
+          "id": 4,
+          "text": "Generation can queue/fail without losing the brief. A generated PRD still needs Client approval and screening."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M07-F01",
+          "label": "Project title",
+          "type": "Text",
+          "required": true,
+          "validation": "Required core PRD item."
+        },
+        {
+          "id": "M07-F02",
+          "label": "Work category",
+          "type": "Choice",
+          "required": true,
+          "validation": "Supported work category."
+        },
+        {
+          "id": "M07-F03",
+          "label": "Problem and goals",
+          "type": "Long text",
+          "required": true,
+          "validation": "Required; actual Client input."
+        },
+        {
+          "id": "M07-F04",
+          "label": "Project budget (PKR)",
+          "type": "Money",
+          "required": true,
+          "validation": "Positive base budget; milestone bases must sum to it."
+        },
+        {
+          "id": "M07-F05",
+          "label": "Delivery deadline (PKT)",
+          "type": "Date",
+          "required": true,
+          "validation": "Milestone dates fit this deadline."
+        },
+        {
+          "id": "M07-F06",
+          "label": "Target users",
+          "type": "Text",
+          "required": true,
+          "validation": "Required core PRD item."
+        },
+        {
+          "id": "M07-F07",
+          "label": "Deliverables",
+          "type": "Long text",
+          "required": true,
+          "validation": "Named outputs; no open-ended invented scope."
+        },
+        {
+          "id": "M07-F08",
+          "label": "Constraints and exclusions",
+          "type": "Long text",
+          "required": true,
+          "validation": "Explicit None is allowed when confirmed."
+        },
+        {
+          "id": "M07-F09",
+          "label": "Required skills",
+          "type": "Text",
+          "required": true,
+          "validation": "Normalized required skill terms."
+        },
+        {
+          "id": "M07-F10",
+          "label": "Revisions per milestone",
+          "type": "Integer",
+          "required": true,
+          "validation": "Initial visible default 2; mutually agreed later."
+        },
+        {
+          "id": "M07-F11",
+          "label": "Milestone title",
+          "type": "Text",
+          "required": true,
+          "validation": "Named milestone deliverable."
+        },
+        {
+          "id": "M07-F12",
+          "label": "Milestone base (PKR)",
+          "type": "Money",
+          "required": true,
+          "validation": "All milestone bases sum to project budget."
+        },
+        {
+          "id": "M07-F13",
+          "label": "Milestone date (PKT)",
+          "type": "Date",
+          "required": true,
+          "validation": "Within project deadline."
+        },
+        {
+          "id": "M07-F14",
+          "label": "Milestone acceptance criteria",
+          "type": "Long text",
+          "required": true,
+          "validation": "Observable mandatory pass conditions."
+        },
+        {
+          "id": "M07-F15",
+          "label": "Explicit exclusions",
+          "type": "Long text",
+          "required": true,
+          "validation": "Confirmed None is permitted; do not invent exclusions."
+        },
+        {
+          "id": "M07-F16",
+          "label": "Overall success criteria",
+          "type": "Long text",
+          "required": true,
+          "validation": "Required core PRD item."
+        },
+        {
+          "id": "M07-F17",
+          "label": "Technical preferences",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional checklist item 15."
+        },
+        {
+          "id": "M07-F18",
+          "label": "Reference assets",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional checklist item 16."
+        },
+        {
+          "id": "M07-F19",
+          "label": "Dependencies",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional checklist item 17."
+        },
+        {
+          "id": "M07-F20",
+          "label": "Risks and assumptions",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional checklist item 18."
+        },
+        {
+          "id": "M07-F21",
+          "label": "Communication preferences",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional checklist item 19."
+        },
+        {
+          "id": "M07-F22",
+          "label": "Preferred start window",
+          "type": "Text",
+          "required": false,
+          "validation": "Optional checklist item 20."
+        }
+      ],
+      "use_cases": [
+        "UC-20",
+        "UC-21"
+      ],
+      "expanded_use_cases": [
+        "UC-20",
+        "UC-21",
+        "UC-55"
+      ],
+      "rules": [
+        "R02",
+        "R06",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-6",
+        "7.2 FE-1",
+        "7.2 FE-2",
+        "7.2 FE-3",
+        "7.2 FE-4",
+        "7.2 FE-5",
+        "7.2 FE-6",
+        "7.3 FE-2",
+        "7.4 FE-4",
+        "7.7 FE-5",
+        "7.9 FE-3",
+        "7.9 FE-4",
+        "7.10 FE-1",
+        "7.10 FE-2",
+        "7.10 FE-3",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "PRD review and approval",
+      "role": "Client",
+      "default": "review",
+      "variant": "pending",
+      "states": {
+        "review": "Ready for Client review",
+        "pending": "Posting checks pending / not published",
+        "approved": "Approved and checks cleared",
+        "incomplete": "Core/checklist gate failed",
+        "unavailable": "Required screening unavailable"
+      },
+      "primary_action": "Approve version and submit posting checks",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "The gate needs all 14 core fields, at least 16/20 structured checklist items, explicit Client approval and successful posting screening."
+        },
+        {
+          "id": 2,
+          "text": "Clarity, budget realism and scope-creep are separately labeled advice/indicators; they do not replace the checklist gate."
+        },
+        {
+          "id": 3,
+          "text": "The Client reviews the exact PRD version. Later locked changes use a mutually approved amendment."
+        },
+        {
+          "id": 4,
+          "text": "Pending/held/unavailable screening prevents publication and matching; retries preserve the draft."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M08-F01",
+          "label": "PRD version",
+          "type": "Read-only",
+          "required": true,
+          "validation": "The exact version is retained with approval."
+        },
+        {
+          "id": "M08-F02",
+          "label": "Checklist coverage",
+          "type": "Read-only",
+          "required": true,
+          "validation": "All 14 core; at least 16 of 20 total."
+        },
+        {
+          "id": "M08-F03",
+          "label": "Client approval acknowledgment",
+          "type": "Checkbox",
+          "required": true,
+          "validation": "Explicit review/approval of the shown version."
+        },
+        {
+          "id": "M08-F04",
+          "label": "Posting screening status",
+          "type": "Read-only",
+          "required": true,
+          "validation": "No missing-output or pending-screening bypass."
+        }
+      ],
+      "use_cases": [
+        "UC-21",
+        "UC-22"
+      ],
+      "expanded_use_cases": [
+        "UC-21",
+        "UC-22",
+        "UC-55",
+        "UC-56"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R06",
+        "R08",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-6",
+        "7.2 FE-2",
+        "7.2 FE-3",
+        "7.2 FE-4",
+        "7.2 FE-5",
+        "7.2 FE-6",
+        "7.2 FE-7",
+        "7.3 FE-1",
+        "7.3 FE-2",
+        "7.4 FE-1",
+        "7.4 FE-4",
+        "7.7 FE-5",
+        "7.9 FE-3",
+        "7.9 FE-4",
+        "7.10 FE-1",
+        "7.10 FE-2",
+        "7.10 FE-3",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "Ranked talent and explanations",
+      "role": "Client",
+      "default": "matches",
+      "variant": "low-confidence",
+      "states": {
+        "matches": "Stored eligible ranking",
+        "low-confidence": "Shortlist human confirmation",
+        "empty": "No eligible candidates",
+        "unavailable": "Matching unavailable / retry"
+      },
+      "primary_action": "Review candidate / confirm shortlist or invite",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "A stored ranking is tied to the approved PRD/configuration version; refresh is not continuous live reranking."
+        },
+        {
+          "id": 2,
+          "text": "Up to five eligible candidates receive priority invitations. Low-confidence shortlists require Client confirmation first."
+        },
+        {
+          "id": 3,
+          "text": "A match explanation shows relevant public evidence and score factors, not private risk/contact data."
+        },
+        {
+          "id": 4,
+          "text": "Shortlist/reject/invite feedback is recorded without automatically retraining or awarding a contract."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M09-F01",
+          "label": "Candidate filter",
+          "type": "Choice",
+          "required": false,
+          "validation": "Only stored eligible candidates."
+        },
+        {
+          "id": "M09-F02",
+          "label": "Candidate decision",
+          "type": "Choice",
+          "required": true,
+          "validation": "Shortlist, reject or invite; no contract award here."
+        },
+        {
+          "id": "M09-F03",
+          "label": "Shortlist confirmation",
+          "type": "Checkbox",
+          "required": true,
+          "validation": "Required when the returned shortlist is below threshold."
+        }
+      ],
+      "use_cases": [
+        "UC-23",
+        "UC-24"
+      ],
+      "expanded_use_cases": [
+        "UC-23",
+        "UC-24",
+        "UC-55"
+      ],
+      "rules": [
+        "R03",
+        "R05",
+        "R07",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-6",
+        "7.3 FE-1",
+        "7.3 FE-2",
+        "7.3 FE-3",
+        "7.3 FE-4",
+        "7.3 FE-5",
+        "7.3 FE-6",
+        "7.3 FE-7",
+        "7.4 FE-4",
+        "7.7 FE-5",
+        "7.9 FE-3",
+        "7.9 FE-4",
+        "7.10 FE-1",
+        "7.10 FE-2",
+        "7.10 FE-3",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "Project details and proposal",
+      "role": "Freelancer",
+      "default": "invited",
+      "variant": "unavailable",
+      "states": {
+        "invited": "Priority invitation, zero credits",
+        "credit-cost": "Wider eligible application, one credit",
+        "pending": "Pending checks and scoring",
+        "unavailable": "Required scoring unavailable",
+        "submitted": "Published proposal",
+        "withdrawn": "Withdrawn application",
+        "invalid": "Required proposal field missing"
+      },
+      "primary_action": "Submit version for required checks",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Proposal access checks the active verified profile, current project eligibility and account-level self-application ban."
+        },
+        {
+          "id": 2,
+          "text": "The invitation origin shows zero or one-credit cost before submission; edits do not charge again."
+        },
+        {
+          "id": 3,
+          "text": "Required scam/spam screening and proposal scoring finish before visibility. Missing output stays pending without manual-score bypass."
+        },
+        {
+          "id": 4,
+          "text": "Withdrawal is separate from submission, preserves history, and does not run a new score or refund a published voluntary withdrawal."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M10-F01",
+          "label": "Proposed approach",
+          "type": "Long text",
+          "required": true,
+          "validation": "Relevant approach against the approved PRD."
+        },
+        {
+          "id": "M10-F02",
+          "label": "Proposed base amount (PKR)",
+          "type": "Money",
+          "required": true,
+          "validation": "Positive amount; both 8% fee effects are disclosed."
+        },
+        {
+          "id": "M10-F03",
+          "label": "Delivery date (PKT)",
+          "type": "Date",
+          "required": true,
+          "validation": "Valid date consistent with offered terms."
+        },
+        {
+          "id": "M10-F04",
+          "label": "Relevant evidence links",
+          "type": "Text",
+          "required": false,
+          "validation": "Permitted portfolio/evidence references."
+        },
+        {
+          "id": "M10-F05",
+          "label": "Revision allowance",
+          "type": "Integer",
+          "required": true,
+          "validation": "Visible offered count; initial example 2."
+        },
+        {
+          "id": "M10-F06",
+          "label": "Proposal visibility",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Only after valid required checks/scoring."
+        }
+      ],
+      "use_cases": [
+        "UC-39",
+        "UC-40",
+        "UC-65"
+      ],
+      "expanded_use_cases": [
+        "UC-39",
+        "UC-40",
+        "UC-55",
+        "UC-56",
+        "UC-57",
+        "UC-64",
+        "UC-65"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R05",
+        "R07",
+        "R08",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-6",
+        "7.3 FE-2",
+        "7.3 FE-3",
+        "7.4 FE-1",
+        "7.4 FE-4",
+        "7.4 FE-5",
+        "7.7 FE-5",
+        "7.8 FE-2",
+        "7.9 FE-3",
+        "7.9 FE-4",
+        "7.10 FE-1",
+        "7.10 FE-3",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "Proposal review and negotiation",
+      "role": "Client / own applicant",
+      "default": "proposals",
+      "variant": "counteroffer",
+      "states": {
+        "proposals": "Client proposal list",
+        "counteroffer": "Versioned counter-offer",
+        "freelancer": "Own counter-offer review",
+        "pending-update": "Previous valid version / edit pending"
+      },
+      "primary_action": "Review offer / select one proposal for draft contract",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Only screened/scored published proposals appear to the owning Client; viewing uses stored scores."
+        },
+        {
+          "id": 2,
+          "text": "Filters distinguish proposal score, price, delivery, verification and status."
+        },
+        {
+          "id": 3,
+          "text": "A counter-offer versions amount/date/revisions/clarification. It is not yet an effective contract."
+        },
+        {
+          "id": 4,
+          "text": "Only one pending selected contract is allowed; one Freelancer covers the whole project."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M11-F01",
+          "label": "Proposal sort",
+          "type": "Choice",
+          "required": false,
+          "validation": "Stored score, amount, date, verification or status."
+        },
+        {
+          "id": "M11-F02",
+          "label": "Counter-offer base (PKR)",
+          "type": "Money",
+          "required": true,
+          "validation": "Positive agreed base; versioned offer."
+        },
+        {
+          "id": "M11-F03",
+          "label": "Counter-offer date (PKT)",
+          "type": "Date",
+          "required": true,
+          "validation": "Within mutually proposed terms."
+        },
+        {
+          "id": "M11-F04",
+          "label": "Revision allowance",
+          "type": "Integer",
+          "required": true,
+          "validation": "Explicit versioned term."
+        },
+        {
+          "id": "M11-F05",
+          "label": "Deliverable clarification",
+          "type": "Long text",
+          "required": false,
+          "validation": "Material PRD changes require Client reapproval."
+        }
+      ],
+      "use_cases": [
+        "UC-25",
+        "UC-26",
+        "UC-27"
+      ],
+      "expanded_use_cases": [
+        "UC-25",
+        "UC-26",
+        "UC-27",
+        "UC-55"
+      ],
+      "rules": [
+        "R08",
+        "R09",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-6",
+        "7.3 FE-2",
+        "7.4 FE-2",
+        "7.4 FE-3",
+        "7.4 FE-4",
+        "7.4 FE-6",
+        "7.7 FE-5",
+        "7.9 FE-3",
+        "7.9 FE-4",
+        "7.10 FE-1",
+        "7.10 FE-3",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "Contract and amendment review",
+      "role": "Both project parties",
+      "default": "review",
+      "variant": "amendment",
+      "states": {
+        "review": "Initial version review",
+        "awaiting-other": "One acknowledgment only",
+        "freelancer": "Selected Freelancer acknowledgment",
+        "locked": "Both acknowledged same version",
+        "amendment": "Proposed amendment / old version effective",
+        "held-amendment": "Held funds prevent activation"
+      },
+      "primary_action": "Acknowledge exact version / propose amendment",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Both parties must acknowledge the identical version before it locks and opens the workspace."
+        },
+        {
+          "id": 2,
+          "text": "Changing a draft invalidates acknowledgments for the new version; one acknowledgment is insufficient."
+        },
+        {
+          "id": 3,
+          "text": "Either party can propose an amendment. Current terms remain effective until mutual approval."
+        },
+        {
+          "id": 4,
+          "text": "Accepted/paid history is immutable; extra work needs funding, and held funds cannot be altered through an amendment."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M12-F01",
+          "label": "Contract version",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Same version for both acknowledgments."
+        },
+        {
+          "id": "M12-F02",
+          "label": "Review acknowledgment",
+          "type": "Checkbox",
+          "required": true,
+          "validation": "Explicit party acknowledgment; never impersonate the other party."
+        },
+        {
+          "id": "M12-F03",
+          "label": "Amendment reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "Explain changed unaccepted scope/terms."
+        },
+        {
+          "id": "M12-F04",
+          "label": "Revised milestone base (PKR)",
+          "type": "Money",
+          "required": true,
+          "validation": "Only eligible unaccepted work; preserve paid amounts."
+        },
+        {
+          "id": "M12-F05",
+          "label": "Amendment acknowledgment",
+          "type": "Checkbox",
+          "required": true,
+          "validation": "Both parties on the same new version."
+        }
+      ],
+      "use_cases": [
+        "UC-14",
+        "UC-15",
+        "UC-27",
+        "UC-28"
+      ],
+      "expanded_use_cases": [
+        "UC-14",
+        "UC-15",
+        "UC-27",
+        "UC-28",
+        "UC-55"
+      ],
+      "rules": [
+        "R09",
+        "R11",
+        "R12",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-6",
+        "7.2 FE-7",
+        "7.3 FE-2",
+        "7.4 FE-4",
+        "7.4 FE-6",
+        "7.4 FE-7",
+        "7.5 FE-1",
+        "7.5 FE-5",
+        "7.7 FE-5",
+        "7.9 FE-3",
+        "7.9 FE-4",
+        "7.10 FE-1",
+        "7.10 FE-3",
+        "7.10 FE-5",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M13",
+      "title": "Workspace and task board",
+      "role": "Client / hired Freelancer",
+      "default": "board",
+      "variant": "unfunded",
+      "states": {
+        "board": "Contracted workspace",
+        "unfunded": "Funding gate blocks work start",
+        "add-task": "Create/edit task description",
+        "client": "Client task management"
+      },
+      "primary_action": "Create task / start funded work / submit work",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Both project parties may create/edit task descriptions; task edits do not change contractual criteria, amount or dates."
+        },
+        {
+          "id": 2,
+          "text": "Only the hired Freelancer starts work or formally submits delivery, with milestone funding required first."
+        },
+        {
+          "id": 3,
+          "text": "Six task states remain distinct from milestone states. QA can evaluate submitted tasks before payment-dependent completion."
+        },
+        {
+          "id": 4,
+          "text": "Versioned PRD/contract context and activity are visible; progress uses milestone value, QA and Client acceptance."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M13-F01",
+          "label": "Milestone filter",
+          "type": "Choice",
+          "required": true,
+          "validation": "Tasks belong to an effective milestone."
+        },
+        {
+          "id": "M13-F02",
+          "label": "Task title",
+          "type": "Text",
+          "required": true,
+          "validation": "Create/edit description only."
+        },
+        {
+          "id": "M13-F03",
+          "label": "Task description",
+          "type": "Long text",
+          "required": false,
+          "validation": "Cannot silently amend contractual terms."
+        },
+        {
+          "id": "M13-F04",
+          "label": "Task state",
+          "type": "Read-only / action",
+          "required": true,
+          "validation": "Role/state gates control transitions."
+        }
+      ],
+      "use_cases": [
+        "UC-12",
+        "UC-16"
+      ],
+      "expanded_use_cases": [
+        "UC-12",
+        "UC-16"
+      ],
+      "rules": [
+        "R09",
+        "R10",
+        "R19"
+      ],
+      "source_features": [
+        "7.5 FE-1",
+        "7.5 FE-2",
+        "7.5 FE-4",
+        "7.5 FE-7",
+        "7.7 FE-4"
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "Delivery, QA and acceptance",
+      "role": "Client / hired Freelancer",
+      "default": "failed",
+      "variant": "override",
+      "states": {
+        "failed": "Client review of returned failed QA",
+        "override": "Reasoned Client QA override",
+        "pending": "QA output unavailable / pending",
+        "passed": "Returned pass / explicit Client acceptance",
+        "low-confidence": "Returned pass with uncertain QA",
+        "freelancer": "Freelancer upload/submission",
+        "accepted": "Approved, payment eligibility rechecked",
+        "accepted-held": "Accepted but escrow remains held",
+        "revision": "Revision requested"
+      },
+      "primary_action": "Submit delivery / accept or request revision",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "The original returned QA score, verdict, confidence and criteria gaps are retained against the submitted version."
+        },
+        {
+          "id": 2,
+          "text": "Failed or low-confidence QA can be accepted only with an explicit Client override and reason; missing QA cannot be overridden."
+        },
+        {
+          "id": 3,
+          "text": "Acceptance records Approved, not Paid. Funding and project-wide holds independently gate release."
+        },
+        {
+          "id": 4,
+          "text": "Freelancer uploads follow file/storage limits. Allowed revisions preserve prior reports; extra scope uses an amendment."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M14-F01",
+          "label": "Delivery files",
+          "type": "File",
+          "required": true,
+          "validation": "Allowed project formats; 50 MB/file, 20 files/submission, 500 MB/project."
+        },
+        {
+          "id": "M14-F02",
+          "label": "Submission notes",
+          "type": "Long text",
+          "required": false,
+          "validation": "Refer to agreed acceptance evidence."
+        },
+        {
+          "id": "M14-F03",
+          "label": "QA verdict and confidence",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Preserve original result and version."
+        },
+        {
+          "id": "M14-F04",
+          "label": "Client override reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "Required only for failed/uncertain QA acceptance."
+        },
+        {
+          "id": "M14-F05",
+          "label": "Override confirmation",
+          "type": "Checkbox",
+          "required": true,
+          "validation": "Acknowledge known result; cannot bypass funding/hold."
+        },
+        {
+          "id": "M14-F06",
+          "label": "Revision reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "Identify unmet agreed criteria and allowed round."
+        }
+      ],
+      "use_cases": [
+        "UC-30",
+        "UC-31",
+        "UC-32",
+        "UC-33",
+        "UC-41",
+        "UC-42"
+      ],
+      "expanded_use_cases": [
+        "UC-30",
+        "UC-31",
+        "UC-32",
+        "UC-33",
+        "UC-41",
+        "UC-42",
+        "UC-55",
+        "UC-58"
+      ],
+      "rules": [
+        "R09",
+        "R10",
+        "R11",
+        "R13",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-6",
+        "7.3 FE-2",
+        "7.4 FE-4",
+        "7.5 FE-3",
+        "7.5 FE-5",
+        "7.6 FE-3",
+        "7.7 FE-1",
+        "7.7 FE-2",
+        "7.7 FE-3",
+        "7.7 FE-4",
+        "7.7 FE-5",
+        "7.7 FE-6",
+        "7.7 FE-7",
+        "7.9 FE-3",
+        "7.9 FE-4",
+        "7.10 FE-1",
+        "7.10 FE-2",
+        "7.10 FE-3",
+        "7.10 FE-5",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "Milestone escrow and payments",
+      "role": "Client / Freelancer as permitted",
+      "default": "funding",
+      "variant": "held",
+      "states": {
+        "funding": "Client funding preview",
+        "funded": "Verified simulated funding",
+        "held": "Project-wide escrow hold",
+        "freelancer": "Freelancer financial view",
+        "failed": "Test funding failed / retry"
+      },
+      "primary_action": "Confirm simulated funding / raise project concern",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Separate milestone allocations show base, funding, held, paid and refunded values in PKR."
+        },
+        {
+          "id": 2,
+          "text": "For Rs 10,000 base: Client funds 10,800, Freelancer receives 9,200, platform fees total 1,600."
+        },
+        {
+          "id": 3,
+          "text": "A valid deduplicated test-provider confirmation funds work; a failed/canceled callback does not."
+        },
+        {
+          "id": 4,
+          "text": "Either project party can raise a reasoned concern. All unsettled project escrow freezes; normal approval cannot unfreeze it."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M15-F01",
+          "label": "Milestone allocation",
+          "type": "Choice",
+          "required": true,
+          "validation": "Fund the selected effective milestone only."
+        },
+        {
+          "id": "M15-F02",
+          "label": "Agreed base (PKR)",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Both 8% fees use this base."
+        },
+        {
+          "id": "M15-F03",
+          "label": "Funding confirmation",
+          "type": "Checkbox",
+          "required": true,
+          "validation": "Explicit simulated total/fee acknowledgment."
+        },
+        {
+          "id": "M15-F04",
+          "label": "Concern reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "Required for project-wide hold request."
+        },
+        {
+          "id": "M15-F05",
+          "label": "Financial history",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Own/party-permitted invoices and states only."
+        }
+      ],
+      "use_cases": [
+        "UC-19",
+        "UC-29",
+        "UC-34"
+      ],
+      "expanded_use_cases": [
+        "UC-19",
+        "UC-29",
+        "UC-34"
+      ],
+      "rules": [
+        "R03",
+        "R05",
+        "R11",
+        "R12",
+        "R16",
+        "R18",
+        "R19"
+      ],
+      "source_features": [
+        "7.6 FE-1",
+        "7.6 FE-2",
+        "7.6 FE-4",
+        "7.6 FE-5",
+        "7.6 FE-6",
+        "7.6 FE-7"
+      ]
+    },
+    {
+      "id": "M16",
+      "title": "Project chat and summaries",
+      "role": "Both project parties",
+      "default": "summary-review",
+      "variant": "pinned",
+      "states": {
+        "summary-review": "Below-threshold summary review",
+        "pinned": "Party-approved summary",
+        "rejected": "Unpinned rejected summary",
+        "summary-unavailable": "Summary unavailable, chat usable"
+      },
+      "primary_action": "Send a message / review uncertain summary",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Chat, mentions, original messages and file references remain inside the authorized project thread."
+        },
+        {
+          "id": 2,
+          "text": "A summary trigger counts 50 new human messages, excluding generated/system entries."
+        },
+        {
+          "id": 3,
+          "text": "One party reviews a low-confidence summary before pinning. High-confidence results may pin automatically."
+        },
+        {
+          "id": 4,
+          "text": "Summary decisions preserve original chat and cannot create tasks, change terms, translate messages or release money."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M16-F01",
+          "label": "Message",
+          "type": "Long text",
+          "required": true,
+          "validation": "Nonempty human message; authenticated project thread."
+        },
+        {
+          "id": "M16-F02",
+          "label": "File reference",
+          "type": "Text",
+          "required": false,
+          "validation": "Only permitted project file references."
+        },
+        {
+          "id": "M16-F03",
+          "label": "Summary confidence",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Operational heuristic, not proof of correctness."
+        },
+        {
+          "id": "M16-F04",
+          "label": "Summary decision",
+          "type": "Choice",
+          "required": true,
+          "validation": "Approve/pin or reject; project parties only."
+        }
+      ],
+      "use_cases": [
+        "UC-13",
+        "UC-43"
+      ],
+      "expanded_use_cases": [
+        "UC-13",
+        "UC-43"
+      ],
+      "rules": [
+        "R14",
+        "R17",
+        "R18",
+        "R19"
+      ],
+      "source_features": [
+        "7.5 FE-5",
+        "7.9 FE-1",
+        "7.9 FE-4",
+        "7.9 FE-5",
+        "7.10 FE-3",
+        "7.10 FE-5"
+      ]
+    },
+    {
+      "id": "M17",
+      "title": "Support ticket and responses",
+      "role": "Marketplace user / Admin",
+      "default": "ticket",
+      "variant": "admin",
+      "states": {
+        "ticket": "Owner ticket history",
+        "new": "New support request",
+        "admin": "Admin triage and response",
+        "untriaged": "AI triage unavailable",
+        "reopen": "Reopen within seven days"
+      },
+      "primary_action": "Send reply / create ticket / record Admin resolution",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Users see their own ticket history; Admin handles category, priority, response and state."
+        },
+        {
+          "id": 2,
+          "text": "Unavailable triage leaves an untriaged visible ticket. Admin can correct returned suggestions with a reason."
+        },
+        {
+          "id": 3,
+          "text": "Reopen within seven days; later requests become linked follow-ups. The 24-hour unanswered flag is not a staffed SLA."
+        },
+        {
+          "id": 4,
+          "text": "A payment concern uses its explicit action and project hold flow; ticket text alone does not move funds."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M17-F01",
+          "label": "Ticket subject",
+          "type": "Text",
+          "required": true,
+          "validation": "Account, technical or payment request."
+        },
+        {
+          "id": "M17-F02",
+          "label": "Category",
+          "type": "Choice",
+          "required": true,
+          "validation": "Account, technical, payment or policy feedback."
+        },
+        {
+          "id": "M17-F03",
+          "label": "Description or reply",
+          "type": "Long text",
+          "required": true,
+          "validation": "Relevant permitted context; no secrets."
+        },
+        {
+          "id": "M17-F04",
+          "label": "Admin priority",
+          "type": "Choice",
+          "required": true,
+          "validation": "Admin only; correction needs a reason."
+        },
+        {
+          "id": "M17-F05",
+          "label": "Admin decision reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "For corrected priority/resolution."
+        }
+      ],
+      "use_cases": [
+        "UC-10",
+        "UC-19",
+        "UC-48"
+      ],
+      "expanded_use_cases": [
+        "UC-10",
+        "UC-19",
+        "UC-48",
+        "UC-55"
+      ],
+      "rules": [
+        "R05",
+        "R12",
+        "R14",
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-6",
+        "7.3 FE-2",
+        "7.4 FE-4",
+        "7.6 FE-6",
+        "7.6 FE-7",
+        "7.7 FE-5",
+        "7.9 FE-2",
+        "7.9 FE-3",
+        "7.9 FE-4",
+        "7.10 FE-1",
+        "7.10 FE-3",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M18",
+      "title": "Feedback and policy suggestions",
+      "role": "Marketplace user / Admin",
+      "default": "feedback",
+      "variant": "voted",
+      "states": {
+        "feedback": "Suggestion list",
+        "voted": "One account vote already recorded",
+        "suggestion": "Create suggestion",
+        "admin": "Admin moderation and status"
+      },
+      "primary_action": "Submit suggestion / vote once per account",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Feature and policy suggestions have visible Submitted/Under Review/Accepted/Rejected status."
+        },
+        {
+          "id": 2,
+          "text": "One account gets one vote, even when it holds both marketplace roles."
+        },
+        {
+          "id": 3,
+          "text": "Issue reporting routes to support rather than becoming a public dispute forum."
+        },
+        {
+          "id": 4,
+          "text": "Admin moderation records a reason; no extra AI moderation function is added."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M18-F01",
+          "label": "Suggestion title",
+          "type": "Text",
+          "required": true,
+          "validation": "Feature or policy suggestion."
+        },
+        {
+          "id": "M18-F02",
+          "label": "Suggestion details",
+          "type": "Long text",
+          "required": true,
+          "validation": "Describe the proposed improvement."
+        },
+        {
+          "id": "M18-F03",
+          "label": "Suggestion type",
+          "type": "Choice",
+          "required": true,
+          "validation": "Feature or policy; issues use support."
+        },
+        {
+          "id": "M18-F04",
+          "label": "Moderation reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "Admin only for hide/restore/status decision."
+        }
+      ],
+      "use_cases": [
+        "UC-11",
+        "UC-49"
+      ],
+      "expanded_use_cases": [
+        "UC-11",
+        "UC-49"
+      ],
+      "rules": [
+        "R17",
+        "R19"
+      ],
+      "source_features": [
+        "7.9 FE-6",
+        "7.9 FE-7"
+      ]
+    },
+    {
+      "id": "M19",
+      "title": "Platform and AI operations",
+      "role": "Admin",
+      "default": "overview",
+      "variant": "budget-warning",
+      "states": {
+        "overview": "Synthetic operational dashboard",
+        "budget-warning": "80% monthly token warning",
+        "loading": "Metrics loading",
+        "error": "Metrics unavailable"
+      },
+      "primary_action": "Open review queue / inspect permitted report",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Admin metrics separate funding/held/recognized fees and never call deposits revenue."
+        },
+        {
+          "id": 2,
+          "text": "Technical schema-valid completion and human agreement use separate labels and denominators."
+        },
+        {
+          "id": 3,
+          "text": "Human agreement remains Not evaluated; all visible operational numbers are synthetic examples."
+        },
+        {
+          "id": 4,
+          "text": "Usage, confidence, interventions, fraud, QA and held-fund queues lead to purpose-authorized review."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M19-F01",
+          "label": "Reporting period",
+          "type": "Choice",
+          "required": true,
+          "validation": "Label the period and denominators."
+        },
+        {
+          "id": "M19-F02",
+          "label": "Report format",
+          "type": "Choice",
+          "required": true,
+          "validation": "Authorized PDF/CSV, at most 5,000 rows."
+        },
+        {
+          "id": "M19-F03",
+          "label": "AI budget usage",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Warn at 80%; hold new external calls at 100%."
+        }
+      ],
+      "use_cases": [
+        "UC-09",
+        "UC-17",
+        "UC-18",
+        "UC-53"
+      ],
+      "expanded_use_cases": [
+        "UC-09",
+        "UC-17",
+        "UC-18",
+        "UC-53"
+      ],
+      "rules": [
+        "R03",
+        "R14",
+        "R15",
+        "R16",
+        "R18",
+        "R19"
+      ],
+      "source_features": [
+        "7.5 FE-6",
+        "7.8 FE-1",
+        "7.8 FE-2",
+        "7.8 FE-3",
+        "7.8 FE-4",
+        "7.8 FE-5",
+        "7.8 FE-6",
+        "7.8 FE-7",
+        "7.9 FE-1",
+        "7.10 FE-6"
+      ]
+    },
+    {
+      "id": "M20",
+      "title": "Verification and moderation queue",
+      "role": "Admin",
+      "default": "identity",
+      "variant": "unavailable",
+      "states": {
+        "identity": "Mock declaration/reference review",
+        "evidence": "Private competence evidence",
+        "proposal": "Returned suspicious/uncertain result",
+        "unavailable": "Missing required score: publication blocked",
+        "account": "Reasoned account enforcement"
+      },
+      "primary_action": "Record a reasoned Admin review decision",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Separate queues distinguish mock identity, private skill evidence, content screening and account enforcement."
+        },
+        {
+          "id": 2,
+          "text": "Returned suspicious/uncertain outputs can be reviewed with a reason, while mandatory fields still need correction."
+        },
+        {
+          "id": 3,
+          "text": "An unavailable required screen/score cannot be invented or bypassed by Admin approval."
+        },
+        {
+          "id": 4,
+          "text": "Account restriction is an explicit human decision; a CAP-07 score alone never enforces it."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M20-F01",
+          "label": "Review queue",
+          "type": "Choice",
+          "required": true,
+          "validation": "Identity, evidence, submissions or account flags."
+        },
+        {
+          "id": "M20-F02",
+          "label": "Synthetic verification reference",
+          "type": "Read-only",
+          "required": true,
+          "validation": "No real ID image/biometric collection."
+        },
+        {
+          "id": "M20-F03",
+          "label": "Existing risk/score output",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Returned provenance/confidence; absent output stays pending."
+        },
+        {
+          "id": "M20-F04",
+          "label": "Admin review reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "Required for approve/reject/enforcement decisions."
+        }
+      ],
+      "use_cases": [
+        "UC-44",
+        "UC-45",
+        "UC-46",
+        "UC-47",
+        "UC-49"
+      ],
+      "expanded_use_cases": [
+        "UC-44",
+        "UC-45",
+        "UC-46",
+        "UC-47",
+        "UC-49"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R08",
+        "R14",
+        "R15",
+        "R17",
+        "R19"
+      ],
+      "source_features": [
+        "7.1 FE-1",
+        "7.1 FE-2",
+        "7.1 FE-4",
+        "7.1 FE-6",
+        "7.3 FE-7",
+        "7.5 FE-5",
+        "7.9 FE-7",
+        "7.10 FE-5"
+      ]
+    },
+    {
+      "id": "M21",
+      "title": "Held-project review and settlement",
+      "role": "Admin",
+      "default": "settlement",
+      "variant": "settled-held",
+      "states": {
+        "settlement": "Final partial allocation preview",
+        "settled-held": "Allocation recorded; another concern remains",
+        "ready-unfreeze": "All holding concerns resolved",
+        "invalid": "Missing reason / invalid earned base"
+      },
+      "primary_action": "Confirm held-fund disposition / explicitly unfreeze",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "Admin first records a support/fraud/payment purpose before reading project PRD, contract, chat, files, QA or payments."
+        },
+        {
+          "id": 2,
+          "text": "Release, refund and partial settlement are alternative dispositions; paid history cannot be clawed back automatically."
+        },
+        {
+          "id": 3,
+          "text": "With M=10,000 and E=4,000: Freelancer net 3,680, Client refund 6,480, fees 640; total equals funded 10,800."
+        },
+        {
+          "id": 4,
+          "text": "All holding concerns must be resolved before explicit unfreeze. Partial settlement is not a successful-project award."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M21-F01",
+          "label": "Review purpose",
+          "type": "Choice",
+          "required": true,
+          "validation": "Support, fraud or payment; access is logged."
+        },
+        {
+          "id": "M21-F02",
+          "label": "Settlement outcome",
+          "type": "Choice",
+          "required": true,
+          "validation": "Full earned release, full refund or final partial settlement."
+        },
+        {
+          "id": "M21-F03",
+          "label": "Earned base E (PKR)",
+          "type": "Money",
+          "required": true,
+          "validation": "0 <= E <= funded base M; no duplicate disposition."
+        },
+        {
+          "id": "M21-F04",
+          "label": "Settlement reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "Required and retained with outcome."
+        },
+        {
+          "id": "M21-F05",
+          "label": "Allocation confirmation",
+          "type": "Checkbox",
+          "required": true,
+          "validation": "Acknowledge conserved amounts and final disposition."
+        }
+      ],
+      "use_cases": [
+        "UC-50",
+        "UC-51"
+      ],
+      "expanded_use_cases": [
+        "UC-50",
+        "UC-51",
+        "UC-60",
+        "UC-63"
+      ],
+      "rules": [
+        "R03",
+        "R11",
+        "R12",
+        "R19"
+      ],
+      "source_features": [
+        "7.1 FE-7",
+        "7.5 FE-7",
+        "7.6 FE-4",
+        "7.6 FE-5",
+        "7.6 FE-6",
+        "7.6 FE-7",
+        "7.10 FE-5",
+        "7.10 FE-7"
+      ]
+    },
+    {
+      "id": "M22",
+      "title": "AI registry, call history and audit",
+      "role": "Admin",
+      "default": "registry",
+      "variant": "budget-hold",
+      "states": {
+        "registry": "Fixed 3 Agents / 9 Capabilities",
+        "call-history": "Versioned output/approval history",
+        "audit": "Purpose-based append-only audit inspection",
+        "budget-hold": "Token ceiling blocks new external AI calls",
+        "configuration": "Versioned configuration draft"
+      },
+      "primary_action": "Review configuration / save a future version",
+      "annotations": [
+        {
+          "id": 1,
+          "text": "The registry contains exactly AG-01..03 and CAP-01..09, with threshold, trigger, human gate and usage metadata."
+        },
+        {
+          "id": 2,
+          "text": "Configuration edits apply to future jobs under an audited version; saved historical scores remain unchanged."
+        },
+        {
+          "id": 3,
+          "text": "At the 1,000,000-token monthly ceiling, required-check workflows stay pending while ordinary account/history/chat remain usable."
+        },
+        {
+          "id": 4,
+          "text": "AI input references, outputs, acknowledgments and authorized Admin reads/exports are audited without raw secrets or identity files."
+        }
+      ],
+      "fields": [
+        {
+          "id": "M22-F01",
+          "label": "Registry function",
+          "type": "Choice",
+          "required": true,
+          "validation": "Fixed 12 functions; cannot add a thirteenth."
+        },
+        {
+          "id": "M22-F02",
+          "label": "Confidence threshold",
+          "type": "Decimal",
+          "required": true,
+          "validation": "0-1; human gates remain in force."
+        },
+        {
+          "id": "M22-F03",
+          "label": "Monthly provider token budget",
+          "type": "Integer",
+          "required": true,
+          "validation": "Initial 1,000,000; audited configuration change."
+        },
+        {
+          "id": "M22-F04",
+          "label": "Configuration reason",
+          "type": "Long text",
+          "required": true,
+          "validation": "Required; versioned future effect."
+        },
+        {
+          "id": "M22-F05",
+          "label": "Audit purpose",
+          "type": "Text",
+          "required": true,
+          "validation": "Required operational purpose for authorized inspection/export."
+        },
+        {
+          "id": "M22-F06",
+          "label": "Module",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Selected function module."
+        },
+        {
+          "id": "M22-F07",
+          "label": "Tier / identifier",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Agent or Capability, using the fixed registry ID."
+        },
+        {
+          "id": "M22-F08",
+          "label": "Trigger",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Explicit event requesting the selected function."
+        },
+        {
+          "id": "M22-F09",
+          "label": "Output type",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Validated returned output type."
+        },
+        {
+          "id": "M22-F10",
+          "label": "Human gate",
+          "type": "Read-only",
+          "required": true,
+          "validation": "Required acknowledgment or review; cannot bypass mandatory output."
+        }
+      ],
+      "use_cases": [
+        "UC-52",
+        "UC-53",
+        "UC-54"
+      ],
+      "expanded_use_cases": [
+        "UC-52",
+        "UC-53",
+        "UC-54",
+        "UC-63"
+      ],
+      "rules": [
+        "R14",
+        "R16",
+        "R19",
+        "R20"
+      ],
+      "source_features": [
+        "7.1 FE-7",
+        "7.5 FE-7",
+        "7.8 FE-3",
+        "7.8 FE-4",
+        "7.8 FE-6",
+        "7.8 FE-7",
+        "7.10 FE-1",
+        "7.10 FE-4",
+        "7.10 FE-6",
+        "7.10 FE-7"
+      ]
+    }
+  ],
+  "critical_states": [
+    [
+      "M08",
+      "pending"
+    ],
+    [
+      "M10",
+      "unavailable"
+    ],
+    [
+      "M12",
+      "amendment"
+    ],
+    [
+      "M14",
+      "override"
+    ],
+    [
+      "M15",
+      "held"
+    ],
+    [
+      "M20",
+      "unavailable"
+    ],
+    [
+      "M21",
+      "settled-held"
+    ],
+    [
+      "M22",
+      "budget-hold"
+    ]
+  ],
+  "synthetic_example": {
+    "client": "Areeba Khan",
+    "freelancer": "Sana Iqbal",
+    "admin": "Nida Ahmed",
+    "project": "Campus Society Event Portal",
+    "project_base_pkr": 30000,
+    "milestone_base_pkr": 10000,
+    "client_fee_pkr": 800,
+    "freelancer_fee_pkr": 800,
+    "client_funding_pkr": 10800,
+    "freelancer_net_pkr": 9200,
+    "platform_fees_pkr": 1600,
+    "completed_projects": 3,
+    "competency_points": 59,
+    "badge": "Silver",
+    "available_credits": 11,
+    "reserved_credits": 1
+  }
+}

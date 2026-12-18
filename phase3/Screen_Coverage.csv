@@ -1,0 +1,23 @@
+Screen,Role,Use cases,Included supporting behavior,Phase 1 rules,Source features,Default state,Captured variant
+M01,Visitor / Account Holder,UC-01; UC-02; UC-03; UC-04; UC-05; UC-09,UC-01; UC-02; UC-03; UC-04; UC-05; UC-09,R02; R03; R18; R19,7.1 FE-1; 7.9 FE-1,register,invalid
+M02,Client / Freelancer,UC-01; UC-06; UC-07; UC-08; UC-35,UC-01; UC-06; UC-07; UC-08; UC-35,R02; R03; R05; R07; R15; R18; R19,7.1 FE-1; 7.1 FE-2; 7.1 FE-3; 7.3 FE-7; 7.4 FE-5,profile,activate
+M03,Freelancer / permitted Client summary,UC-36; UC-37; UC-61,UC-36; UC-37; UC-61,R03; R04; R05; R15; R19,7.1 FE-3; 7.1 FE-4; 7.1 FE-5; 7.4 FE-5; 7.8 FE-2,passport,evidence
+M04,Client,UC-09; UC-17; UC-18,UC-09; UC-17; UC-18,R03; R15; R16; R18; R19,7.5 FE-6; 7.8 FE-1; 7.8 FE-2; 7.8 FE-4; 7.8 FE-5; 7.8 FE-6; 7.8 FE-7; 7.9 FE-1,overview,notifications
+M05,Freelancer,UC-09; UC-17; UC-18; UC-40; UC-61,UC-09; UC-17; UC-18; UC-40; UC-61,R03; R04; R05; R15; R16; R18; R19,7.1 FE-3; 7.1 FE-4; 7.4 FE-5; 7.5 FE-6; 7.8 FE-1; 7.8 FE-2; 7.8 FE-4; 7.8 FE-5; 7.8 FE-6; 7.8 FE-7; 7.9 FE-1,overview,credits
+M06,Freelancer,UC-38,UC-38,R03; R07,7.3 FE-1; 7.3 FE-3; 7.3 FE-7,feed,empty
+M07,Client,UC-20; UC-21,UC-20; UC-21; UC-55,R02; R06; R14; R19; R20,7.1 FE-6; 7.2 FE-1; 7.2 FE-2; 7.2 FE-3; 7.2 FE-4; 7.2 FE-5; 7.2 FE-6; 7.3 FE-2; 7.4 FE-4; 7.7 FE-5; 7.9 FE-3; 7.9 FE-4; 7.10 FE-1; 7.10 FE-2; 7.10 FE-3; 7.10 FE-7,brief,milestones
+M08,Client,UC-21; UC-22,UC-21; UC-22; UC-55; UC-56,R02; R03; R06; R08; R14; R19; R20,7.1 FE-6; 7.2 FE-2; 7.2 FE-3; 7.2 FE-4; 7.2 FE-5; 7.2 FE-6; 7.2 FE-7; 7.3 FE-1; 7.3 FE-2; 7.4 FE-1; 7.4 FE-4; 7.7 FE-5; 7.9 FE-3; 7.9 FE-4; 7.10 FE-1; 7.10 FE-2; 7.10 FE-3; 7.10 FE-7,review,pending
+M09,Client,UC-23; UC-24,UC-23; UC-24; UC-55,R03; R05; R07; R14; R19; R20,7.1 FE-6; 7.3 FE-1; 7.3 FE-2; 7.3 FE-3; 7.3 FE-4; 7.3 FE-5; 7.3 FE-6; 7.3 FE-7; 7.4 FE-4; 7.7 FE-5; 7.9 FE-3; 7.9 FE-4; 7.10 FE-1; 7.10 FE-2; 7.10 FE-3; 7.10 FE-7,matches,low-confidence
+M10,Freelancer,UC-39; UC-40; UC-65,UC-39; UC-40; UC-55; UC-56; UC-57; UC-64; UC-65,R02; R03; R05; R07; R08; R14; R19; R20,7.1 FE-6; 7.3 FE-2; 7.3 FE-3; 7.4 FE-1; 7.4 FE-4; 7.4 FE-5; 7.7 FE-5; 7.8 FE-2; 7.9 FE-3; 7.9 FE-4; 7.10 FE-1; 7.10 FE-3; 7.10 FE-7,invited,unavailable
+M11,Client / own applicant,UC-25; UC-26; UC-27,UC-25; UC-26; UC-27; UC-55,R08; R09; R14; R19; R20,7.1 FE-6; 7.3 FE-2; 7.4 FE-2; 7.4 FE-3; 7.4 FE-4; 7.4 FE-6; 7.7 FE-5; 7.9 FE-3; 7.9 FE-4; 7.10 FE-1; 7.10 FE-3; 7.10 FE-7,proposals,counteroffer
+M12,Both project parties,UC-14; UC-15; UC-27; UC-28,UC-14; UC-15; UC-27; UC-28; UC-55,R09; R11; R12; R14; R19; R20,7.1 FE-6; 7.2 FE-7; 7.3 FE-2; 7.4 FE-4; 7.4 FE-6; 7.4 FE-7; 7.5 FE-1; 7.5 FE-5; 7.7 FE-5; 7.9 FE-3; 7.9 FE-4; 7.10 FE-1; 7.10 FE-3; 7.10 FE-5; 7.10 FE-7,review,amendment
+M13,Client / hired Freelancer,UC-12; UC-16,UC-12; UC-16,R09; R10; R19,7.5 FE-1; 7.5 FE-2; 7.5 FE-4; 7.5 FE-7; 7.7 FE-4,board,unfunded
+M14,Client / hired Freelancer,UC-30; UC-31; UC-32; UC-33; UC-41; UC-42,UC-30; UC-31; UC-32; UC-33; UC-41; UC-42; UC-55; UC-58,R09; R10; R11; R13; R14; R19; R20,7.1 FE-6; 7.3 FE-2; 7.4 FE-4; 7.5 FE-3; 7.5 FE-5; 7.6 FE-3; 7.7 FE-1; 7.7 FE-2; 7.7 FE-3; 7.7 FE-4; 7.7 FE-5; 7.7 FE-6; 7.7 FE-7; 7.9 FE-3; 7.9 FE-4; 7.10 FE-1; 7.10 FE-2; 7.10 FE-3; 7.10 FE-5; 7.10 FE-7,failed,override
+M15,Client / Freelancer as permitted,UC-19; UC-29; UC-34,UC-19; UC-29; UC-34,R03; R05; R11; R12; R16; R18; R19,7.6 FE-1; 7.6 FE-2; 7.6 FE-4; 7.6 FE-5; 7.6 FE-6; 7.6 FE-7,funding,held
+M16,Both project parties,UC-13; UC-43,UC-13; UC-43,R14; R17; R18; R19,7.5 FE-5; 7.9 FE-1; 7.9 FE-4; 7.9 FE-5; 7.10 FE-3; 7.10 FE-5,summary-review,pinned
+M17,Marketplace user / Admin,UC-10; UC-19; UC-48,UC-10; UC-19; UC-48; UC-55,R05; R12; R14; R17; R18; R19; R20,7.1 FE-6; 7.3 FE-2; 7.4 FE-4; 7.6 FE-6; 7.6 FE-7; 7.7 FE-5; 7.9 FE-2; 7.9 FE-3; 7.9 FE-4; 7.10 FE-1; 7.10 FE-3; 7.10 FE-7,ticket,admin
+M18,Marketplace user / Admin,UC-11; UC-49,UC-11; UC-49,R17; R19,7.9 FE-6; 7.9 FE-7,feedback,voted
+M19,Admin,UC-09; UC-17; UC-18; UC-53,UC-09; UC-17; UC-18; UC-53,R03; R14; R15; R16; R18; R19,7.5 FE-6; 7.8 FE-1; 7.8 FE-2; 7.8 FE-3; 7.8 FE-4; 7.8 FE-5; 7.8 FE-6; 7.8 FE-7; 7.9 FE-1; 7.10 FE-6,overview,budget-warning
+M20,Admin,UC-44; UC-45; UC-46; UC-47; UC-49,UC-44; UC-45; UC-46; UC-47; UC-49,R02; R03; R04; R05; R08; R14; R15; R17; R19,7.1 FE-1; 7.1 FE-2; 7.1 FE-4; 7.1 FE-6; 7.3 FE-7; 7.5 FE-5; 7.9 FE-7; 7.10 FE-5,identity,unavailable
+M21,Admin,UC-50; UC-51,UC-50; UC-51; UC-60; UC-63,R03; R11; R12; R19,7.1 FE-7; 7.5 FE-7; 7.6 FE-4; 7.6 FE-5; 7.6 FE-6; 7.6 FE-7; 7.10 FE-5; 7.10 FE-7,settlement,settled-held
+M22,Admin,UC-52; UC-53; UC-54,UC-52; UC-53; UC-54; UC-63,R14; R16; R19; R20,7.1 FE-7; 7.5 FE-7; 7.8 FE-3; 7.8 FE-4; 7.8 FE-6; 7.8 FE-7; 7.10 FE-1; 7.10 FE-4; 7.10 FE-6; 7.10 FE-7,registry,budget-hold

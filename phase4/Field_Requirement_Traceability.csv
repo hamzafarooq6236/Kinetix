@@ -1,0 +1,131 @@
+﻿Screen,Field,Label,Type,Conditional required,Validation or visibility,Validation requirement,Feature requirements
+M01,M01-F01,Email address,Email,True,Normalized unique email at registration; neutral recovery response.,FR-UI-01,FR-001; FR-002; FR-003; FR-004; FR-005; FR-009
+M01,M01-F02,Password,Password,True,15-128 characters; reject compromised values at the service boundary.,FR-UI-01,FR-001; FR-002; FR-003; FR-004; FR-005; FR-009
+M01,M01-F03,Starting role,Choice,True,Client or Freelancer only; no Admin option.,FR-UI-01,FR-001; FR-002; FR-003; FR-004; FR-005; FR-009
+M01,M01-F04,Display name,Text,True,Required for registration; saved to the shared profile.,FR-UI-01,FR-001; FR-002; FR-003; FR-004; FR-005; FR-009
+M02,M02-F01,Display name,Text,True,Own shared profile only.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F02,Contact email,Read-only,True,Confirmation status cannot be self-awarded.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F03,Timezone,Choice,True,Default Asia/Karachi; dates are labeled PKT.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F04,Skills,Text,True,Required for Freelancer activation; normalized skill terms.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F05,Availability,Choice,True,"Available, Limited or Unavailable.",FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F06,Minimum project budget (PKR),Money,False,Nonnegative decimal; affects eligibility.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F07,Synthetic verification reference,Text,True,Synthetic reference and declaration only.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F08,Mock identity declaration,Checkbox,True,Required before request; no real identity document upload.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F09,Freelancer headline,Text,True,Required for Freelancer profile completion.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F10,Freelancer description,Long text,True,Required role description.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F11,Supported work category,Choice,True,At least one supported category for Freelancer activation.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F12,Client classification,Choice,True,Individual or Organization.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F13,Organization name,Text,False,Optional for an Organization Client.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M02,M02-F14,Portfolio reference,Text,False,Optional; raw private credentials are separate.,FR-UI-02,FR-001; FR-006; FR-007; FR-008; FR-035
+M03,M03-F01,Skill or credential title,Text,True,Identify the competence evidence.,FR-UI-03,FR-036; FR-037; FR-061
+M03,M03-F02,Issuer,Text,True,Record the supplied issuer; do not invent test scores.,FR-UI-03,FR-036; FR-037; FR-061
+M03,M03-F03,Issue date,Date,True,Valid date not after expiry.,FR-UI-03,FR-036; FR-037; FR-061
+M03,M03-F04,Expiry date,Date,False,Optional; expired evidence loses its separate contribution.,FR-UI-03,FR-036; FR-037; FR-061
+M03,M03-F05,Evidence file,File,True,"PDF/PNG/JPEG, at most 10 MB; private raw file.",FR-UI-03,FR-036; FR-037; FR-061
+M03,M03-F06,Credential reference,Text,False,Optional issuer/reference information.,FR-UI-03,FR-036; FR-037; FR-061
+M03,M03-F07,Relevant skills,Text,True,Identify the skills supported by the evidence.,FR-UI-03,FR-036; FR-037; FR-061
+M03,M03-F08,Issuer assessment score,Text,False,Only if explicitly evidenced by the external issuer; otherwise Not Assessed.,FR-UI-03,FR-036; FR-037; FR-061
+M04,M04-F01,Project status filter,Choice,False,Filter the Client's own projects.,FR-UI-04,FR-009; FR-017; FR-018
+M04,M04-F02,Report format,Choice,True,"PDF or CSV; at most 5,000 permitted rows.",FR-UI-04,FR-009; FR-017; FR-018
+M04,M04-F03,Notification state,Read-only,False,Unread/read state belongs to the current account.,FR-UI-04,FR-009; FR-017; FR-018
+M05,M05-F01,Work status filter,Choice,False,Own hired projects only.,FR-UI-05,FR-009; FR-017; FR-018; FR-040; FR-061
+M05,M05-F02,Report format,Choice,True,Own permitted PDF/CSV data.,FR-UI-05,FR-009; FR-017; FR-018; FR-040; FR-061
+M05,M05-F03,Credit history type,Choice,False,"Charges, reservations, rewards and refunds are distinct.",FR-UI-05,FR-009; FR-017; FR-018; FR-040; FR-061
+M06,M06-F01,Search matched projects,Search,False,Search only the existing eligible feed.,FR-UI-06,FR-038
+M06,M06-F02,Work category,Choice,False,Filter eligible items; does not expand visibility.,FR-UI-06,FR-038
+M06,M06-F03,Invitation filter,Choice,False,All eligible or priority invitations only.,FR-UI-06,FR-038
+M07,M07-F01,Project title,Text,True,Required core PRD item.,FR-UI-07,FR-020; FR-021
+M07,M07-F02,Work category,Choice,True,Supported work category.,FR-UI-07,FR-020; FR-021
+M07,M07-F03,Problem and goals,Long text,True,Required; actual Client input.,FR-UI-07,FR-020; FR-021
+M07,M07-F04,Project budget (PKR),Money,True,Positive base budget; milestone bases must sum to it.,FR-UI-07,FR-020; FR-021
+M07,M07-F05,Delivery deadline (PKT),Date,True,Milestone dates fit this deadline.,FR-UI-07,FR-020; FR-021
+M07,M07-F06,Target users,Text,True,Required core PRD item.,FR-UI-07,FR-020; FR-021
+M07,M07-F07,Deliverables,Long text,True,Named outputs; no open-ended invented scope.,FR-UI-07,FR-020; FR-021
+M07,M07-F08,Constraints and exclusions,Long text,True,Explicit None is allowed when confirmed.,FR-UI-07,FR-020; FR-021
+M07,M07-F09,Required skills,Text,True,Normalized required skill terms.,FR-UI-07,FR-020; FR-021
+M07,M07-F10,Revisions per milestone,Integer,True,Initial visible default 2; mutually agreed later.,FR-UI-07,FR-020; FR-021
+M07,M07-F11,Milestone title,Text,True,Named milestone deliverable.,FR-UI-07,FR-020; FR-021
+M07,M07-F12,Milestone base (PKR),Money,True,All milestone bases sum to project budget.,FR-UI-07,FR-020; FR-021
+M07,M07-F13,Milestone date (PKT),Date,True,Within project deadline.,FR-UI-07,FR-020; FR-021
+M07,M07-F14,Milestone acceptance criteria,Long text,True,Observable mandatory pass conditions.,FR-UI-07,FR-020; FR-021
+M07,M07-F15,Explicit exclusions,Long text,True,Confirmed None is permitted; do not invent exclusions.,FR-UI-07,FR-020; FR-021
+M07,M07-F16,Overall success criteria,Long text,True,Required core PRD item.,FR-UI-07,FR-020; FR-021
+M07,M07-F17,Technical preferences,Text,False,Optional checklist item 15.,FR-UI-07,FR-020; FR-021
+M07,M07-F18,Reference assets,Text,False,Optional checklist item 16.,FR-UI-07,FR-020; FR-021
+M07,M07-F19,Dependencies,Text,False,Optional checklist item 17.,FR-UI-07,FR-020; FR-021
+M07,M07-F20,Risks and assumptions,Text,False,Optional checklist item 18.,FR-UI-07,FR-020; FR-021
+M07,M07-F21,Communication preferences,Text,False,Optional checklist item 19.,FR-UI-07,FR-020; FR-021
+M07,M07-F22,Preferred start window,Text,False,Optional checklist item 20.,FR-UI-07,FR-020; FR-021
+M08,M08-F01,PRD version,Read-only,True,The exact version is retained with approval.,FR-UI-08,FR-021; FR-022
+M08,M08-F02,Checklist coverage,Read-only,True,All 14 core; at least 16 of 20 total.,FR-UI-08,FR-021; FR-022
+M08,M08-F03,Client approval acknowledgment,Checkbox,True,Explicit review/approval of the shown version.,FR-UI-08,FR-021; FR-022
+M08,M08-F04,Posting screening status,Read-only,True,No missing-output or pending-screening bypass.,FR-UI-08,FR-021; FR-022
+M09,M09-F01,Candidate filter,Choice,False,Only stored eligible candidates.,FR-UI-09,FR-023; FR-024
+M09,M09-F02,Candidate decision,Choice,True,"Shortlist, reject or invite; no contract award here.",FR-UI-09,FR-023; FR-024
+M09,M09-F03,Shortlist confirmation,Checkbox,True,Required when the returned shortlist is below threshold.,FR-UI-09,FR-023; FR-024
+M10,M10-F01,Proposed approach,Long text,True,Relevant approach against the approved PRD.,FR-UI-10,FR-039; FR-040; FR-065
+M10,M10-F02,Proposed base amount (PKR),Money,True,Positive amount; both 8% fee effects are disclosed.,FR-UI-10,FR-039; FR-040; FR-065
+M10,M10-F03,Delivery date (PKT),Date,True,Valid date consistent with offered terms.,FR-UI-10,FR-039; FR-040; FR-065
+M10,M10-F04,Relevant evidence links,Text,False,Permitted portfolio/evidence references.,FR-UI-10,FR-039; FR-040; FR-065
+M10,M10-F05,Revision allowance,Integer,True,Visible offered count; initial example 2.,FR-UI-10,FR-039; FR-040; FR-065
+M10,M10-F06,Proposal visibility,Read-only,True,Only after valid required checks/scoring.,FR-UI-10,FR-039; FR-040; FR-065
+M11,M11-F01,Proposal sort,Choice,False,"Stored score, amount, date, verification or status.",FR-UI-11,FR-025; FR-026; FR-027
+M11,M11-F02,Counter-offer base (PKR),Money,True,Positive agreed base; versioned offer.,FR-UI-11,FR-025; FR-026; FR-027
+M11,M11-F03,Counter-offer date (PKT),Date,True,Within mutually proposed terms.,FR-UI-11,FR-025; FR-026; FR-027
+M11,M11-F04,Revision allowance,Integer,True,Explicit versioned term.,FR-UI-11,FR-025; FR-026; FR-027
+M11,M11-F05,Deliverable clarification,Long text,False,Material PRD changes require Client reapproval.,FR-UI-11,FR-025; FR-026; FR-027
+M12,M12-F01,Contract version,Read-only,True,Same version for both acknowledgments.,FR-UI-12,FR-014; FR-015; FR-027; FR-028
+M12,M12-F02,Review acknowledgment,Checkbox,True,Explicit party acknowledgment; never impersonate the other party.,FR-UI-12,FR-014; FR-015; FR-027; FR-028
+M12,M12-F03,Amendment reason,Long text,True,Explain changed unaccepted scope/terms.,FR-UI-12,FR-014; FR-015; FR-027; FR-028
+M12,M12-F04,Revised milestone base (PKR),Money,True,Only eligible unaccepted work; preserve paid amounts.,FR-UI-12,FR-014; FR-015; FR-027; FR-028
+M12,M12-F05,Amendment acknowledgment,Checkbox,True,Both parties on the same new version.,FR-UI-12,FR-014; FR-015; FR-027; FR-028
+M13,M13-F01,Milestone filter,Choice,True,Tasks belong to an effective milestone.,FR-UI-13,FR-012; FR-016
+M13,M13-F02,Task title,Text,True,Create/edit description only.,FR-UI-13,FR-012; FR-016
+M13,M13-F03,Task description,Long text,False,Cannot silently amend contractual terms.,FR-UI-13,FR-012; FR-016
+M13,M13-F04,Task state,Read-only / action,True,Role/state gates control transitions.,FR-UI-13,FR-012; FR-016
+M14,M14-F01,Delivery files,File,True,"Allowed project formats; 50 MB/file, 20 files/submission, 500 MB/project.",FR-UI-14,FR-030; FR-031; FR-032; FR-033; FR-041; FR-042
+M14,M14-F02,Submission notes,Long text,False,Refer to agreed acceptance evidence.,FR-UI-14,FR-030; FR-031; FR-032; FR-033; FR-041; FR-042
+M14,M14-F03,QA verdict and confidence,Read-only,True,Preserve original result and version.,FR-UI-14,FR-030; FR-031; FR-032; FR-033; FR-041; FR-042
+M14,M14-F04,Client override reason,Long text,True,Required only for failed/uncertain QA acceptance.,FR-UI-14,FR-030; FR-031; FR-032; FR-033; FR-041; FR-042
+M14,M14-F05,Override confirmation,Checkbox,True,Acknowledge known result; cannot bypass funding/hold.,FR-UI-14,FR-030; FR-031; FR-032; FR-033; FR-041; FR-042
+M14,M14-F06,Revision reason,Long text,True,Identify unmet agreed criteria and allowed round.,FR-UI-14,FR-030; FR-031; FR-032; FR-033; FR-041; FR-042
+M15,M15-F01,Milestone allocation,Choice,True,Fund the selected effective milestone only.,FR-UI-15,FR-019; FR-029; FR-034
+M15,M15-F02,Agreed base (PKR),Read-only,True,Both 8% fees use this base.,FR-UI-15,FR-019; FR-029; FR-034
+M15,M15-F03,Funding confirmation,Checkbox,True,Explicit simulated total/fee acknowledgment.,FR-UI-15,FR-019; FR-029; FR-034
+M15,M15-F04,Concern reason,Long text,True,Required for project-wide hold request.,FR-UI-15,FR-019; FR-029; FR-034
+M15,M15-F05,Financial history,Read-only,True,Own/party-permitted invoices and states only.,FR-UI-15,FR-019; FR-029; FR-034
+M16,M16-F01,Message,Long text,True,Nonempty human message; authenticated project thread.,FR-UI-16,FR-013; FR-043
+M16,M16-F02,File reference,Text,False,Only permitted project file references.,FR-UI-16,FR-013; FR-043
+M16,M16-F03,Summary confidence,Read-only,True,"Operational heuristic, not proof of correctness.",FR-UI-16,FR-013; FR-043
+M16,M16-F04,Summary decision,Choice,True,Approve/pin or reject; project parties only.,FR-UI-16,FR-013; FR-043
+M17,M17-F01,Ticket subject,Text,True,"Account, technical or payment request.",FR-UI-17,FR-010; FR-019; FR-048
+M17,M17-F02,Category,Choice,True,"Account, technical, payment or policy feedback.",FR-UI-17,FR-010; FR-019; FR-048
+M17,M17-F03,Description or reply,Long text,True,Relevant permitted context; no secrets.,FR-UI-17,FR-010; FR-019; FR-048
+M17,M17-F04,Admin priority,Choice,True,Admin only; correction needs a reason.,FR-UI-17,FR-010; FR-019; FR-048
+M17,M17-F05,Admin decision reason,Long text,True,For corrected priority/resolution.,FR-UI-17,FR-010; FR-019; FR-048
+M18,M18-F01,Suggestion title,Text,True,Feature or policy suggestion.,FR-UI-18,FR-011; FR-049
+M18,M18-F02,Suggestion details,Long text,True,Describe the proposed improvement.,FR-UI-18,FR-011; FR-049
+M18,M18-F03,Suggestion type,Choice,True,Feature or policy; issues use support.,FR-UI-18,FR-011; FR-049
+M18,M18-F04,Moderation reason,Long text,True,Admin only for hide/restore/status decision.,FR-UI-18,FR-011; FR-049
+M19,M19-F01,Reporting period,Choice,True,Label the period and denominators.,FR-UI-19,FR-009; FR-017; FR-018; FR-053
+M19,M19-F02,Report format,Choice,True,"Authorized PDF/CSV, at most 5,000 rows.",FR-UI-19,FR-009; FR-017; FR-018; FR-053
+M19,M19-F03,AI budget usage,Read-only,True,Warn at 80%; hold new external calls at 100%.,FR-UI-19,FR-009; FR-017; FR-018; FR-053
+M20,M20-F01,Review queue,Choice,True,"Identity, evidence, submissions or account flags.",FR-UI-20,FR-044; FR-045; FR-046; FR-047; FR-049
+M20,M20-F02,Synthetic verification reference,Read-only,True,No real ID image/biometric collection.,FR-UI-20,FR-044; FR-045; FR-046; FR-047; FR-049
+M20,M20-F03,Existing risk/score output,Read-only,True,Returned provenance/confidence; absent output stays pending.,FR-UI-20,FR-044; FR-045; FR-046; FR-047; FR-049
+M20,M20-F04,Admin review reason,Long text,True,Required for approve/reject/enforcement decisions.,FR-UI-20,FR-044; FR-045; FR-046; FR-047; FR-049
+M21,M21-F01,Review purpose,Choice,True,"Support, fraud or payment; access is logged.",FR-UI-21,FR-050; FR-051
+M21,M21-F02,Settlement outcome,Choice,True,"Full earned release, full refund or final partial settlement.",FR-UI-21,FR-050; FR-051
+M21,M21-F03,Earned base E (PKR),Money,True,0 <= E <= funded base M; no duplicate disposition.,FR-UI-21,FR-050; FR-051
+M21,M21-F04,Settlement reason,Long text,True,Required and retained with outcome.,FR-UI-21,FR-050; FR-051
+M21,M21-F05,Allocation confirmation,Checkbox,True,Acknowledge conserved amounts and final disposition.,FR-UI-21,FR-050; FR-051
+M22,M22-F01,Registry function,Choice,True,Fixed 12 functions; cannot add a thirteenth.,FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F02,Confidence threshold,Decimal,True,0-1; human gates remain in force.,FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F03,Monthly provider token budget,Integer,True,"Initial 1,000,000; audited configuration change.",FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F04,Configuration reason,Long text,True,Required; versioned future effect.,FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F05,Audit purpose,Text,True,Required operational purpose for authorized inspection/export.,FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F06,Module,Read-only,True,Selected function module.,FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F07,Tier / identifier,Read-only,True,"Agent or Capability, using the fixed registry ID.",FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F08,Trigger,Read-only,True,Explicit event requesting the selected function.,FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F09,Output type,Read-only,True,Validated returned output type.,FR-UI-22,FR-052; FR-053; FR-054
+M22,M22-F10,Human gate,Read-only,True,Required acknowledgment or review; cannot bypass mandatory output.,FR-UI-22,FR-052; FR-053; FR-054

@@ -1,0 +1,72 @@
+[
+  {
+    "part": "[Content_Types].xml",
+    "sha256": "e30c166726b2e067b80e1d07913d3521e6ebcca8ab326207f743bb1c21b2a08b",
+    "bytes": 1906
+  },
+  {
+    "part": "_rels/.rels",
+    "sha256": "a76c44cf6b278166bfc93edce0a98846be30e584462153ba97fa683469ff5916",
+    "bytes": 589
+  },
+  {
+    "part": "docProps/app.xml",
+    "sha256": "83d2ddc301a588ae629e5407ee03ea041ce4f39cbd378e00c52ce5bcd27f6fb1",
+    "bytes": 698
+  },
+  {
+    "part": "docProps/core.xml",
+    "sha256": "40d7e4b028bf684ad588dcde94425b08818ab778ef09f331b1c8f8e9406d5562",
+    "bytes": 645
+  },
+  {
+    "part": "word/_rels/document.xml.rels",
+    "sha256": "9c1f40b373b3d1e8de5c65a15a58a6d46abaffc945360e9097ae227bd65416ca",
+    "bytes": 1218
+  },
+  {
+    "part": "word/document.xml",
+    "sha256": "2849dc96e10353466241e25ab9137c86bf5848d806e1ffa1601030ecf747d3ca",
+    "bytes": 58548
+  },
+  {
+    "part": "word/endnotes.xml",
+    "sha256": "d15545f48411d901195ea8c990660332479770ccf478daa5e76204f852d2e7bb",
+    "bytes": 3015
+  },
+  {
+    "part": "word/fontTable.xml",
+    "sha256": "38c28f2dee588fea536f001ce57124dea40111e3f8c9c129233375e09fa18313",
+    "bytes": 5229
+  },
+  {
+    "part": "word/footnotes.xml",
+    "sha256": "804c9d956d340fb106c6c0c85e8c3204ff9738048dfa600a51218a788f515688",
+    "bytes": 9150
+  },
+  {
+    "part": "word/numbering.xml",
+    "sha256": "f0a6a6007c26782e21226022fabcfdbe9557057926275969fd99ee924e41c72a",
+    "bytes": 121225
+  },
+  {
+    "part": "word/settings.xml",
+    "sha256": "965787fa0af755cd7bc1216d05938767e9dd9b4d964338a9093c95d0626ef615",
+    "bytes": 14099
+  },
+  {
+    "part": "word/styles.xml",
+    "sha256": "286198af0a5a72b98db1967472c4626e0257a91b7a5acdfe46cc05c542a0822d",
+    "bytes": 54153
+  },
+  {
+    "part": "word/theme/theme1.xml",
+    "sha256": "39d689e09c401d10afcb0b323a6ab41bd1dd53a993cfcc08f82f1f09fee0e32a",
+    "bytes": 7199
+  },
+  {
+    "part": "word/webSettings.xml",
+    "sha256": "75200b535c6980653ff59a9c7971abe93b578b3a27d0696dcf677513b766fd81",
+    "bytes": 6648
+  }
+]

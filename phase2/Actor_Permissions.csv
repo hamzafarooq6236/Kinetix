@@ -1,0 +1,21 @@
+Action,Client,Freelancer,Admin,Guard / use cases
+Public registration / Admin provisioning constraint,Client/Freelancer only via Visitor,Client/Freelancer only via Visitor,Project-team authenticated maintenance; no assumed Admin creation screen,UC-01; R02; Admin never publicly selectable
+"Common access, confirmation, recovery, notifications",Own account,Own account,Own account,UC-02..05/09; common inheritance grants no business permission
+Activate/switch marketplace roles,Self-service other profile,Self-service other profile,Prohibited,UC-06/07; one shared account; ownership checked by account ID
+Request mock verification,Own request,Own request,"Review, approve/reject/revoke",UC-08/45; identity evidence stays private
+Maintain Freelancer skills / credentials,Only when switched to own Freelancer role,Own profile/evidence,"Review evidence, no fabricated awards",UC-35..37/46; approved metadata only to permitted Clients
+Author/edit/approve pre-hire PRD,Own projects,Propose clarification through negotiation,Purpose-authorized review only,UC-20..22/26/50; no silent Freelancer edit
+"Match, shortlist, invite and select",Own approved project,Browse eligible personalized feed; own applications,Review held submissions only,UC-23..27/38/39/47; self-application blocked
+Counter-offer and initial contract approval,Own project; acknowledge own side,Own proposal; acknowledge own side,Purpose-authorized review only,UC-26/28; both same version; one Freelancer per project
+Create/edit tasks / review project context,As owning party,As hired party,Purpose-based logged review,UC-12/16/50; tasks cannot change contract terms
+Start funded tasks / submit delivery,Cannot act as Freelancer on own project,Sole hired Freelancer only,No ordinary delivery authority,UC-12/41; work starts only after milestone funding
+Propose/approve amendment,Initiate; approve own side,Initiate; approve own side,Review held-fund conflict; no party impersonation,UC-14/15; current terms effective until mutual approval
+Fund milestone,Verified owning Client,Read permitted funding status,No ordinary Client funding action,UC-29/34; verified deduplicated sandbox callback required
+Request revision / accept / QA override,Owning Client only,Read original QA; submit allowed revision,No impersonated Client acceptance,UC-30..33/41/42; override never rewrites original QA
+Normal release / completion award,Acceptance is one gate; no self-release,Beneficiary; no self-award,Cannot fabricate normal completion,UC-59/61; automatic stored gates; no hold bypass
+"Concern, cancellation and refund request",Own project; pre-hire cancellation allowed,Own hired project; post-contract request,Review records; dispose held funds; explicit unfreeze,UC-19/50/51/60; whole unsettled project held; no auto-clawback
+Chat / approve uncertain summary,Project party,Project party,Logged access for authorized review,UC-13/43/50; one party can approve summary; no contract effect
+"Tickets, suggestions and votes",Own tickets; one vote/account,Own tickets; same account vote limit,Triage/respond/moderate,UC-10/11/48/49; role switching grants no second vote
+"Dashboard, invoices and exports",Own/party-permitted Client view,Own/party-permitted Freelancer view,Authorized aggregate/review view,UC-17/18/34/54; no raw private evidence/secrets in export
+Account/content enforcement,Report via support/moderation,Report via support/moderation,Reasoned warning/restrict/restore/hide,UC-44/49; risk score alone does not enforce status
+AI configuration and operational audit,No authority,No authority,Version/configure/inspect with audit,UC-52..55/63; fixed 3 Agents + 9 Capabilities; past scores immutable

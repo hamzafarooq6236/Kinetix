@@ -1,0 +1,3160 @@
+{
+  "project": "Kinetix",
+  "phase": 2,
+  "date": "26 October 2026",
+  "actors": [
+    {
+      "id": "A01",
+      "name": "Visitor",
+      "kind": "human",
+      "parent": null,
+      "description": "Unauthenticated prospective marketplace user. Public registration creates Client and/or Freelancer access, never Admin access."
+    },
+    {
+      "id": "A02",
+      "name": "Account Holder",
+      "kind": "abstract",
+      "parent": null,
+      "description": "Common account participant, including confirmation, sign-in, recovery and notifications. This role does not grant marketplace permissions."
+    },
+    {
+      "id": "A03",
+      "name": "Marketplace User",
+      "kind": "abstract",
+      "parent": "A02",
+      "description": "Shared Client/Freelancer behavior. Project actions require membership in the relevant project, not merely a marketplace account."
+    },
+    {
+      "id": "A04",
+      "name": "Client",
+      "kind": "human",
+      "parent": "A03",
+      "description": "Owns a project and its PRD; selects one Freelancer, funds milestones and accepts work. Cannot apply to the account's own project."
+    },
+    {
+      "id": "A05",
+      "name": "Freelancer",
+      "kind": "human",
+      "parent": "A03",
+      "description": "Maintains competence evidence, applies to eligible matched projects and performs the hired project's milestones."
+    },
+    {
+      "id": "A06",
+      "name": "Admin",
+      "kind": "human",
+      "parent": "A02",
+      "description": "Privately provisioned, separate account class. Performs authorized verification, moderation, support, settlement and oversight; cannot act as Client or Freelancer."
+    },
+    {
+      "id": "A07",
+      "name": "AI Model Provider",
+      "kind": "external",
+      "parent": null,
+      "description": "External model/embedding interface. The three Agents, nine Capabilities and service registry remain inside Kinetix."
+    },
+    {
+      "id": "A08",
+      "name": "Stripe Test Service",
+      "kind": "external",
+      "parent": null,
+      "description": "Test-mode funding interface with verified, deduplicated callbacks. The Kinetix ledger owns simulated escrow; there is no live-bank payout actor."
+    },
+    {
+      "id": "A09",
+      "name": "Email Delivery Service",
+      "kind": "external",
+      "parent": null,
+      "description": "External delivery interface for account and project-event email. In-app notification storage is internal."
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "UC-01",
+      "name": "Register marketplace account",
+      "actors": [
+        "A01"
+      ],
+      "screens": [
+        "M01",
+        "M02"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R18"
+      ],
+      "preconditions": "No account exists for the normalized email.",
+      "main_flow": [
+        "Visitor supplies identity/contact basics, password and initial Client or Freelancer role.",
+        "Kinetix validates uniqueness and credentials, creates the inactive/unconfirmed account and role-profile draft, and persists the confirmation notification."
+      ],
+      "alternatives": [
+        "Duplicate email directs the person to sign-in/recovery without creating a second account.",
+        "Admin is absent from public role choices; failed email delivery leaves a retryable notification."
+      ],
+      "postconditions": "An unconfirmed marketplace account exists; marketplace privileges remain gated.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-02",
+      "name": "Confirm email address",
+      "actors": [
+        "A02"
+      ],
+      "screens": [
+        "M01"
+      ],
+      "rules": [
+        "R02",
+        "R18"
+      ],
+      "preconditions": "An account has a pending email confirmation.",
+      "main_flow": [
+        "Account Holder follows the confirmation link.",
+        "Kinetix validates the single-use token and 24-hour expiry, then confirms the email."
+      ],
+      "alternatives": [
+        "Expired/used/invalid tokens do not confirm another account; the user can request a replacement."
+      ],
+      "postconditions": "Email confirmation is recorded; profile and mock-identity gates still apply.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-03",
+      "name": "Sign in",
+      "actors": [
+        "A02"
+      ],
+      "screens": [
+        "M01"
+      ],
+      "rules": [
+        "R02",
+        "R19"
+      ],
+      "preconditions": "The person holds a Kinetix account.",
+      "main_flow": [
+        "Account Holder submits credentials.",
+        "Kinetix checks credentials and account status, creates the bounded session, and opens permitted role access."
+      ],
+      "alternatives": [
+        "Invalid credentials are throttled after five failures in 15 minutes.",
+        "Restricted accounts receive permitted recovery/support access; they gain no marketplace privilege."
+      ],
+      "postconditions": "An authorized session and login-history/audit event exist.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-04",
+      "name": "Sign out",
+      "actors": [
+        "A02"
+      ],
+      "screens": [
+        "M01"
+      ],
+      "rules": [
+        "R02",
+        "R19"
+      ],
+      "preconditions": "An authenticated session exists.",
+      "main_flow": [
+        "Account Holder requests sign-out.",
+        "Kinetix invalidates the session and closes authenticated real-time access."
+      ],
+      "alternatives": [
+        "A repeated request is harmless; idle/absolute expiry also ends the session."
+      ],
+      "postconditions": "The session no longer authorizes actions.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-05",
+      "name": "Recover account access",
+      "actors": [
+        "A02"
+      ],
+      "screens": [
+        "M01"
+      ],
+      "rules": [
+        "R02",
+        "R18",
+        "R19"
+      ],
+      "preconditions": "The person has access to the account's email address.",
+      "main_flow": [
+        "Account Holder requests password recovery.",
+        "Kinetix issues a single-use 30-minute link; the holder submits a valid replacement password and the reset is recorded."
+      ],
+      "alternatives": [
+        "Unknown addresses receive the same neutral response.",
+        "Expired/invalid links cannot reset credentials; a new request is allowed."
+      ],
+      "postconditions": "Valid recovery changes the password and invalidates prior sessions/reset tokens.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-06",
+      "name": "Manage profile and active role",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M02"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R05"
+      ],
+      "preconditions": "The marketplace account has an initial role-profile draft or an activated Client/Freelancer role.",
+      "main_flow": [
+        "Marketplace User edits permitted shared or role-specific profile fields and reviews own account status/login history.",
+        "Kinetix validates and versions changes. Completing the initial role profile activates it; first Freelancer activation grants the initial 10-credit event. The user can switch between already activated roles."
+      ],
+      "alternatives": [
+        "Email/contact changes follow confirmation and privacy rules.",
+        "An incomplete second role remains inactive; switching never changes ownership or historical authorship."
+      ],
+      "postconditions": "Profile completeness and current role context reflect saved valid data.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-07",
+      "name": "Activate second marketplace role",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M02"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R05"
+      ],
+      "preconditions": "The account has exactly one marketplace role and is not Admin.",
+      "main_flow": [
+        "User requests the other role and completes its profile.",
+        "Kinetix activates that role and enables the role switcher; first Freelancer activation grants the initial 10-credit event and, if shared mock identity is already approved, the qualifying one-time +2 verified-profile event."
+      ],
+      "alternatives": [
+        "Missing profile fields prevent activation; repeated activation cannot re-grant starting credits.",
+        "Admin accounts cannot enter this flow."
+      ],
+      "postconditions": "Both marketplace roles share one account, with separate role data.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-08",
+      "name": "Request mock identity verification",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M02"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R19"
+      ],
+      "preconditions": "Email is confirmed; the marketplace account is active.",
+      "main_flow": [
+        "User submits a declaration and synthetic verification reference through the clearly labeled academic/mock identity flow.",
+        "Kinetix validates the required mock fields and queues the request for Admin; it collects no real government-ID image, biometric or CNIC upload."
+      ],
+      "alternatives": [
+        "Missing/invalid declaration or synthetic reference requires correction.",
+        "Pending/rejected requests keep posting, hiring and proposal access gated; no production KYC claim is made."
+      ],
+      "postconditions": "A private, auditable Pending verification request exists.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-09",
+      "name": "Read account and event notifications",
+      "actors": [
+        "A02"
+      ],
+      "screens": [
+        "M01",
+        "M04",
+        "M05",
+        "M19"
+      ],
+      "rules": [
+        "R18"
+      ],
+      "preconditions": "An authenticated account exists.",
+      "main_flow": [
+        "Account Holder opens the in-app notification list, follows an authorized record link and marks items read.",
+        "Kinetix shows delivery/read status without leaking unrelated records."
+      ],
+      "alternatives": [
+        "A stale link cannot override present record permissions; email failure does not erase the in-app event."
+      ],
+      "postconditions": "Read/unread state is updated for that account only.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-10",
+      "name": "Manage own support ticket",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M17"
+      ],
+      "rules": [
+        "R17",
+        "R18",
+        "R19"
+      ],
+      "preconditions": "An authenticated marketplace account exists.",
+      "main_flow": [
+        "User opens an account, technical or payment ticket and supplies its permitted context.",
+        "Kinetix records the ticket, requests CAP-08 triage and exposes it to Admin; the user can follow history and reply."
+      ],
+      "alternatives": [
+        "Unavailable triage leaves a visible untriaged ticket.",
+        "Reopen is allowed within seven days of resolution; later requests create a linked follow-up.",
+        "A payment concern also follows UC-19 so a hold is not merely inferred from ticket text."
+      ],
+      "postconditions": "Ticket state/history and notifications are persisted.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-11",
+      "name": "Submit governance feedback and vote",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M18"
+      ],
+      "rules": [
+        "R17"
+      ],
+      "preconditions": "An authenticated marketplace account exists.",
+      "main_flow": [
+        "User submits a feature/policy suggestion or votes on an existing suggestion.",
+        "Kinetix records one vote per account, shows status, and routes issue reports to support."
+      ],
+      "alternatives": [
+        "Switching roles cannot add another vote.",
+        "Reported abusive content enters Admin moderation rather than a new AI function."
+      ],
+      "postconditions": "Authorized suggestion/vote records are visible with moderated status.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-12",
+      "name": "Manage workspace tasks",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M13"
+      ],
+      "rules": [
+        "R09",
+        "R10",
+        "R19"
+      ],
+      "preconditions": "The user is the owning Client or hired Freelancer of a mutually contracted project.",
+      "main_flow": [
+        "Either party creates or edits milestone task descriptions and sees version history.",
+        "The hired Freelancer starts funded work and marks tasks submitted; system QA and Client acceptance drive subsequent states."
+      ],
+      "alternatives": [
+        "Task edits cannot change contractual criteria, amounts or dates; UC-14 is required.",
+        "Unfunded parent milestones cannot enter In Progress; Client cannot impersonate Freelancer submission."
+      ],
+      "postconditions": "Valid task changes and their authors are retained without changing contract terms.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-13",
+      "name": "Use project chat and file references",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M16"
+      ],
+      "rules": [
+        "R17",
+        "R18",
+        "R19"
+      ],
+      "preconditions": "The user is a party to the contracted project.",
+      "main_flow": [
+        "Party sends/reads threaded messages, mentions and authorized file references over authenticated real-time access.",
+        "Kinetix stores original messages and system events; after 50 new human messages it requests CAP-09 summary generation."
+      ],
+      "alternatives": [
+        "A high-confidence summary pins automatically; a low-confidence result awaits UC-43.",
+        "Failed summary generation preserves chat; translation is deferred.",
+        "Reported abusive content can be referred for moderation."
+      ],
+      "postconditions": "Chat history and permitted notifications persist; summaries cannot alter tasks, terms or payments.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-14",
+      "name": "Propose contract or PRD amendment",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M12"
+      ],
+      "rules": [
+        "R09",
+        "R11",
+        "R12"
+      ],
+      "preconditions": "The user is a party to the effective mutually approved contract.",
+      "main_flow": [
+        "Either party proposes versioned changes to eligible unaccepted work and supplies reasons.",
+        "Kinetix validates scope, milestone/fee changes and immutable history, obtains a CAP-05 draft, and requests both parties' review."
+      ],
+      "alternatives": [
+        "Accepted/paid work cannot be rewritten.",
+        "Unavailable drafting leaves a retryable draft; a freeze prevents activation of changes to held funds."
+      ],
+      "postconditions": "A proposed amendment exists; the prior version remains effective.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-15",
+      "name": "Review and acknowledge amendment",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M12"
+      ],
+      "rules": [
+        "R09",
+        "R11",
+        "R12",
+        "R14"
+      ],
+      "preconditions": "A versioned amendment is pending for this project's two parties.",
+      "main_flow": [
+        "Each party independently reviews the exact scope, amount, date, revision and fee changes and acknowledges the same version.",
+        "Only when both acknowledge does Kinetix activate the eligible amendment and preserve the superseded version."
+      ],
+      "alternatives": [
+        "An edit invalidates acknowledgments for the new version; rejection leaves current terms effective.",
+        "Held-fund conflicts block activation; increased work requires additional funding before starting."
+      ],
+      "postconditions": "One effective version is recorded, or the previous contract remains in force.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-16",
+      "name": "Review project context and activity",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M13"
+      ],
+      "rules": [
+        "R09",
+        "R10",
+        "R19"
+      ],
+      "preconditions": "The user is a party to this project.",
+      "main_flow": [
+        "Party opens the workspace context, PRD/contract versions, timeline, authorized files and task history.",
+        "Kinetix renders current effective terms alongside immutable historical references."
+      ],
+      "alternatives": [
+        "Access to another project's context is denied; archived records remain subject to retention and authorization."
+      ],
+      "postconditions": "Authorized context is displayed without modifying history.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-17",
+      "name": "View role dashboard and project health",
+      "actors": [
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "screens": [
+        "M04",
+        "M05",
+        "M19"
+      ],
+      "rules": [
+        "R03",
+        "R15",
+        "R16"
+      ],
+      "preconditions": "An authenticated account has the selected role.",
+      "main_flow": [
+        "User opens the appropriate Client, Freelancer or Admin dashboard.",
+        "Kinetix calculates authorized metrics, denominators, weighted progress and health; it separates funding, held balance, gross base, net earnings, fees and refunds."
+      ],
+      "alternatives": [
+        "A project freeze overrides its normal health label; missing observations are labeled/neutral as specified.",
+        "A dual-role account sees the chosen role's data; Admin access is aggregate/review scoped."
+      ],
+      "postconditions": "Permitted dashboards are displayed without implying unperformed quality evaluations.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-18",
+      "name": "Export permitted PDF or CSV report",
+      "actors": [
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "screens": [
+        "M04",
+        "M05",
+        "M19"
+      ],
+      "rules": [
+        "R16",
+        "R19"
+      ],
+      "preconditions": "A dashboard/report view is authorized for this actor.",
+      "main_flow": [
+        "Actor selects filters and PDF or CSV export.",
+        "Kinetix applies the same row/field permissions, generates the report and logs the export."
+      ],
+      "alternatives": [
+        "More than 5,000 rows requires narrower filters.",
+        "Private evidence, secrets, unrelated contacts and unauthorized financial views are excluded."
+      ],
+      "postconditions": "An authorized export is delivered with an audit reference.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-19",
+      "name": "Raise project concern or cancellation request",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M15",
+        "M17"
+      ],
+      "rules": [
+        "R05",
+        "R12",
+        "R18"
+      ],
+      "preconditions": "The actor owns the project or is its hired Freelancer; a pre-hire cancellation is Client-only.",
+      "main_flow": [
+        "Party records a concern/cancellation/refund reason and affected work.",
+        "For a contracted project Kinetix freezes all unsettled project escrow, retains records and alerts Admin and both parties."
+      ],
+      "alternatives": [
+        "Pre-hire Client cancellation closes applications and returns eligible proposal credits.",
+        "Previously settled money is not automatically clawed back; unresolved additional concerns keep the hold.",
+        "Post-contract cancellation requires mutual disposition or Admin review."
+      ],
+      "postconditions": "The request and project-wide hold are recorded; normal acceptance cannot clear the hold.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-20",
+      "name": "Create and edit guided project brief",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M07"
+      ],
+      "rules": [
+        "R02",
+        "R06"
+      ],
+      "preconditions": "An active, email-confirmed Client has a role profile; verified identity is required before publication/hiring.",
+      "main_flow": [
+        "Client enters title, category, goals, PKR budget, dates, deliverables, skills and constraints.",
+        "Kinetix saves a draft with explicit missing/invalid fields and version references."
+      ],
+      "alternatives": [
+        "Client may save an incomplete private draft; invented AI values never count as confirmed requirements.",
+        "Post-lock changes use an amendment instead of rewriting this version."
+      ],
+      "postconditions": "A private, versioned brief is ready for clarification.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-21",
+      "name": "Generate and clarify structured PRD",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M07",
+        "M08"
+      ],
+      "rules": [
+        "R06",
+        "R14"
+      ],
+      "preconditions": "The Client owns a saved brief.",
+      "main_flow": [
+        "Client requests guided clarification and answers missing-scope questions.",
+        "AG-01 produces a structured PRD; CAP-01/02 provide advisory clarity/budget results, and deterministic creep flags are calculated."
+      ],
+      "alternatives": [
+        "Unavailable generation preserves the draft and permits retry.",
+        "Low confidence is highlighted for Client review; absent comparable-rate data gives no invented budget rating."
+      ],
+      "postconditions": "A reviewable PRD draft and advisory provenance exist, not an automatically approved project.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-22",
+      "name": "Approve PRD and publish eligible project",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M08"
+      ],
+      "rules": [
+        "R02",
+        "R06",
+        "R08",
+        "R14"
+      ],
+      "preconditions": "The Client owns a structured PRD and has confirmed email and approved mock identity.",
+      "main_flow": [
+        "Client reviews the exact version and acknowledges advisory uncertainty.",
+        "Kinetix requires all 14 core fields and at least 16 of 20 checklist items, checks milestone totals/dates, and completes required posting screening.",
+        "A clean or validly Admin-cleared result plus Client approval publishes the version and unlocks matching."
+      ],
+      "alternatives": [
+        "Missing fields prevent approval; suspicious output is held for Admin.",
+        "Unavailable screening stays pending/invisible; no manual absent-check bypass.",
+        "Pre-hire revised PRDs preserve history and mark affected proposals Needs Revision."
+      ],
+      "postconditions": "Only the approved, complete-enough, screened version becomes eligible for matching.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-23",
+      "name": "Run and review talent matching",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M09"
+      ],
+      "rules": [
+        "R03",
+        "R07",
+        "R14"
+      ],
+      "preconditions": "UC-22 has approved and cleared the current PRD version.",
+      "main_flow": [
+        "Client requests matching or an explicit retry; AG-02 ranks only eligible profiles and CAP-03 explains matches.",
+        "Kinetix stores a stable ranking version, exposes the eligible project to the personalized feed and sends up to five priority invitations."
+      ],
+      "alternatives": [
+        "Low-confidence shortlist waits for Client confirmation before priority invites; unavailable matching stays retryable.",
+        "No results displays an empty state and revision/reapproval options, never ineligible filler.",
+        "Page refresh does not perform live reranking."
+      ],
+      "postconditions": "Versioned eligible matches, explanations and permitted invitations exist.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-24",
+      "name": "Shortlist, reject or invite matched talent",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M09"
+      ],
+      "rules": [
+        "R05",
+        "R07"
+      ],
+      "preconditions": "A stored eligible matching result exists for the Client's project.",
+      "main_flow": [
+        "Client reviews permitted profile/Passport summaries and shortlists, rejects or invites matched candidates.",
+        "Kinetix retains selection feedback and invitation origin; priority Top-5 invitations carry the credit exemption."
+      ],
+      "alternatives": [
+        "An ordinary invitation cannot silently grant the Top-5 exemption.",
+        "Removed/inactive/self profiles cannot be newly invited; selection feedback does not retrain AI automatically."
+      ],
+      "postconditions": "Candidate decisions and valid invitations are recorded without awarding a contract.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-25",
+      "name": "Review and filter submitted proposals",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M11"
+      ],
+      "rules": [
+        "R08",
+        "R09"
+      ],
+      "preconditions": "The Client owns a published project.",
+      "main_flow": [
+        "Client views screened/scored published proposals, their stored versions and fields.",
+        "Client sorts/filters by score, budget, time, verification and status, then rejects or proceeds to negotiation/selection."
+      ],
+      "alternatives": [
+        "Pending/held proposals are not exposed to the Client.",
+        "A pending edit leaves its previous valid version visible with a marker; obsolete terms cannot be used for award."
+      ],
+      "postconditions": "Proposal decisions are stored; viewing does not run a new scoring/ranking function.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-26",
+      "name": "Negotiate proposal counter-offer",
+      "actors": [
+        "A04",
+        "A05"
+      ],
+      "screens": [
+        "M11"
+      ],
+      "rules": [
+        "R08",
+        "R09"
+      ],
+      "preconditions": "The Client owns the project; the Freelancer owns its eligible proposal.",
+      "main_flow": [
+        "Either party proposes changes to amount, date, revision allowance or deliverable clarification.",
+        "Kinetix versions the counter-offer and records the other party's acceptance/rejection."
+      ],
+      "alternatives": [
+        "Material pre-hire PRD changes require Client reapproval and affected proposal revision.",
+        "Accepted counter-offer terms are not an effective contract until both contract acknowledgments."
+      ],
+      "postconditions": "A mutually understood proposal version is available for contract drafting.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-27",
+      "name": "Select proposal and request contract draft",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M11",
+        "M12"
+      ],
+      "rules": [
+        "R09",
+        "R14"
+      ],
+      "preconditions": "The Client is verified; a current eligible proposal/PRD is available and no finalized hire exists.",
+      "main_flow": [
+        "Client selects one proposal into the single pending-contract slot.",
+        "CAP-05 drafts parties, locked-scope reference, milestone terms, acceptance rules and both fees; Kinetix presents the exact draft version."
+      ],
+      "alternatives": [
+        "Selecting another applicant before mutual approval voids the previous pending draft.",
+        "Unavailable drafting remains pending; a finalized project cannot hire a second/per-milestone Freelancer."
+      ],
+      "postconditions": "One pending contract exists; no workspace opens yet.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-28",
+      "name": "Review and acknowledge initial contract",
+      "actors": [
+        "A04",
+        "A05"
+      ],
+      "screens": [
+        "M12"
+      ],
+      "rules": [
+        "R09",
+        "R14"
+      ],
+      "preconditions": "The actor is the owning Client or selected Freelancer of the pending contract.",
+      "main_flow": [
+        "Each party reviews and acknowledges the identical version, including scope, milestones, QA, revisions and fees.",
+        "After both acknowledgments Kinetix locks the version, finalizes the sole hire, closes other applications and creates the workspace."
+      ],
+      "alternatives": [
+        "Editing resets acknowledgments for that version; rejection leaves no active contract.",
+        "A first acknowledgment alone cannot open work or settle money; other applicants are not refunded merely because another was hired."
+      ],
+      "postconditions": "One hired Freelancer covers every milestone under the effective contract.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-29",
+      "name": "Fund a simulated milestone",
+      "actors": [
+        "A04",
+        "A08"
+      ],
+      "screens": [
+        "M15"
+      ],
+      "rules": [
+        "R11",
+        "R19"
+      ],
+      "preconditions": "A mutually contracted milestone exists; the Client is verified.",
+      "main_flow": [
+        "Client reviews base M, Client fee f(M), Freelancer net and total funding M+f(M), then confirms test-mode funding.",
+        "Kinetix verifies a successful provider callback, deduplicates it and allocates the funds to that milestone."
+      ],
+      "alternatives": [
+        "Failure/cancellation/invalid callbacks leave funding unavailable.",
+        "Duplicate callbacks cannot create extra balance; an amendment's added work cannot start before its extra funding."
+      ],
+      "postconditions": "A separately allocated simulated funded balance exists; fees are not yet earned revenue.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-30",
+      "name": "Review delivery and QA evidence",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M14"
+      ],
+      "rules": [
+        "R10",
+        "R13",
+        "R14"
+      ],
+      "preconditions": "The Client owns the project and a formal milestone submission exists.",
+      "main_flow": [
+        "Client opens submitted files, effective criteria, original QA score/confidence and gap/history reports.",
+        "Client evaluates the accepted version and chooses revision, ordinary acceptance or explicit override where permitted."
+      ],
+      "alternatives": [
+        "Unavailable QA stays pending; Client satisfaction does not invent an absent result.",
+        "Unsupported evidence warns about inspection limits rather than claiming an automated proof of correctness."
+      ],
+      "postconditions": "The Client sees the preserved QA result and available decisions.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-31",
+      "name": "Request delivery revision",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M14"
+      ],
+      "rules": [
+        "R09",
+        "R10",
+        "R13"
+      ],
+      "preconditions": "A submitted milestone is under Client review and is not accepted/paid.",
+      "main_flow": [
+        "Client records unmet agreed criteria and requests a permitted revision.",
+        "Kinetix retains QA/submission history, increments the applicable revision record and returns eligible work to Active/In Progress."
+      ],
+      "alternatives": [
+        "Additional scope or exhausted revision allowance needs mutual amendment; it cannot silently expand work.",
+        "No response/overdue date does not create an automatic rejection or release."
+      ],
+      "postconditions": "Revision request and its unchanged effective acceptance criteria are recorded.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-32",
+      "name": "Accept milestone delivery",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M14"
+      ],
+      "rules": [
+        "R10",
+        "R11",
+        "R13",
+        "R14"
+      ],
+      "preconditions": "Client reviews the exact submitted version; a completed QA result exists.",
+      "main_flow": [
+        "Client explicitly accepts the reviewed version.",
+        "Kinetix records the acceptance; failed/low-confidence QA requires the conditional UC-33 override, and normal release eligibility is independently evaluated."
+      ],
+      "alternatives": [
+        "Without the required override a failed/low-confidence result cannot receive normal acceptance.",
+        "An escrow freeze preserves acceptance but blocks normal release; silence never accepts delivery."
+      ],
+      "postconditions": "Milestone becomes Approved with its immutable acceptance/override reference, not necessarily Paid.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-33",
+      "name": "Override failed or uncertain QA",
+      "actors": [
+        "A04"
+      ],
+      "screens": [
+        "M14"
+      ],
+      "rules": [
+        "R11",
+        "R13",
+        "R14",
+        "R19"
+      ],
+      "preconditions": "Client is accepting a completed failed or below-threshold QA result and is satisfied with that work.",
+      "main_flow": [
+        "Client explicitly selects override and supplies a reason linked to the submission and QA version.",
+        "Kinetix records the original result plus the separate override and resumes acceptance."
+      ],
+      "alternatives": [
+        "Missing QA output cannot be overridden as a fabricated pass.",
+        "Funding and project-wide holds still constrain release; the QA score itself remains unchanged."
+      ],
+      "postconditions": "A logged human exception permits acceptance without rewriting QA or bypassing escrow gates.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-34",
+      "name": "Review escrow, earnings and invoices",
+      "actors": [
+        "A04",
+        "A05"
+      ],
+      "screens": [
+        "M15"
+      ],
+      "rules": [
+        "R03",
+        "R11",
+        "R12",
+        "R16"
+      ],
+      "preconditions": "The actor is a party to this project.",
+      "main_flow": [
+        "Party views authorized milestone base, allocated funding, fees, net/earned amounts, hold/refund status and transaction history.",
+        "Kinetix provides the party's invoices and permitted financial records with PKR labels."
+      ],
+      "alternatives": [
+        "Held funds are distinguished from settled earnings; simulated Paid is not represented as a real bank payout.",
+        "Unrelated financial/private records are denied."
+      ],
+      "postconditions": "The party can reconcile its permitted financial view without initiating another party's actions.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-35",
+      "name": "Maintain Freelancer skills and availability",
+      "actors": [
+        "A05"
+      ],
+      "screens": [
+        "M02"
+      ],
+      "rules": [
+        "R03",
+        "R05",
+        "R07",
+        "R15"
+      ],
+      "preconditions": "The account has an activated Freelancer role.",
+      "main_flow": [
+        "Freelancer maintains normalized skills, portfolio references, minimum budget and Available/Limited/Unavailable status.",
+        "Kinetix recalculates completeness and invalidates relevant cached match context on valid changes."
+      ],
+      "alternatives": [
+        "Incomplete, unverified or unavailable profiles do not appear in new matching results.",
+        "A profile edit cannot self-award identity, competency points or certificates."
+      ],
+      "postconditions": "A current role profile is available for later eligible matching; becoming complete and identity-approved triggers the one-time +2 credit event, never twice.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-36",
+      "name": "Submit competence evidence for review",
+      "actors": [
+        "A05"
+      ],
+      "screens": [
+        "M03"
+      ],
+      "rules": [
+        "R04",
+        "R19"
+      ],
+      "preconditions": "The Freelancer owns the evidence and role profile.",
+      "main_flow": [
+        "Freelancer uploads permitted certificate/test evidence and issuer/skill/issue/expiry metadata.",
+        "Kinetix validates private files and queues Pending evidence for Admin review."
+      ],
+      "alternatives": [
+        "Unsupported/oversized/unsafe files require correction; no in-app skill-test engine is implied.",
+        "External issuer grades are recorded only if actually present, not invented."
+      ],
+      "postconditions": "Private evidence awaits a decision; it is not yet verified competence.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-37",
+      "name": "Review Reputation Passport and awards",
+      "actors": [
+        "A04",
+        "A05"
+      ],
+      "screens": [
+        "M03"
+      ],
+      "rules": [
+        "R03",
+        "R04",
+        "R15"
+      ],
+      "preconditions": "The Freelancer owns the Passport, or the Client is allowed the relevant marketplace summary.",
+      "main_flow": [
+        "Actor views permitted identity/competence status, verified completions, competency points/tier and reputation components.",
+        "The owner can access project-linked completion certificates and evidence-decision history."
+      ],
+      "alternatives": [
+        "Clients receive approved metadata, not raw private identity/certificate uploads.",
+        "No prior completion or optional certificate is required to qualify as a verified newcomer."
+      ],
+      "postconditions": "Indicators and their provenance are visible without granting the viewer authority to modify awards.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-38",
+      "name": "Browse matched opportunities",
+      "actors": [
+        "A05"
+      ],
+      "screens": [
+        "M06"
+      ],
+      "rules": [
+        "R03",
+        "R07"
+      ],
+      "preconditions": "Freelancer is active, email-confirmed, mock-identity approved and profile complete.",
+      "main_flow": [
+        "Freelancer opens eligible projects and priority invitations in the personalized feed.",
+        "Kinetix shows relevant approved scope, fit/explanation and whether a proposal credit is needed."
+      ],
+      "alternatives": [
+        "Self-owned, closed and ineligible projects are excluded even after role switching.",
+        "No eligible result produces an honest empty state; there is no general unrestricted public project board."
+      ],
+      "postconditions": "Only eligible matched opportunities are discoverable for application.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-39",
+      "name": "Submit or update eligible proposal",
+      "actors": [
+        "A05"
+      ],
+      "screens": [
+        "M10"
+      ],
+      "rules": [
+        "R03",
+        "R05",
+        "R07",
+        "R08",
+        "R14"
+      ],
+      "preconditions": "The Freelancer is eligible for the project, is not its owner and owns any proposal being edited.",
+      "main_flow": [
+        "Freelancer enters versioned approach, amount, delivery, evidence and milestone terms, or responds to an invitation.",
+        "Kinetix applies credit eligibility/reservation, required-field/fraud screening and CAP-04 scoring before publishing the valid proposal.",
+        "Freelancer can update the same proposal with state/history preserved."
+      ],
+      "alternatives": [
+        "Top-5 priority invitation costs zero; other eligible first submissions reserve one credit and charge it once on publication.",
+        "Unavailable checks remain pending; suspicious/low-confidence results await Admin; nonpublished failures release reservations.",
+        "Edits are free and checked again; post-publication voluntary withdrawal does not refund a charged credit."
+      ],
+      "postconditions": "A checked proposal version becomes visible, or a nonvisible pending/held/draft state is preserved without duplicate charge.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-40",
+      "name": "Review Earn-to-Bid balance and history",
+      "actors": [
+        "A05"
+      ],
+      "screens": [
+        "M05",
+        "M10"
+      ],
+      "rules": [
+        "R05"
+      ],
+      "preconditions": "The account has activated the Freelancer role.",
+      "main_flow": [
+        "Freelancer views available/reserved credits, charges, rewards, refunds and any cap-deferred refund entitlement.",
+        "Kinetix explains starting 10, proposal cost 1, completed-project +3, one-time verified-profile +2 and balance cap 20."
+      ],
+      "alternatives": [
+        "Repeated activation/completion events do not grant twice; no purchases or expiry exist.",
+        "Later priority invitation returns a prior eligible charge once; reward overflow is not accrued."
+      ],
+      "postconditions": "An auditable balance history is displayed without a manual self-credit action.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-41",
+      "name": "Submit milestone deliverable",
+      "actors": [
+        "A05"
+      ],
+      "screens": [
+        "M14"
+      ],
+      "rules": [
+        "R09",
+        "R10",
+        "R13",
+        "R19"
+      ],
+      "preconditions": "Actor is the sole hired Freelancer; the milestone is active/funded under effective terms.",
+      "main_flow": [
+        "Freelancer uploads permitted files/readable evidence and links completed required work to the milestone version.",
+        "Kinetix validates submission limits, records immutable submission/revision references and initiates QA evaluation."
+      ],
+      "alternatives": [
+        "Invalid files or exceeded storage limits require correction.",
+        "Unavailable QA leaves Submitted/Pending QA and a retry; the same attempt cannot duplicate reports or payment."
+      ],
+      "postconditions": "A formal submission and QA job/reference exist, with no automatic Client acceptance.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-42",
+      "name": "Review QA gaps and revision history",
+      "actors": [
+        "A05"
+      ],
+      "screens": [
+        "M14"
+      ],
+      "rules": [
+        "R10",
+        "R13",
+        "R14"
+      ],
+      "preconditions": "The Freelancer is hired on the project and a QA/submission history exists.",
+      "main_flow": [
+        "Freelancer reviews criteria-level pass/fail, confidence, required evidence, warnings and CAP-06 revision guidance.",
+        "Freelancer prepares a permitted correction and resubmits through UC-41."
+      ],
+      "alternatives": [
+        "Failed QA is retained even if later overridden; new criteria require amendment.",
+        "Low confidence is disclosed; no fabricated report is displayed during a failed job."
+      ],
+      "postconditions": "The Freelancer understands the recorded outcome and remaining agreed work.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-43",
+      "name": "Review uncertain conversation summary",
+      "actors": [
+        "A03"
+      ],
+      "screens": [
+        "M16"
+      ],
+      "rules": [
+        "R14",
+        "R17"
+      ],
+      "preconditions": "A below-threshold CAP-09 summary exists for a thread where the actor is a project party.",
+      "main_flow": [
+        "One project party compares the candidate summary with original messages and approves or rejects it.",
+        "Kinetix records the decision and pins only the approved candidate/version."
+      ],
+      "alternatives": [
+        "Without approval the flagged summary remains unpinned.",
+        "A summary cannot create tasks, change a contract or release money."
+      ],
+      "postconditions": "Summary approval history preserves the original conversation.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-44",
+      "name": "Manage account access and enforcement",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M20"
+      ],
+      "rules": [
+        "R02",
+        "R17",
+        "R19"
+      ],
+      "preconditions": "Privately provisioned Admin has an authorized account-management purpose.",
+      "main_flow": [
+        "Admin inspects permitted account/status records and stored CAP-07 account-risk indicators, then records a warning, restriction or restoration.",
+        "Kinetix requires reasons for enforcement and records actor/time/target/outcome."
+      ],
+      "alternatives": [
+        "CAP-07 flags alone do not enforce an account action.",
+        "Admin provisioning is a separate authenticated project-team maintenance procedure, not a public/signup or assumed Admin UI action.",
+        "Support-approved profile closure waits until no active contract/hold remains and preserves pseudonymous required history.",
+        "No Admin account gains Client/Freelancer roles; critical history cannot be erased through account management."
+      ],
+      "postconditions": "A reasoned, auditable access decision is effective.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-45",
+      "name": "Review mock identity request",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M20"
+      ],
+      "rules": [
+        "R02",
+        "R03",
+        "R05",
+        "R19"
+      ],
+      "preconditions": "A Pending marketplace verification request exists.",
+      "main_flow": [
+        "Admin reviews the private declaration, synthetic verification reference and account eligibility.",
+        "Admin approves/rejects with a reason; Kinetix updates verification and notifies the owner."
+      ],
+      "alternatives": [
+        "Insufficient mock information returns a rejection/correction decision and permits resubmission, never a production-KYC certification.",
+        "Account restrictions are separately reasoned and logged through UC-44."
+      ],
+      "postconditions": "A traceable mock-identity decision controls marketplace gates; a complete newly verified Freelancer receives the one-time +2 credit event if not already granted.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-46",
+      "name": "Review competence evidence",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M20"
+      ],
+      "rules": [
+        "R04",
+        "R15",
+        "R19"
+      ],
+      "preconditions": "A Freelancer evidence request is available for authorized review.",
+      "main_flow": [
+        "Admin reviews permitted files, issuer/skill/expiry information and records approval or rejection.",
+        "Kinetix updates approved metadata and the certificate contribution to competency with versioned provenance."
+      ],
+      "alternatives": [
+        "Revoked/expired evidence loses its separate contribution; decisions are auditable.",
+        "Admin cannot fabricate issuer test scores or project-success certificates."
+      ],
+      "postconditions": "The evidence status is recorded; raw files remain private.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-47",
+      "name": "Review held submissions and fraud flags",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M20"
+      ],
+      "rules": [
+        "R08",
+        "R14",
+        "R19"
+      ],
+      "preconditions": "A posting/proposal or account-risk event has a returned flagged/uncertain screening or scoring result.",
+      "main_flow": [
+        "Admin reviews rules, CAP-07 account/content risk and any low-confidence CAP-04 proposal score plus permitted context.",
+        "Admin accepts/rejects the returned result with a reason; for content Kinetix rechecks publication gates before exposing the version. Account enforcement is a separate UC-44 decision."
+      ],
+      "alternatives": [
+        "Absent/malformed required results remain pending/retryable and cannot be manually invented.",
+        "Invalid mandatory fields must be corrected, not waived; account enforcement is a separate human decision."
+      ],
+      "postconditions": "A reviewed result is recorded; only fully eligible/check-complete content can publish, and account flags do not automatically restrict accounts.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-48",
+      "name": "Triage and respond to support tickets",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M17"
+      ],
+      "rules": [
+        "R14",
+        "R17",
+        "R18"
+      ],
+      "preconditions": "Admin can access the support queue.",
+      "main_flow": [
+        "Admin reviews CAP-08 category/priority or untriaged fallback, confirms/corrects it with a reason, and responds/requests information.",
+        "Kinetix retains state transitions through resolution/closure and notifies the ticket owner."
+      ],
+      "alternatives": [
+        "An unanswered 24-hour ticket is flagged; no staffed commercial SLA is claimed.",
+        "Payment review uses UC-50/51 and preserves holds instead of editing balances from ticket text."
+      ],
+      "postconditions": "Support history, priority and recorded resolution are retained.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-49",
+      "name": "Moderate reported content and feedback",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M18",
+        "M20"
+      ],
+      "rules": [
+        "R17",
+        "R19"
+      ],
+      "preconditions": "Admin has a report/authorized moderation purpose.",
+      "main_flow": [
+        "Admin reviews reported chat/governance content or suggestion status and records hide/restore or governance decisions.",
+        "Kinetix retains the reason and notifies affected users where appropriate."
+      ],
+      "alternatives": [
+        "A warning/restriction uses the separate account-enforcement authority; no extra AI moderator is added.",
+        "Moderation cannot delete financial/contract/audit history."
+      ],
+      "postconditions": "A reversible content/status action and immutable decision history exist.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-50",
+      "name": "Inspect project records for authorized review",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M21"
+      ],
+      "rules": [
+        "R03",
+        "R12",
+        "R19"
+      ],
+      "preconditions": "Admin selects a support, fraud or payment-review purpose and relevant project/concern.",
+      "main_flow": [
+        "Kinetix logs purpose-based access before Admin reads PRD, contract, chat, files, QA and payment records.",
+        "Admin inspects permitted versions and records review findings."
+      ],
+      "alternatives": [
+        "Unrelated browsing is unauthorized; raw secrets/payment credentials are never exposed.",
+        "Viewing alone cannot change acceptance, QA or balances."
+      ],
+      "postconditions": "A purpose-linked review/access record exists.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-51",
+      "name": "Resolve held funds and project concerns",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M21"
+      ],
+      "rules": [
+        "R11",
+        "R12",
+        "R19"
+      ],
+      "preconditions": "A project is held and Admin has reviewed the relevant records and outstanding concerns.",
+      "main_flow": [
+        "Admin records outcome/reason and, where unsettled funded balances exist, selects full release, refund or final partial settlement.",
+        "Kinetix reconciles the held allocations under UC-60, validates earned base E for each financial disposition and records the outcome; an empty allocation produces no money movement.",
+        "Admin explicitly lifts the project hold only when all holding concerns are resolved."
+      ],
+      "alternatives": [
+        "No automatic clawback of previously settled funds is allowed.",
+        "An unresolved additional concern keeps the project frozen; partial/canceled work does not earn success awards.",
+        "A full settlement alone does not imply successful completion without acceptance/completion gates."
+      ],
+      "postconditions": "Audited settlement/concern outcomes and any explicit unfreeze are recorded; no duplicated allocation occurs.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-52",
+      "name": "Configure governed AI registry",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M22"
+      ],
+      "rules": [
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "preconditions": "Admin has configuration authority.",
+      "main_flow": [
+        "Admin reviews the fixed three-Agent/nine-Capability registry and edits allowed model/tier/threshold/budget configuration.",
+        "Kinetix validates, versions and audits configuration; subsequent jobs record the applied version."
+      ],
+      "alternatives": [
+        "Past saved scores/results are not silently recomputed or changed.",
+        "Configuration cannot introduce a thirteenth AI function or bypass human/payment/account gates."
+      ],
+      "postconditions": "A traceable configuration version governs later jobs.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-53",
+      "name": "Monitor AI usage and human interventions",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M19",
+        "M22"
+      ],
+      "rules": [
+        "R14",
+        "R16"
+      ],
+      "preconditions": "Admin can access operational oversight.",
+      "main_flow": [
+        "Admin views per-function jobs, schema-valid success, confidence, human agreement where measured, intervention counts, tokens/cache/cost estimates and budget warnings.",
+        "Kinetix distinguishes technical success from measured agreement and labels missing evaluation data."
+      ],
+      "alternatives": [
+        "At the configured budget ceiling new external calls are held; required-check workflows remain pending.",
+        "No fabricated interview/test/dataset results are used as dashboard evidence."
+      ],
+      "postconditions": "Operational metrics and review queues are visible without altering job history.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-54",
+      "name": "Inspect and export audit history",
+      "actors": [
+        "A06"
+      ],
+      "screens": [
+        "M22"
+      ],
+      "rules": [
+        "R16",
+        "R19"
+      ],
+      "preconditions": "Admin has a security, support or governance audit purpose.",
+      "main_flow": [
+        "Admin filters permitted append-only event/AI-approval/access/configuration history.",
+        "Kinetix logs access and applies authorized fields/row limits to any requested audit export."
+      ],
+      "alternatives": [
+        "No application role edits/removes committed audit events.",
+        "Secrets and raw private evidence are excluded from logs and exports."
+      ],
+      "postconditions": "Authorized audit evidence is available with an audit of the inspection/export.",
+      "kind": "goal"
+    },
+    {
+      "id": "UC-55",
+      "name": "Execute governed AI assistance",
+      "actors": [
+        "A07"
+      ],
+      "screens": [],
+      "rules": [
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "preconditions": "A registered function has a valid authorized trigger and minimized schema-approved input.",
+      "main_flow": [
+        "Kinetix applies rate/concurrency/budget/version/cache controls, then invokes the configured provider when no valid cached result exists.",
+        "Kinetix validates output, records provenance/confidence and routes the applicable human approval/pending outcome."
+      ],
+      "alternatives": [
+        "At most three attempts use configured timeouts; terminal pending/retry outcome occurs within 120 seconds.",
+        "Missing required output blocks dependent progress; optional advice/triage/summary use their specifically approved fallback.",
+        "Provider content cannot authorize external actions or override product rules."
+      ],
+      "postconditions": "A valid versioned result or explicit pending/failure state exists; all 12 functions remain internal.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-56",
+      "name": "Verify proposed posting or proposal",
+      "actors": [],
+      "screens": [],
+      "rules": [
+        "R02",
+        "R03",
+        "R08",
+        "R14"
+      ],
+      "preconditions": "A proposed publication version and its account/project context exist.",
+      "main_flow": [
+        "Kinetix validates identity/role/ownership/required fields and requests CAP-07 rules-assisted risk screening.",
+        "A valid clean result or reasoned Admin review clears screening; the system records provenance."
+      ],
+      "alternatives": [
+        "Suspicion or low confidence holds content; unavailable result leaves pending.",
+        "No screening decision alone grants contract selection or account enforcement."
+      ],
+      "postconditions": "The publication gate has an explicit clear/held/pending/correction result.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-57",
+      "name": "Score proposed application",
+      "actors": [],
+      "screens": [],
+      "rules": [
+        "R08",
+        "R14"
+      ],
+      "preconditions": "A valid proposal version is eligible for scoring.",
+      "main_flow": [
+        "CAP-04 scores relevance 40%, budget 20%, time 20%, evidence 10% and verification 10%.",
+        "Kinetix saves the score/version and holds below-threshold confidence for Admin review."
+      ],
+      "alternatives": [
+        "Unavailable scoring cannot be replaced by a manual invented score.",
+        "A low numeric fit score is not an undisclosed automatic rejection or award."
+      ],
+      "postconditions": "A returned reviewed/normal score exists before the proposal becomes visible.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-58",
+      "name": "Evaluate formal milestone submission",
+      "actors": [],
+      "screens": [],
+      "rules": [
+        "R10",
+        "R13",
+        "R14"
+      ],
+      "preconditions": "A versioned formal submission and effective acceptance criteria exist.",
+      "main_flow": [
+        "AG-03 evaluates the five weighted QA components and category-specific readable evidence; CAP-06 writes criteria gaps.",
+        "Kinetix saves original score/verdict/confidence/history and notifies both parties."
+      ],
+      "alternatives": [
+        "Pass requires score at least 80 plus every mandatory criterion/evidence item; incomplete required work is not confused with payment-dependent Completed labels.",
+        "Failed jobs remain pending/retryable; untrusted uploads are never executed."
+      ],
+      "postconditions": "A completed QA result or explicit Pending QA exists, never automatic acceptance/payment.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-59",
+      "name": "Settle an eligible milestone",
+      "actors": [],
+      "screens": [],
+      "rules": [
+        "R10",
+        "R11",
+        "R12",
+        "R19"
+      ],
+      "preconditions": "Every normal-release gate is true for the same effective milestone/submission: funded, completed QA, explicit acceptance or recorded override, and no project hold.",
+      "main_flow": [
+        "On the last gate becoming true, Kinetix commits one internal simulated transfer within the 60-second target.",
+        "The ledger assigns Freelancer net M-f(M), platform fees 2f(M), marks Paid, updates task completion/history and requests notifications."
+      ],
+      "alternatives": [
+        "A hold blocks normal release even after acceptance; removal triggers a fresh eligibility check.",
+        "Failures remain Approved/retryable; duplicate triggers cannot duplicate transfers."
+      ],
+      "postconditions": "One reconciled simulated Paid event exists; it does not claim a live-bank payout.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-60",
+      "name": "Allocate a held escrow settlement",
+      "actors": [],
+      "screens": [],
+      "rules": [
+        "R11",
+        "R12",
+        "R19"
+      ],
+      "preconditions": "Admin supplies a reasoned held-project disposition; each unsettled funded milestone being disposed has base M and valid earned base 0<=E<=M.",
+      "main_flow": [
+        "Kinetix checks the unsettled allocations and, for each funded disposition, allocates Freelancer E-f(E), platform 2f(E), and Client refund M+f(M)-E-f(E).",
+        "It commits allocation, reason and terminal disposition atomically and retains invoice/history references."
+      ],
+      "alternatives": [
+        "E=0 gives full refund; E=M gives full earned settlement; intermediate E closes a final partial allocation.",
+        "If no unsettled funded allocation exists, record the no-money-movement outcome; already settled payments are not reopened.",
+        "Invalid/concurrent/duplicate disposition is rejected or returns the prior outcome."
+      ],
+      "postconditions": "Allocation exactly conserves funded money without rewriting previous settlements; an empty allocation creates no transfer/refund.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-61",
+      "name": "Award completion evidence and credits",
+      "actors": [],
+      "screens": [
+        "M03",
+        "M05"
+      ],
+      "rules": [
+        "R04",
+        "R05",
+        "R15"
+      ],
+      "preconditions": "Every project milestone is accepted and fully paid and no project freeze remains; this successful project has not already been awarded.",
+      "main_flow": [
+        "Kinetix records one verified completion and project-linked completion certificate, adds the project QA-derived competency contribution, recalculates the badge/reputation and grants +3 credits subject to cap.",
+        "It records each award event idempotently and notifies the Freelancer."
+      ],
+      "alternatives": [
+        "Partial/refunded/canceled work cannot satisfy the gate; Admin settlement alone is insufficient.",
+        "A later unfreeze rechecks eligibility; original overridden QA still supplies the original score contribution."
+      ],
+      "postconditions": "Exactly one successful-project award set exists with preserved provenance.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-62",
+      "name": "Deliver account and project notifications",
+      "actors": [
+        "A09"
+      ],
+      "screens": [],
+      "rules": [
+        "R18",
+        "R19"
+      ],
+      "preconditions": "A persisted security/project lifecycle event identifies authorized recipients.",
+      "main_flow": [
+        "Kinetix creates in-app notices and dispatches minimal-content email through the delivery service.",
+        "It records status; unread chat uses a 15-minute digest, while essential security/payment/contract events dispatch immediately."
+      ],
+      "alternatives": [
+        "Transient failures retry up to three times over ten minutes; failure remains visible to Admin.",
+        "Email failure never rolls back committed contracts, acceptance or payments."
+      ],
+      "postconditions": "Durable notices/delivery status exist without leaking private content.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-63",
+      "name": "Record critical audit event",
+      "actors": [],
+      "screens": [],
+      "rules": [
+        "R19"
+      ],
+      "preconditions": "A defined critical action/read/job/export/configuration event occurs.",
+      "main_flow": [
+        "Kinetix appends actor/target/time/outcome/reason/version/correlation references as required.",
+        "It retains immutable history while excluding passwords, tokens and raw sensitive evidence."
+      ],
+      "alternatives": [
+        "Application roles cannot edit committed history; authorized Admin reads and exports are themselves recorded."
+      ],
+      "postconditions": "A traceable append-only event exists under the retention policy.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-64",
+      "name": "Apply proposal credit accounting",
+      "actors": [],
+      "screens": [],
+      "rules": [
+        "R05"
+      ],
+      "preconditions": "A proposal/invitation lifecycle event exists for a Freelancer account.",
+      "main_flow": [
+        "Kinetix determines priority-invitation exemption or available-credit reservation, charging once only on first publication.",
+        "It records qualifying refunds, reservation releases and idempotency keys; edits and priority invitations cost zero."
+      ],
+      "alternatives": [
+        "Insufficient available credits blocks nonexempt publication.",
+        "Cap includes available+reserved; owed refunds wait for capacity, while reward overflow is not accrued."
+      ],
+      "postconditions": "Credit balance, reservations and refund entitlements reconcile without duplicate charges.",
+      "kind": "support"
+    },
+    {
+      "id": "UC-65",
+      "name": "Withdraw own proposal",
+      "actors": [
+        "A05"
+      ],
+      "screens": [
+        "M10"
+      ],
+      "rules": [
+        "R05",
+        "R08"
+      ],
+      "preconditions": "The Freelancer owns a noncontracted proposal or pending proposal draft.",
+      "main_flow": [
+        "Freelancer requests withdrawal of its own proposal.",
+        "Kinetix closes the application, retains version/history and releases any unpublished credit reservation."
+      ],
+      "alternatives": [
+        "A published proposal's charged credit is not refunded for voluntary withdrawal.",
+        "Contracted work cannot be withdrawn as a proposal; it uses cancellation/concern handling."
+      ],
+      "postconditions": "The application is Withdrawn without requiring a fresh AI screening or score.",
+      "kind": "goal"
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "include",
+      "source": "UC-21",
+      "target": "UC-55",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-22",
+      "target": "UC-56",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-23",
+      "target": "UC-55",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-27",
+      "target": "UC-55",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-14",
+      "target": "UC-55",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-10",
+      "target": "UC-55",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-56",
+      "target": "UC-55",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-57",
+      "target": "UC-55",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-58",
+      "target": "UC-55",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-39",
+      "target": "UC-56",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-39",
+      "target": "UC-57",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-39",
+      "target": "UC-64",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-41",
+      "target": "UC-58",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-51",
+      "target": "UC-60",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-50",
+      "target": "UC-63",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-52",
+      "target": "UC-63",
+      "condition": ""
+    },
+    {
+      "kind": "include",
+      "source": "UC-54",
+      "target": "UC-63",
+      "condition": ""
+    },
+    {
+      "kind": "extend",
+      "source": "UC-07",
+      "target": "UC-06",
+      "condition": "At role management: the user requests the other marketplace role; Admin excluded. Profile completion is checked within the activation flow."
+    },
+    {
+      "kind": "extend",
+      "source": "UC-18",
+      "target": "UC-17",
+      "condition": "At dashboard report view: actor requests a permitted PDF/CSV export."
+    },
+    {
+      "kind": "extend",
+      "source": "UC-31",
+      "target": "UC-30",
+      "condition": "At delivery decision: Client requests an allowed revision before acceptance."
+    },
+    {
+      "kind": "extend",
+      "source": "UC-33",
+      "target": "UC-32",
+      "condition": "Before acceptance commits: completed QA failed or is below threshold, and Client chooses override acceptance. The override must record a reason."
+    },
+    {
+      "kind": "extend",
+      "source": "UC-43",
+      "target": "UC-13",
+      "condition": "At summary publication: a returned CAP-09 summary is below its confidence threshold and a project party requests review. Pinning still requires approval."
+    },
+    {
+      "kind": "extend",
+      "source": "UC-61",
+      "target": "UC-59",
+      "condition": "After a normal settlement: all project milestones are accepted/fully paid, no hold remains, and awards have not been issued."
+    }
+  ],
+  "views": [
+    {
+      "id": "P01",
+      "title": "System overview",
+      "actors": [
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "primary": [
+        "UC-22",
+        "UC-28",
+        "UC-41",
+        "UC-32",
+        "UC-47",
+        "UC-51"
+      ],
+      "aux": [
+        "UC-55",
+        "UC-29",
+        "UC-59"
+      ],
+      "relations": [],
+      "notes": [
+        "Representative goals only; detailed coverage is in P02-P09 and the catalogue.",
+        "Associations show participation, not chronological workflow or authority over another party's actions.",
+        "Internal Agents, Capabilities, ledger, queue and scheduler remain inside Kinetix."
+      ],
+      "secondary": {
+        "A04": [
+          22,
+          28,
+          32,
+          29
+        ],
+        "A05": [
+          28,
+          41
+        ],
+        "A06": [
+          47,
+          51
+        ],
+        "A07": [
+          55
+        ],
+        "A08": [
+          29
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "title": "Shared account and role access",
+      "actors": [
+        "A01",
+        "A02",
+        "A03",
+        "A09"
+      ],
+      "primary": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-05",
+        "UC-06",
+        "UC-08",
+        "UC-09"
+      ],
+      "aux": [
+        "UC-07",
+        "UC-62"
+      ],
+      "relations": [
+        [
+          "extend",
+          "UC-07",
+          "UC-06"
+        ]
+      ],
+      "notes": [
+        "Account Holder covers common access; Marketplace User is its Client/Freelancer specialization.",
+        "Admin inherits account access only; public signup and second-role activation exclude Admin.",
+        "Notification delivery is asynchronous event behavior; email failure does not undo a business event."
+      ],
+      "secondary": {
+        "A01": [
+          1
+        ],
+        "A02": [
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "A03": [
+          6,
+          8
+        ],
+        "A09": [
+          62
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "title": "Shared project collaboration and support",
+      "actors": [
+        "A03",
+        "A07"
+      ],
+      "primary": [
+        "UC-10",
+        "UC-11",
+        "UC-12",
+        "UC-13",
+        "UC-14",
+        "UC-15",
+        "UC-16"
+      ],
+      "aux": [
+        "UC-55",
+        "UC-43"
+      ],
+      "relations": [
+        [
+          "include",
+          "UC-10",
+          "UC-55"
+        ],
+        [
+          "include",
+          "UC-14",
+          "UC-55"
+        ],
+        [
+          "extend",
+          "UC-43",
+          "UC-13"
+        ]
+      ],
+      "notes": [
+        "Project actions require the owning Client or hired Freelancer; ordinary marketplace membership is insufficient.",
+        "Either party may edit tasks and propose amendments; both must acknowledge the same amendment version.",
+        "CAP-09 is an event-triggered internal function; only uncertain summary approval is an optional extension."
+      ],
+      "secondary": {
+        "A03": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          43
+        ],
+        "A07": [
+          55
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "title": "Client scoping, matching and hiring",
+      "actors": [
+        "A04",
+        "A05",
+        "A07"
+      ],
+      "primary": [
+        "UC-20",
+        "UC-21",
+        "UC-22",
+        "UC-23",
+        "UC-24",
+        "UC-25",
+        "UC-26",
+        "UC-27",
+        "UC-28"
+      ],
+      "aux": [
+        "UC-55",
+        "UC-56"
+      ],
+      "relations": [
+        [
+          "include",
+          "UC-21",
+          "UC-55"
+        ],
+        [
+          "include",
+          "UC-22",
+          "UC-56"
+        ],
+        [
+          "include",
+          "UC-23",
+          "UC-55"
+        ],
+        [
+          "include",
+          "UC-27",
+          "UC-55"
+        ],
+        [
+          "include",
+          "UC-56",
+          "UC-55"
+        ]
+      ],
+      "notes": [
+        "PRD gate: all 14 core fields, at least 16/20 total fields, Client approval and successful posting checks.",
+        "Up to five priority invites are free; the wider eligible group uses its matched feed and proposal credits.",
+        "One Freelancer per project; both acknowledge the identical contract version before workspace creation."
+      ],
+      "secondary": {
+        "A04": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "A05": [
+          26,
+          28
+        ],
+        "A07": [
+          55
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "title": "Client delivery decisions and payments",
+      "actors": [
+        "A04",
+        "A08"
+      ],
+      "primary": [
+        "UC-17",
+        "UC-29",
+        "UC-30",
+        "UC-32",
+        "UC-34",
+        "UC-19"
+      ],
+      "aux": [
+        "UC-18",
+        "UC-31",
+        "UC-33",
+        "UC-59",
+        "UC-61"
+      ],
+      "relations": [
+        [
+          "extend",
+          "UC-18",
+          "UC-17"
+        ],
+        [
+          "extend",
+          "UC-31",
+          "UC-30"
+        ],
+        [
+          "extend",
+          "UC-33",
+          "UC-32"
+        ],
+        [
+          "extend",
+          "UC-61",
+          "UC-59"
+        ]
+      ],
+      "notes": [
+        "Accepting delivery records Approved; automatic release separately requires funding, completed QA and no project hold.",
+        "QA override requires a returned failed/uncertain result and a reason; absent QA cannot be overridden.",
+        "Completion awards require every milestone accepted/fully paid and an unfrozen project; unfreeze also rechecks."
+      ],
+      "secondary": {
+        "A04": [
+          17,
+          29,
+          30,
+          32,
+          34,
+          19,
+          18,
+          31,
+          33
+        ],
+        "A08": [
+          29
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "title": "Freelancer evidence, opportunities and proposals",
+      "actors": [
+        "A05",
+        "A04",
+        "A07"
+      ],
+      "primary": [
+        "UC-35",
+        "UC-36",
+        "UC-37",
+        "UC-38",
+        "UC-39",
+        "UC-40",
+        "UC-65",
+        "UC-26",
+        "UC-28"
+      ],
+      "aux": [
+        "UC-56",
+        "UC-57",
+        "UC-64",
+        "UC-55"
+      ],
+      "relations": [
+        [
+          "include",
+          "UC-39",
+          "UC-56"
+        ],
+        [
+          "include",
+          "UC-39",
+          "UC-57"
+        ],
+        [
+          "include",
+          "UC-39",
+          "UC-64"
+        ],
+        [
+          "include",
+          "UC-56",
+          "UC-55"
+        ],
+        [
+          "include",
+          "UC-57",
+          "UC-55"
+        ]
+      ],
+      "notes": [
+        "Eligible matched applicants may apply; own projects, inactive and unverified profiles are excluded.",
+        "All initial publication paths check screening, scoring and credit policy; priority invites/edits follow zero-charge branches.",
+        "Unavailable checks remain pending; low-confidence/flagged returned results need Admin review before publication."
+      ],
+      "secondary": {
+        "A05": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          65,
+          26,
+          28
+        ],
+        "A04": [
+          26,
+          28
+        ],
+        "A07": [
+          55
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "title": "Freelancer project execution and earnings",
+      "actors": [
+        "A05",
+        "A07"
+      ],
+      "primary": [
+        "UC-17",
+        "UC-12",
+        "UC-16",
+        "UC-41",
+        "UC-42",
+        "UC-34",
+        "UC-19"
+      ],
+      "aux": [
+        "UC-18",
+        "UC-58",
+        "UC-55",
+        "UC-61"
+      ],
+      "relations": [
+        [
+          "extend",
+          "UC-18",
+          "UC-17"
+        ],
+        [
+          "include",
+          "UC-41",
+          "UC-58"
+        ],
+        [
+          "include",
+          "UC-58",
+          "UC-55"
+        ]
+      ],
+      "notes": [
+        "Only the hired Freelancer starts funded work and formally submits delivery; both parties can edit task descriptions.",
+        "QA checks submitted required work without demanding the payment-dependent Completed task label.",
+        "Automatic awards are shown as event behavior, not a Freelancer self-award action. Shared chat is detailed in P03."
+      ],
+      "secondary": {
+        "A05": [
+          17,
+          12,
+          16,
+          41,
+          42,
+          34,
+          19,
+          18
+        ],
+        "A07": [
+          55
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "title": "Admin verification, moderation and support",
+      "actors": [
+        "A06",
+        "A07"
+      ],
+      "primary": [
+        "UC-44",
+        "UC-45",
+        "UC-46",
+        "UC-47",
+        "UC-48",
+        "UC-49"
+      ],
+      "aux": [
+        "UC-55",
+        "UC-63"
+      ],
+      "relations": [],
+      "notes": [
+        "Admin is privately provisioned and has no Client/Freelancer role; CAP-07 does not automatically enforce account status.",
+        "Returned suspicious/uncertain results can be reviewed; absent required checks cannot be invented or bypassed.",
+        "AI triage/risk context and critical audit events are supporting internal behavior; reviews require recorded reasons."
+      ],
+      "secondary": {
+        "A06": [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "A07": [
+          55
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "title": "Admin oversight, audit and held-fund settlement",
+      "actors": [
+        "A06"
+      ],
+      "primary": [
+        "UC-17",
+        "UC-50",
+        "UC-51",
+        "UC-52",
+        "UC-53",
+        "UC-54"
+      ],
+      "aux": [
+        "UC-18",
+        "UC-60",
+        "UC-63"
+      ],
+      "relations": [
+        [
+          "extend",
+          "UC-18",
+          "UC-17"
+        ],
+        [
+          "include",
+          "UC-50",
+          "UC-63"
+        ],
+        [
+          "include",
+          "UC-51",
+          "UC-60"
+        ],
+        [
+          "include",
+          "UC-52",
+          "UC-63"
+        ],
+        [
+          "include",
+          "UC-54",
+          "UC-63"
+        ]
+      ],
+      "notes": [
+        "Project record access requires support/fraud/payment purpose and is itself logged.",
+        "Full release, refund and final partial settlement are alternatives of one disposition, not mandatory included steps.",
+        "Only resolution of all holding concerns permits explicit unfreeze; past payments/QA/accepted contract history stay immutable."
+      ],
+      "secondary": {
+        "A06": [
+          17,
+          50,
+          51,
+          52,
+          53,
+          54,
+          18
+        ]
+      }
+    }
+  ],
+  "extension_points": {
+    "UC-06": "role activation",
+    "UC-17": "report request",
+    "UC-30": "delivery decision",
+    "UC-32": "acceptance commit",
+    "UC-13": "summary publication",
+    "UC-59": "after settlement"
+  },
+  "source_coverage": [
+    {
+      "source": "7.1 FE-1",
+      "use_cases": [
+        "UC-01",
+        "UC-02",
+        "UC-03",
+        "UC-04",
+        "UC-05",
+        "UC-07",
+        "UC-44"
+      ]
+    },
+    {
+      "source": "7.1 FE-2",
+      "use_cases": [
+        "UC-06",
+        "UC-08",
+        "UC-44",
+        "UC-45"
+      ]
+    },
+    {
+      "source": "7.1 FE-3",
+      "use_cases": [
+        "UC-35",
+        "UC-37",
+        "UC-61"
+      ]
+    },
+    {
+      "source": "7.1 FE-4",
+      "use_cases": [
+        "UC-36",
+        "UC-37",
+        "UC-46",
+        "UC-61"
+      ]
+    },
+    {
+      "source": "7.1 FE-5",
+      "use_cases": [
+        "UC-37"
+      ]
+    },
+    {
+      "source": "7.1 FE-6",
+      "use_cases": [
+        "UC-47",
+        "UC-55",
+        "UC-56"
+      ]
+    },
+    {
+      "source": "7.1 FE-7",
+      "use_cases": [
+        "UC-54",
+        "UC-63"
+      ]
+    },
+    {
+      "source": "7.2 FE-1",
+      "use_cases": [
+        "UC-20"
+      ]
+    },
+    {
+      "source": "7.2 FE-2",
+      "use_cases": [
+        "UC-21"
+      ]
+    },
+    {
+      "source": "7.2 FE-3",
+      "use_cases": [
+        "UC-21",
+        "UC-22"
+      ]
+    },
+    {
+      "source": "7.2 FE-4",
+      "use_cases": [
+        "UC-21"
+      ]
+    },
+    {
+      "source": "7.2 FE-5",
+      "use_cases": [
+        "UC-21"
+      ]
+    },
+    {
+      "source": "7.2 FE-6",
+      "use_cases": [
+        "UC-21"
+      ]
+    },
+    {
+      "source": "7.2 FE-7",
+      "use_cases": [
+        "UC-14",
+        "UC-15",
+        "UC-22",
+        "UC-28"
+      ]
+    },
+    {
+      "source": "7.3 FE-1",
+      "use_cases": [
+        "UC-22",
+        "UC-23",
+        "UC-38"
+      ]
+    },
+    {
+      "source": "7.3 FE-2",
+      "use_cases": [
+        "UC-23",
+        "UC-55"
+      ]
+    },
+    {
+      "source": "7.3 FE-3",
+      "use_cases": [
+        "UC-23",
+        "UC-24",
+        "UC-38",
+        "UC-39",
+        "UC-64"
+      ]
+    },
+    {
+      "source": "7.3 FE-4",
+      "use_cases": [
+        "UC-23",
+        "UC-24"
+      ]
+    },
+    {
+      "source": "7.3 FE-5",
+      "use_cases": [
+        "UC-24"
+      ]
+    },
+    {
+      "source": "7.3 FE-6",
+      "use_cases": [
+        "UC-24"
+      ]
+    },
+    {
+      "source": "7.3 FE-7",
+      "use_cases": [
+        "UC-23",
+        "UC-35",
+        "UC-38",
+        "UC-45"
+      ]
+    },
+    {
+      "source": "7.4 FE-1",
+      "use_cases": [
+        "UC-39",
+        "UC-56",
+        "UC-57",
+        "UC-65"
+      ]
+    },
+    {
+      "source": "7.4 FE-2",
+      "use_cases": [
+        "UC-25"
+      ]
+    },
+    {
+      "source": "7.4 FE-3",
+      "use_cases": [
+        "UC-26"
+      ]
+    },
+    {
+      "source": "7.4 FE-4",
+      "use_cases": [
+        "UC-14",
+        "UC-27",
+        "UC-55"
+      ]
+    },
+    {
+      "source": "7.4 FE-5",
+      "use_cases": [
+        "UC-07",
+        "UC-39",
+        "UC-40",
+        "UC-61",
+        "UC-64",
+        "UC-65"
+      ]
+    },
+    {
+      "source": "7.4 FE-6",
+      "use_cases": [
+        "UC-27",
+        "UC-28"
+      ]
+    },
+    {
+      "source": "7.4 FE-7",
+      "use_cases": [
+        "UC-14",
+        "UC-15",
+        "UC-28"
+      ]
+    },
+    {
+      "source": "7.5 FE-1",
+      "use_cases": [
+        "UC-16",
+        "UC-28"
+      ]
+    },
+    {
+      "source": "7.5 FE-2",
+      "use_cases": [
+        "UC-12"
+      ]
+    },
+    {
+      "source": "7.5 FE-3",
+      "use_cases": [
+        "UC-41"
+      ]
+    },
+    {
+      "source": "7.5 FE-4",
+      "use_cases": [
+        "UC-16"
+      ]
+    },
+    {
+      "source": "7.5 FE-5",
+      "use_cases": [
+        "UC-15",
+        "UC-28",
+        "UC-30",
+        "UC-32",
+        "UC-33",
+        "UC-43",
+        "UC-47",
+        "UC-59"
+      ]
+    },
+    {
+      "source": "7.5 FE-6",
+      "use_cases": [
+        "UC-17"
+      ]
+    },
+    {
+      "source": "7.5 FE-7",
+      "use_cases": [
+        "UC-16",
+        "UC-63"
+      ]
+    },
+    {
+      "source": "7.6 FE-1",
+      "use_cases": [
+        "UC-29"
+      ]
+    },
+    {
+      "source": "7.6 FE-2",
+      "use_cases": [
+        "UC-29",
+        "UC-34"
+      ]
+    },
+    {
+      "source": "7.6 FE-3",
+      "use_cases": [
+        "UC-32",
+        "UC-33",
+        "UC-59"
+      ]
+    },
+    {
+      "source": "7.6 FE-4",
+      "use_cases": [
+        "UC-29",
+        "UC-34",
+        "UC-59",
+        "UC-60"
+      ]
+    },
+    {
+      "source": "7.6 FE-5",
+      "use_cases": [
+        "UC-34",
+        "UC-59",
+        "UC-60"
+      ]
+    },
+    {
+      "source": "7.6 FE-6",
+      "use_cases": [
+        "UC-19",
+        "UC-51",
+        "UC-60"
+      ]
+    },
+    {
+      "source": "7.6 FE-7",
+      "use_cases": [
+        "UC-19",
+        "UC-50",
+        "UC-51"
+      ]
+    },
+    {
+      "source": "7.7 FE-1",
+      "use_cases": [
+        "UC-41",
+        "UC-58"
+      ]
+    },
+    {
+      "source": "7.7 FE-2",
+      "use_cases": [
+        "UC-58"
+      ]
+    },
+    {
+      "source": "7.7 FE-3",
+      "use_cases": [
+        "UC-58"
+      ]
+    },
+    {
+      "source": "7.7 FE-4",
+      "use_cases": [
+        "UC-12",
+        "UC-41",
+        "UC-58"
+      ]
+    },
+    {
+      "source": "7.7 FE-5",
+      "use_cases": [
+        "UC-42",
+        "UC-55",
+        "UC-58"
+      ]
+    },
+    {
+      "source": "7.7 FE-6",
+      "use_cases": [
+        "UC-30",
+        "UC-42",
+        "UC-58"
+      ]
+    },
+    {
+      "source": "7.7 FE-7",
+      "use_cases": [
+        "UC-32",
+        "UC-33",
+        "UC-59"
+      ]
+    },
+    {
+      "source": "7.8 FE-1",
+      "use_cases": [
+        "UC-17"
+      ]
+    },
+    {
+      "source": "7.8 FE-2",
+      "use_cases": [
+        "UC-17",
+        "UC-37",
+        "UC-40"
+      ]
+    },
+    {
+      "source": "7.8 FE-3",
+      "use_cases": [
+        "UC-53"
+      ]
+    },
+    {
+      "source": "7.8 FE-4",
+      "use_cases": [
+        "UC-17",
+        "UC-53"
+      ]
+    },
+    {
+      "source": "7.8 FE-5",
+      "use_cases": [
+        "UC-17"
+      ]
+    },
+    {
+      "source": "7.8 FE-6",
+      "use_cases": [
+        "UC-18",
+        "UC-54"
+      ]
+    },
+    {
+      "source": "7.8 FE-7",
+      "use_cases": [
+        "UC-17",
+        "UC-53"
+      ]
+    },
+    {
+      "source": "7.9 FE-1",
+      "use_cases": [
+        "UC-09",
+        "UC-13",
+        "UC-62"
+      ]
+    },
+    {
+      "source": "7.9 FE-2",
+      "use_cases": [
+        "UC-10",
+        "UC-48"
+      ]
+    },
+    {
+      "source": "7.9 FE-3",
+      "use_cases": [
+        "UC-10",
+        "UC-48",
+        "UC-55"
+      ]
+    },
+    {
+      "source": "7.9 FE-4",
+      "use_cases": [
+        "UC-13",
+        "UC-43",
+        "UC-55"
+      ]
+    },
+    {
+      "source": "7.9 FE-5",
+      "use_cases": [
+        "UC-13"
+      ]
+    },
+    {
+      "source": "7.9 FE-6",
+      "use_cases": [
+        "UC-11"
+      ]
+    },
+    {
+      "source": "7.9 FE-7",
+      "use_cases": [
+        "UC-44",
+        "UC-49"
+      ]
+    },
+    {
+      "source": "7.10 FE-1",
+      "use_cases": [
+        "UC-52",
+        "UC-55"
+      ]
+    },
+    {
+      "source": "7.10 FE-2",
+      "use_cases": [
+        "UC-21",
+        "UC-23",
+        "UC-58"
+      ]
+    },
+    {
+      "source": "7.10 FE-3",
+      "use_cases": [
+        "UC-10",
+        "UC-13",
+        "UC-21",
+        "UC-23",
+        "UC-27",
+        "UC-48",
+        "UC-55",
+        "UC-56",
+        "UC-57",
+        "UC-58"
+      ]
+    },
+    {
+      "source": "7.10 FE-4",
+      "use_cases": [
+        "UC-52"
+      ]
+    },
+    {
+      "source": "7.10 FE-5",
+      "use_cases": [
+        "UC-15",
+        "UC-28",
+        "UC-32",
+        "UC-33",
+        "UC-43",
+        "UC-44",
+        "UC-47",
+        "UC-51",
+        "UC-59"
+      ]
+    },
+    {
+      "source": "7.10 FE-6",
+      "use_cases": [
+        "UC-52",
+        "UC-53"
+      ]
+    },
+    {
+      "source": "7.10 FE-7",
+      "use_cases": [
+        "UC-54",
+        "UC-55",
+        "UC-63"
+      ]
+    }
+  ],
+  "ai_coverage": {
+    "AG-01": [
+      21
+    ],
+    "AG-02": [
+      23
+    ],
+    "AG-03": [
+      58
+    ],
+    "CAP-01": [
+      21
+    ],
+    "CAP-02": [
+      21
+    ],
+    "CAP-03": [
+      23,
+      38
+    ],
+    "CAP-04": [
+      57,
+      47
+    ],
+    "CAP-05": [
+      14,
+      27
+    ],
+    "CAP-06": [
+      42,
+      58
+    ],
+    "CAP-07": [
+      44,
+      47,
+      56
+    ],
+    "CAP-08": [
+      10,
+      48
+    ],
+    "CAP-09": [
+      13,
+      43
+    ]
+  },
+  "permissions": [
+    [
+      "Public registration / Admin provisioning constraint",
+      "Client/Freelancer only via Visitor",
+      "Client/Freelancer only via Visitor",
+      "Project-team authenticated maintenance; no assumed Admin creation screen",
+      "UC-01; R02; Admin never publicly selectable"
+    ],
+    [
+      "Common access, confirmation, recovery, notifications",
+      "Own account",
+      "Own account",
+      "Own account",
+      "UC-02..05/09; common inheritance grants no business permission"
+    ],
+    [
+      "Activate/switch marketplace roles",
+      "Self-service other profile",
+      "Self-service other profile",
+      "Prohibited",
+      "UC-06/07; one shared account; ownership checked by account ID"
+    ],
+    [
+      "Request mock verification",
+      "Own request",
+      "Own request",
+      "Review, approve/reject/revoke",
+      "UC-08/45; identity evidence stays private"
+    ],
+    [
+      "Maintain Freelancer skills / credentials",
+      "Only when switched to own Freelancer role",
+      "Own profile/evidence",
+      "Review evidence, no fabricated awards",
+      "UC-35..37/46; approved metadata only to permitted Clients"
+    ],
+    [
+      "Author/edit/approve pre-hire PRD",
+      "Own projects",
+      "Propose clarification through negotiation",
+      "Purpose-authorized review only",
+      "UC-20..22/26/50; no silent Freelancer edit"
+    ],
+    [
+      "Match, shortlist, invite and select",
+      "Own approved project",
+      "Browse eligible personalized feed; own applications",
+      "Review held submissions only",
+      "UC-23..27/38/39/47; self-application blocked"
+    ],
+    [
+      "Counter-offer and initial contract approval",
+      "Own project; acknowledge own side",
+      "Own proposal; acknowledge own side",
+      "Purpose-authorized review only",
+      "UC-26/28; both same version; one Freelancer per project"
+    ],
+    [
+      "Create/edit tasks / review project context",
+      "As owning party",
+      "As hired party",
+      "Purpose-based logged review",
+      "UC-12/16/50; tasks cannot change contract terms"
+    ],
+    [
+      "Start funded tasks / submit delivery",
+      "Cannot act as Freelancer on own project",
+      "Sole hired Freelancer only",
+      "No ordinary delivery authority",
+      "UC-12/41; work starts only after milestone funding"
+    ],
+    [
+      "Propose/approve amendment",
+      "Initiate; approve own side",
+      "Initiate; approve own side",
+      "Review held-fund conflict; no party impersonation",
+      "UC-14/15; current terms effective until mutual approval"
+    ],
+    [
+      "Fund milestone",
+      "Verified owning Client",
+      "Read permitted funding status",
+      "No ordinary Client funding action",
+      "UC-29/34; verified deduplicated sandbox callback required"
+    ],
+    [
+      "Request revision / accept / QA override",
+      "Owning Client only",
+      "Read original QA; submit allowed revision",
+      "No impersonated Client acceptance",
+      "UC-30..33/41/42; override never rewrites original QA"
+    ],
+    [
+      "Normal release / completion award",
+      "Acceptance is one gate; no self-release",
+      "Beneficiary; no self-award",
+      "Cannot fabricate normal completion",
+      "UC-59/61; automatic stored gates; no hold bypass"
+    ],
+    [
+      "Concern, cancellation and refund request",
+      "Own project; pre-hire cancellation allowed",
+      "Own hired project; post-contract request",
+      "Review records; dispose held funds; explicit unfreeze",
+      "UC-19/50/51/60; whole unsettled project held; no auto-clawback"
+    ],
+    [
+      "Chat / approve uncertain summary",
+      "Project party",
+      "Project party",
+      "Logged access for authorized review",
+      "UC-13/43/50; one party can approve summary; no contract effect"
+    ],
+    [
+      "Tickets, suggestions and votes",
+      "Own tickets; one vote/account",
+      "Own tickets; same account vote limit",
+      "Triage/respond/moderate",
+      "UC-10/11/48/49; role switching grants no second vote"
+    ],
+    [
+      "Dashboard, invoices and exports",
+      "Own/party-permitted Client view",
+      "Own/party-permitted Freelancer view",
+      "Authorized aggregate/review view",
+      "UC-17/18/34/54; no raw private evidence/secrets in export"
+    ],
+    [
+      "Account/content enforcement",
+      "Report via support/moderation",
+      "Report via support/moderation",
+      "Reasoned warning/restrict/restore/hide",
+      "UC-44/49; risk score alone does not enforce status"
+    ],
+    [
+      "AI configuration and operational audit",
+      "No authority",
+      "No authority",
+      "Version/configure/inspect with audit",
+      "UC-52..55/63; fixed 3 Agents + 9 Capabilities; past scores immutable"
+    ]
+  ]
+}

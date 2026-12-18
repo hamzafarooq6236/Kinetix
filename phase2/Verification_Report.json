@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "checks": 1303,
+  "actors": 9,
+  "use_cases": 65,
+  "user_goals": 55,
+  "supporting_cases": 10,
+  "use_case_views": 9,
+  "actor_hierarchy_views": 1,
+  "source_features": 70,
+  "ai_functions": 12,
+  "planned_screens": 22,
+  "pdf_pages": 14,
+  "smallest_case_name_size_pt": 9.96,
+  "scope": "Artifact/model integrity only; no implemented-system or empirical evaluation claims.",
+  "visual_review": "Separate rendered-page inspection is required; this script cannot prove legibility or UML interpretation."
+}

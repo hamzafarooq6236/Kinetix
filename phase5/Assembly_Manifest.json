@@ -1,0 +1,1593 @@
+{
+  "output": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\output\\docx\\Kinetix_SRS_v1.0.docx",
+  "reference_sha256": "7c973ff65296e6d3d5419e62faf7f7a34908a03c177e1cd124399904b0fc501e",
+  "figures": [
+    [
+      1,
+      "P01 System overview",
+      "figure_1"
+    ],
+    [
+      2,
+      "P02 Shared account and role access",
+      "figure_2"
+    ],
+    [
+      3,
+      "P03 Shared project collaboration and support",
+      "figure_3"
+    ],
+    [
+      4,
+      "P04 Client scoping, matching and hiring",
+      "figure_4"
+    ],
+    [
+      5,
+      "P05 Client delivery decisions and payments",
+      "figure_5"
+    ],
+    [
+      6,
+      "P06 Freelancer evidence, opportunities and proposals",
+      "figure_6"
+    ],
+    [
+      7,
+      "P07 Freelancer project execution and earnings",
+      "figure_7"
+    ],
+    [
+      8,
+      "P08 Admin verification, moderation and support",
+      "figure_8"
+    ],
+    [
+      9,
+      "P09 Admin oversight, audit and held-fund settlement",
+      "figure_9"
+    ],
+    [
+      10,
+      "M01 Account access desktop mockup",
+      "figure_10"
+    ],
+    [
+      11,
+      "M01 Account access mobile adaptation",
+      "figure_11"
+    ],
+    [
+      12,
+      "M02 Role profiles and mock identity desktop mockup",
+      "figure_12"
+    ],
+    [
+      13,
+      "M02 Role profiles and mock identity mobile adaptation",
+      "figure_13"
+    ],
+    [
+      14,
+      "M03 Reputation Passport and competence desktop mockup",
+      "figure_14"
+    ],
+    [
+      15,
+      "M03 Reputation Passport and competence mobile adaptation",
+      "figure_15"
+    ],
+    [
+      16,
+      "M04 Client dashboard desktop mockup",
+      "figure_16"
+    ],
+    [
+      17,
+      "M04 Client dashboard mobile adaptation",
+      "figure_17"
+    ],
+    [
+      18,
+      "M05 Freelancer dashboard desktop mockup",
+      "figure_18"
+    ],
+    [
+      19,
+      "M05 Freelancer dashboard mobile adaptation",
+      "figure_19"
+    ],
+    [
+      20,
+      "M06 Matched Opportunities desktop mockup",
+      "figure_20"
+    ],
+    [
+      21,
+      "M06 Matched Opportunities mobile adaptation",
+      "figure_21"
+    ],
+    [
+      22,
+      "M07 ScopeScribe guided brief desktop mockup",
+      "figure_22"
+    ],
+    [
+      23,
+      "M07 ScopeScribe guided brief mobile adaptation",
+      "figure_23"
+    ],
+    [
+      24,
+      "M08 PRD review and approval desktop mockup",
+      "figure_24"
+    ],
+    [
+      25,
+      "M08 PRD review and approval mobile adaptation",
+      "figure_25"
+    ],
+    [
+      26,
+      "M09 Ranked talent and explanations desktop mockup",
+      "figure_26"
+    ],
+    [
+      27,
+      "M09 Ranked talent and explanations mobile adaptation",
+      "figure_27"
+    ],
+    [
+      28,
+      "M10 Project details and proposal desktop mockup",
+      "figure_28"
+    ],
+    [
+      29,
+      "M10 Project details and proposal mobile adaptation",
+      "figure_29"
+    ],
+    [
+      30,
+      "M11 Proposal review and negotiation desktop mockup",
+      "figure_30"
+    ],
+    [
+      31,
+      "M11 Proposal review and negotiation mobile adaptation",
+      "figure_31"
+    ],
+    [
+      32,
+      "M12 Contract and amendment review desktop mockup",
+      "figure_32"
+    ],
+    [
+      33,
+      "M12 Contract and amendment review mobile adaptation",
+      "figure_33"
+    ],
+    [
+      34,
+      "M13 Workspace and task board desktop mockup",
+      "figure_34"
+    ],
+    [
+      35,
+      "M13 Workspace and task board mobile adaptation",
+      "figure_35"
+    ],
+    [
+      36,
+      "M14 Delivery, QA and acceptance desktop mockup",
+      "figure_36"
+    ],
+    [
+      37,
+      "M14 Delivery, QA and acceptance mobile adaptation",
+      "figure_37"
+    ],
+    [
+      38,
+      "M15 Milestone escrow and payments desktop mockup",
+      "figure_38"
+    ],
+    [
+      39,
+      "M15 Milestone escrow and payments mobile adaptation",
+      "figure_39"
+    ],
+    [
+      40,
+      "M16 Project chat and summaries desktop mockup",
+      "figure_40"
+    ],
+    [
+      41,
+      "M16 Project chat and summaries mobile adaptation",
+      "figure_41"
+    ],
+    [
+      42,
+      "M17 Support ticket and responses desktop mockup",
+      "figure_42"
+    ],
+    [
+      43,
+      "M17 Support ticket and responses mobile adaptation",
+      "figure_43"
+    ],
+    [
+      44,
+      "M18 Feedback and policy suggestions desktop mockup",
+      "figure_44"
+    ],
+    [
+      45,
+      "M18 Feedback and policy suggestions mobile adaptation",
+      "figure_45"
+    ],
+    [
+      46,
+      "M19 Platform and AI operations desktop mockup",
+      "figure_46"
+    ],
+    [
+      47,
+      "M19 Platform and AI operations mobile adaptation",
+      "figure_47"
+    ],
+    [
+      48,
+      "M20 Verification and moderation queue desktop mockup",
+      "figure_48"
+    ],
+    [
+      49,
+      "M20 Verification and moderation queue mobile adaptation",
+      "figure_49"
+    ],
+    [
+      50,
+      "M21 Held-project review and settlement desktop mockup",
+      "figure_50"
+    ],
+    [
+      51,
+      "M21 Held-project review and settlement mobile adaptation",
+      "figure_51"
+    ],
+    [
+      52,
+      "M22 AI registry, call history and audit desktop mockup",
+      "figure_52"
+    ],
+    [
+      53,
+      "M22 AI registry, call history and audit mobile adaptation",
+      "figure_53"
+    ]
+  ],
+  "tables": [
+    [
+      1,
+      "Terms and requirement conventions",
+      "table_1"
+    ],
+    [
+      2,
+      "User classes and characteristics",
+      "table_2"
+    ],
+    [
+      3,
+      "Actor permission summary",
+      "table_3"
+    ],
+    [
+      4,
+      "Design and implementation constraints",
+      "table_4"
+    ],
+    [
+      5,
+      "Original scope to approved requirement coverage",
+      "table_5"
+    ],
+    [
+      6,
+      "M01 field validation and visibility",
+      "table_6"
+    ],
+    [
+      7,
+      "M02 field validation and visibility",
+      "table_7"
+    ],
+    [
+      8,
+      "M03 field validation and visibility",
+      "table_8"
+    ],
+    [
+      9,
+      "M04 field validation and visibility",
+      "table_9"
+    ],
+    [
+      10,
+      "M05 field validation and visibility",
+      "table_10"
+    ],
+    [
+      11,
+      "M06 field validation and visibility",
+      "table_11"
+    ],
+    [
+      12,
+      "M07 field validation and visibility",
+      "table_12"
+    ],
+    [
+      13,
+      "M08 field validation and visibility",
+      "table_13"
+    ],
+    [
+      14,
+      "M09 field validation and visibility",
+      "table_14"
+    ],
+    [
+      15,
+      "M10 field validation and visibility",
+      "table_15"
+    ],
+    [
+      16,
+      "M11 field validation and visibility",
+      "table_16"
+    ],
+    [
+      17,
+      "M12 field validation and visibility",
+      "table_17"
+    ],
+    [
+      18,
+      "M13 field validation and visibility",
+      "table_18"
+    ],
+    [
+      19,
+      "M14 field validation and visibility",
+      "table_19"
+    ],
+    [
+      20,
+      "M15 field validation and visibility",
+      "table_20"
+    ],
+    [
+      21,
+      "M16 field validation and visibility",
+      "table_21"
+    ],
+    [
+      22,
+      "M17 field validation and visibility",
+      "table_22"
+    ],
+    [
+      23,
+      "M18 field validation and visibility",
+      "table_23"
+    ],
+    [
+      24,
+      "M19 field validation and visibility",
+      "table_24"
+    ],
+    [
+      25,
+      "M20 field validation and visibility",
+      "table_25"
+    ],
+    [
+      26,
+      "M21 field validation and visibility",
+      "table_26"
+    ],
+    [
+      27,
+      "M22 field validation and visibility",
+      "table_27"
+    ],
+    [
+      28,
+      "EV-01 Account confirmation and recovery",
+      "table_28"
+    ],
+    [
+      29,
+      "EV-02 Session and restriction enforcement",
+      "table_29"
+    ],
+    [
+      30,
+      "EV-03 Freelancer activation grants",
+      "table_30"
+    ],
+    [
+      31,
+      "EV-04 Evidence validity",
+      "table_31"
+    ],
+    [
+      32,
+      "EV-05 PRD generation and approval",
+      "table_32"
+    ],
+    [
+      33,
+      "EV-06 Posting or proposal safety screening",
+      "table_33"
+    ],
+    [
+      34,
+      "EV-07 Matching and invitations",
+      "table_34"
+    ],
+    [
+      35,
+      "EV-08 Proposal credit reservation",
+      "table_35"
+    ],
+    [
+      36,
+      "EV-09 Proposal scoring and publication",
+      "table_36"
+    ],
+    [
+      37,
+      "EV-10 Proposal credit refund",
+      "table_37"
+    ],
+    [
+      38,
+      "EV-11 Published PRD change",
+      "table_38"
+    ],
+    [
+      39,
+      "EV-12 Hire and contract lock",
+      "table_39"
+    ],
+    [
+      40,
+      "EV-13 Amendment activation",
+      "table_40"
+    ],
+    [
+      41,
+      "EV-14 Test-provider funding callback",
+      "table_41"
+    ],
+    [
+      42,
+      "EV-15 Milestone work transition",
+      "table_42"
+    ],
+    [
+      43,
+      "EV-16 Submission QA",
+      "table_43"
+    ],
+    [
+      44,
+      "EV-17 Client delivery decision",
+      "table_44"
+    ],
+    [
+      45,
+      "EV-18 Normal release eligibility",
+      "table_45"
+    ],
+    [
+      46,
+      "EV-19 Concern and project hold",
+      "table_46"
+    ],
+    [
+      47,
+      "EV-20 Admin disposition",
+      "table_47"
+    ],
+    [
+      48,
+      "EV-21 Successful completion awards",
+      "table_48"
+    ],
+    [
+      49,
+      "EV-22 Conversation summarization",
+      "table_49"
+    ],
+    [
+      50,
+      "EV-23 Support triage",
+      "table_50"
+    ],
+    [
+      51,
+      "EV-24 Durable notifications",
+      "table_51"
+    ],
+    [
+      52,
+      "EV-25 Reminder and expiry clock",
+      "table_52"
+    ],
+    [
+      53,
+      "EV-26 AI retries and quota control",
+      "table_53"
+    ],
+    [
+      54,
+      "EV-27 Critical audit persistence",
+      "table_54"
+    ],
+    [
+      55,
+      "EV-28 Dashboard and export refresh",
+      "table_55"
+    ],
+    [
+      56,
+      "EV-29 Retention and deletion request",
+      "table_56"
+    ],
+    [
+      57,
+      "EV-30 Recovery and reconciliation",
+      "table_57"
+    ],
+    [
+      58,
+      "FR-001 Register marketplace account",
+      "table_58"
+    ],
+    [
+      59,
+      "FR-002 Confirm email address",
+      "table_59"
+    ],
+    [
+      60,
+      "FR-003 Sign in",
+      "table_60"
+    ],
+    [
+      61,
+      "FR-004 Sign out",
+      "table_61"
+    ],
+    [
+      62,
+      "FR-005 Recover account access",
+      "table_62"
+    ],
+    [
+      63,
+      "FR-006 Manage profile and active role",
+      "table_63"
+    ],
+    [
+      64,
+      "FR-007 Activate second marketplace role",
+      "table_64"
+    ],
+    [
+      65,
+      "FR-008 Request mock identity verification",
+      "table_65"
+    ],
+    [
+      66,
+      "FR-035 Maintain Freelancer skills and availability",
+      "table_66"
+    ],
+    [
+      67,
+      "FR-036 Submit competence evidence for review",
+      "table_67"
+    ],
+    [
+      68,
+      "FR-037 Review Reputation Passport and awards",
+      "table_68"
+    ],
+    [
+      69,
+      "FR-044 Manage account access and enforcement",
+      "table_69"
+    ],
+    [
+      70,
+      "FR-045 Review mock identity request",
+      "table_70"
+    ],
+    [
+      71,
+      "FR-046 Review competence evidence",
+      "table_71"
+    ],
+    [
+      72,
+      "FR-061 Award completion evidence and credits",
+      "table_72"
+    ],
+    [
+      73,
+      "FR-066 Account and session limits",
+      "table_73"
+    ],
+    [
+      74,
+      "FR-067 Password and sensitive-action authentication",
+      "table_74"
+    ],
+    [
+      75,
+      "FR-068 Profile completeness and activation",
+      "table_75"
+    ],
+    [
+      76,
+      "FR-069 Verification prerequisites and indicators",
+      "table_76"
+    ],
+    [
+      77,
+      "FR-070 Private profile and record visibility",
+      "table_77"
+    ],
+    [
+      78,
+      "FR-071 Competency points",
+      "table_78"
+    ],
+    [
+      79,
+      "FR-072 Delivery-earned badges",
+      "table_79"
+    ],
+    [
+      80,
+      "FR-073 Reputation calculation",
+      "table_80"
+    ],
+    [
+      81,
+      "FR-074 Evidence lifecycle and certificate content",
+      "table_81"
+    ],
+    [
+      82,
+      "FR-UI-01 Account access field and state behavior",
+      "table_82"
+    ],
+    [
+      83,
+      "FR-UI-02 Role profiles and mock identity field and state behavior",
+      "table_83"
+    ],
+    [
+      84,
+      "FR-UI-03 Reputation Passport and competence field and state behavior",
+      "table_84"
+    ],
+    [
+      85,
+      "FR-UI-20 Verification and moderation queue field and state behavior",
+      "table_85"
+    ],
+    [
+      86,
+      "FR-020 Create and edit guided project brief",
+      "table_86"
+    ],
+    [
+      87,
+      "FR-021 Generate and clarify structured PRD",
+      "table_87"
+    ],
+    [
+      88,
+      "FR-022 Approve PRD and publish eligible project",
+      "table_88"
+    ],
+    [
+      89,
+      "FR-075 PRD checklist and gate",
+      "table_89"
+    ],
+    [
+      90,
+      "FR-076 PRD amounts dates and revisions",
+      "table_90"
+    ],
+    [
+      91,
+      "FR-077 Advisory clarity and creep risk",
+      "table_91"
+    ],
+    [
+      92,
+      "FR-078 Seeded budget realism",
+      "table_92"
+    ],
+    [
+      93,
+      "FR-UI-07 ScopeScribe guided brief field and state behavior",
+      "table_93"
+    ],
+    [
+      94,
+      "FR-UI-08 PRD review and approval field and state behavior",
+      "table_94"
+    ],
+    [
+      95,
+      "FR-023 Run and review talent matching",
+      "table_95"
+    ],
+    [
+      96,
+      "FR-024 Shortlist, reject or invite matched talent",
+      "table_96"
+    ],
+    [
+      97,
+      "FR-038 Browse matched opportunities",
+      "table_97"
+    ],
+    [
+      98,
+      "FR-079 Matching eligibility and ownership",
+      "table_98"
+    ],
+    [
+      99,
+      "FR-080 Transparent weighted ranking",
+      "table_99"
+    ],
+    [
+      100,
+      "FR-081 Priority and rerun behavior",
+      "table_100"
+    ],
+    [
+      101,
+      "FR-UI-06 Matched Opportunities field and state behavior",
+      "table_101"
+    ],
+    [
+      102,
+      "FR-UI-09 Ranked talent and explanations field and state behavior",
+      "table_102"
+    ],
+    [
+      103,
+      "FR-014 Propose contract or PRD amendment",
+      "table_103"
+    ],
+    [
+      104,
+      "FR-015 Review and acknowledge amendment",
+      "table_104"
+    ],
+    [
+      105,
+      "FR-025 Review and filter submitted proposals",
+      "table_105"
+    ],
+    [
+      106,
+      "FR-026 Negotiate proposal counter-offer",
+      "table_106"
+    ],
+    [
+      107,
+      "FR-027 Select proposal and request contract draft",
+      "table_107"
+    ],
+    [
+      108,
+      "FR-028 Review and acknowledge initial contract",
+      "table_108"
+    ],
+    [
+      109,
+      "FR-039 Submit or update eligible proposal",
+      "table_109"
+    ],
+    [
+      110,
+      "FR-040 Review Earn-to-Bid balance and history",
+      "table_110"
+    ],
+    [
+      111,
+      "FR-057 Score proposed application",
+      "table_111"
+    ],
+    [
+      112,
+      "FR-064 Apply proposal credit accounting",
+      "table_112"
+    ],
+    [
+      113,
+      "FR-065 Withdraw own proposal",
+      "table_113"
+    ],
+    [
+      114,
+      "FR-082 Starting and earned credits",
+      "table_114"
+    ],
+    [
+      115,
+      "FR-083 Proposal reservation and exemption",
+      "table_115"
+    ],
+    [
+      116,
+      "FR-084 Refund entitlements",
+      "table_116"
+    ],
+    [
+      117,
+      "FR-085 Versioned proposal states",
+      "table_117"
+    ],
+    [
+      118,
+      "FR-086 Proposal score components",
+      "table_118"
+    ],
+    [
+      119,
+      "FR-087 Single hire and acknowledgments",
+      "table_119"
+    ],
+    [
+      120,
+      "FR-088 Amendment and historical invariants",
+      "table_120"
+    ],
+    [
+      121,
+      "FR-UI-10 Project details and proposal field and state behavior",
+      "table_121"
+    ],
+    [
+      122,
+      "FR-UI-11 Proposal review and negotiation field and state behavior",
+      "table_122"
+    ],
+    [
+      123,
+      "FR-UI-12 Contract and amendment review field and state behavior",
+      "table_123"
+    ],
+    [
+      124,
+      "FR-012 Manage workspace tasks",
+      "table_124"
+    ],
+    [
+      125,
+      "FR-016 Review project context and activity",
+      "table_125"
+    ],
+    [
+      126,
+      "FR-041 Submit milestone deliverable",
+      "table_126"
+    ],
+    [
+      127,
+      "FR-089 Task state authority",
+      "table_127"
+    ],
+    [
+      128,
+      "FR-090 Milestone state lifecycle",
+      "table_128"
+    ],
+    [
+      129,
+      "FR-091 Review reminders and silence",
+      "table_129"
+    ],
+    [
+      130,
+      "FR-UI-13 Workspace and task board field and state behavior",
+      "table_130"
+    ],
+    [
+      131,
+      "FR-019 Raise project concern or cancellation request",
+      "table_131"
+    ],
+    [
+      132,
+      "FR-029 Fund a simulated milestone",
+      "table_132"
+    ],
+    [
+      133,
+      "FR-034 Review escrow, earnings and invoices",
+      "table_133"
+    ],
+    [
+      134,
+      "FR-050 Inspect project records for authorized review",
+      "table_134"
+    ],
+    [
+      135,
+      "FR-051 Resolve held funds and project concerns",
+      "table_135"
+    ],
+    [
+      136,
+      "FR-059 Settle an eligible milestone",
+      "table_136"
+    ],
+    [
+      137,
+      "FR-060 Allocate a held escrow settlement",
+      "table_137"
+    ],
+    [
+      138,
+      "FR-092 Decimal fees and normal allocations",
+      "table_138"
+    ],
+    [
+      139,
+      "FR-093 Release gate and deadline origin",
+      "table_139"
+    ],
+    [
+      140,
+      "FR-094 Project hold composition",
+      "table_140"
+    ],
+    [
+      141,
+      "FR-095 Final partial settlement",
+      "table_141"
+    ],
+    [
+      142,
+      "FR-096 Cancellation and exceptional outcomes",
+      "table_142"
+    ],
+    [
+      143,
+      "FR-UI-15 Milestone escrow and payments field and state behavior",
+      "table_143"
+    ],
+    [
+      144,
+      "FR-UI-21 Held-project review and settlement field and state behavior",
+      "table_144"
+    ],
+    [
+      145,
+      "FR-030 Review delivery and QA evidence",
+      "table_145"
+    ],
+    [
+      146,
+      "FR-031 Request delivery revision",
+      "table_146"
+    ],
+    [
+      147,
+      "FR-032 Accept milestone delivery",
+      "table_147"
+    ],
+    [
+      148,
+      "FR-033 Override failed or uncertain QA",
+      "table_148"
+    ],
+    [
+      149,
+      "FR-042 Review QA gaps and revision history",
+      "table_149"
+    ],
+    [
+      150,
+      "FR-058 Evaluate formal milestone submission",
+      "table_150"
+    ],
+    [
+      151,
+      "FR-097 QA score and mandatory gate",
+      "table_151"
+    ],
+    [
+      152,
+      "FR-098 Category evidence and inspection limits",
+      "table_152"
+    ],
+    [
+      153,
+      "FR-099 Override evidence and finality",
+      "table_153"
+    ],
+    [
+      154,
+      "FR-UI-14 Delivery, QA and acceptance field and state behavior",
+      "table_154"
+    ],
+    [
+      155,
+      "FR-017 View role dashboard and project health",
+      "table_155"
+    ],
+    [
+      156,
+      "FR-018 Export permitted PDF or CSV report",
+      "table_156"
+    ],
+    [
+      157,
+      "FR-100 Progress metric",
+      "table_157"
+    ],
+    [
+      158,
+      "FR-101 Health components and classification",
+      "table_158"
+    ],
+    [
+      159,
+      "FR-102 Metric denominators and exports",
+      "table_159"
+    ],
+    [
+      160,
+      "FR-009 Read account and event notifications",
+      "table_160"
+    ],
+    [
+      161,
+      "FR-010 Manage own support ticket",
+      "table_161"
+    ],
+    [
+      162,
+      "FR-011 Submit governance feedback and vote",
+      "table_162"
+    ],
+    [
+      163,
+      "FR-013 Use project chat and file references",
+      "table_163"
+    ],
+    [
+      164,
+      "FR-043 Review uncertain conversation summary",
+      "table_164"
+    ],
+    [
+      165,
+      "FR-048 Triage and respond to support tickets",
+      "table_165"
+    ],
+    [
+      166,
+      "FR-049 Moderate reported content and feedback",
+      "table_166"
+    ],
+    [
+      167,
+      "FR-062 Deliver account and project notifications",
+      "table_167"
+    ],
+    [
+      168,
+      "FR-103 Ticket states and priority",
+      "table_168"
+    ],
+    [
+      169,
+      "FR-104 Summary trigger and approval",
+      "table_169"
+    ],
+    [
+      170,
+      "FR-105 Notification channels and delivery",
+      "table_170"
+    ],
+    [
+      171,
+      "FR-106 Moderation authority",
+      "table_171"
+    ],
+    [
+      172,
+      "FR-UI-04 Client dashboard field and state behavior",
+      "table_172"
+    ],
+    [
+      173,
+      "FR-UI-05 Freelancer dashboard field and state behavior",
+      "table_173"
+    ],
+    [
+      174,
+      "FR-UI-16 Project chat and summaries field and state behavior",
+      "table_174"
+    ],
+    [
+      175,
+      "FR-UI-17 Support ticket and responses field and state behavior",
+      "table_175"
+    ],
+    [
+      176,
+      "FR-UI-18 Feedback and policy suggestions field and state behavior",
+      "table_176"
+    ],
+    [
+      177,
+      "FR-UI-19 Platform and AI operations field and state behavior",
+      "table_177"
+    ],
+    [
+      178,
+      "FR-047 Review held submissions and fraud flags",
+      "table_178"
+    ],
+    [
+      179,
+      "FR-052 Configure governed AI registry",
+      "table_179"
+    ],
+    [
+      180,
+      "FR-053 Monitor AI usage and human interventions",
+      "table_180"
+    ],
+    [
+      181,
+      "FR-054 Inspect and export audit history",
+      "table_181"
+    ],
+    [
+      182,
+      "FR-055 Execute governed AI assistance",
+      "table_182"
+    ],
+    [
+      183,
+      "FR-056 Verify proposed posting or proposal",
+      "table_183"
+    ],
+    [
+      184,
+      "FR-063 Record critical audit event",
+      "table_184"
+    ],
+    [
+      185,
+      "FR-107 Risk publication gate",
+      "table_185"
+    ],
+    [
+      186,
+      "FR-108 AI retry and visible deadline",
+      "table_186"
+    ],
+    [
+      187,
+      "FR-109 AI quotas caching and budget",
+      "table_187"
+    ],
+    [
+      188,
+      "FR-110 AI minimization and input authority",
+      "table_188"
+    ],
+    [
+      189,
+      "FR-111 Audit critical set",
+      "table_189"
+    ],
+    [
+      190,
+      "FR-UI-22 AI registry, call history and audit field and state behavior",
+      "table_190"
+    ],
+    [
+      191,
+      "PRD checklist",
+      "table_191"
+    ],
+    [
+      192,
+      "AI registry and human approval gates",
+      "table_192"
+    ],
+    [
+      193,
+      "Business rule key",
+      "table_193"
+    ],
+    [
+      194,
+      "NFR-REL-01 Financial integrity",
+      "table_194"
+    ],
+    [
+      195,
+      "NFR-REL-02 Credit and award integrity",
+      "table_195"
+    ],
+    [
+      196,
+      "NFR-REL-03 Restart consistency",
+      "table_196"
+    ],
+    [
+      197,
+      "NFR-REL-04 Availability",
+      "table_197"
+    ],
+    [
+      198,
+      "NFR-REL-05 Degraded provider operation",
+      "table_198"
+    ],
+    [
+      199,
+      "NFR-REL-06 Backup recovery",
+      "table_199"
+    ],
+    [
+      200,
+      "NFR-REL-07 Audit coverage",
+      "table_200"
+    ],
+    [
+      201,
+      "NFR-REL-08 Notification durability",
+      "table_201"
+    ],
+    [
+      202,
+      "NFR-REL-09 AI validation quality",
+      "table_202"
+    ],
+    [
+      203,
+      "NFR-USE-01 Usability study",
+      "table_203"
+    ],
+    [
+      204,
+      "NFR-USE-02 Accessibility",
+      "table_204"
+    ],
+    [
+      205,
+      "NFR-USE-03 Responsive reflow",
+      "table_205"
+    ],
+    [
+      206,
+      "NFR-USE-04 Browser support",
+      "table_206"
+    ],
+    [
+      207,
+      "NFR-USE-05 Navigation",
+      "table_207"
+    ],
+    [
+      208,
+      "NFR-USE-06 Readable state and error feedback",
+      "table_208"
+    ],
+    [
+      209,
+      "NFR-USE-07 Currency and time",
+      "table_209"
+    ],
+    [
+      210,
+      "NFR-USE-08 Touch controls",
+      "table_210"
+    ],
+    [
+      211,
+      "NFR-PER-01 Non-AI latency",
+      "table_211"
+    ],
+    [
+      212,
+      "NFR-PER-02 Submission acknowledgment",
+      "table_212"
+    ],
+    [
+      213,
+      "NFR-PER-03 Chat delivery",
+      "table_213"
+    ],
+    [
+      214,
+      "NFR-PER-04 AI latency and terminal visibility",
+      "table_214"
+    ],
+    [
+      215,
+      "NFR-PER-05 Payment release bound",
+      "table_215"
+    ],
+    [
+      216,
+      "NFR-PER-06 Bounded resource use",
+      "table_216"
+    ],
+    [
+      217,
+      "NFR-SEC-01 Role and ownership isolation",
+      "table_217"
+    ],
+    [
+      218,
+      "NFR-SEC-02 Security assessment",
+      "table_218"
+    ],
+    [
+      219,
+      "NFR-SEC-03 Recovery privacy and revocation",
+      "table_219"
+    ],
+    [
+      220,
+      "NFR-SEC-04 Private uploads",
+      "table_220"
+    ],
+    [
+      221,
+      "NFR-SEC-05 Retention limits",
+      "table_221"
+    ],
+    [
+      222,
+      "NFR-SEC-06 AI boundary protection",
+      "table_222"
+    ],
+    [
+      223,
+      "NFR-SEC-07 Transport and real-time authorization",
+      "table_223"
+    ],
+    [
+      224,
+      "NFR-SEC-08 Audit privacy and immutability",
+      "table_224"
+    ],
+    [
+      225,
+      "IF-UI-01 Role navigation",
+      "table_225"
+    ],
+    [
+      226,
+      "IF-UI-02 Forms and status",
+      "table_226"
+    ],
+    [
+      227,
+      "IF-UI-03 Accessible browser interaction",
+      "table_227"
+    ],
+    [
+      228,
+      "IF-SW-01 Model and embedding service",
+      "table_228"
+    ],
+    [
+      229,
+      "IF-SW-02 Stripe test service",
+      "table_229"
+    ],
+    [
+      230,
+      "IF-SW-03 Email delivery",
+      "table_230"
+    ],
+    [
+      231,
+      "IF-SW-04 Private file storage",
+      "table_231"
+    ],
+    [
+      232,
+      "IF-SW-05 Relational and vector persistence",
+      "table_232"
+    ],
+    [
+      233,
+      "IF-SW-06 Transient jobs and communication",
+      "table_233"
+    ],
+    [
+      234,
+      "IF-HW-01 Ordinary client hardware",
+      "table_234"
+    ],
+    [
+      235,
+      "IF-COM-01 Browser and service communication",
+      "table_235"
+    ],
+    [
+      236,
+      "IF-COM-02 Asynchronous exchange correlation",
+      "table_236"
+    ],
+    [
+      237,
+      "Reference documents",
+      "table_237"
+    ]
+  ],
+  "screen_figures": {
+    "M01": [
+      "figure_10",
+      10
+    ],
+    "M02": [
+      "figure_12",
+      12
+    ],
+    "M03": [
+      "figure_14",
+      14
+    ],
+    "M04": [
+      "figure_16",
+      16
+    ],
+    "M05": [
+      "figure_18",
+      18
+    ],
+    "M06": [
+      "figure_20",
+      20
+    ],
+    "M07": [
+      "figure_22",
+      22
+    ],
+    "M08": [
+      "figure_24",
+      24
+    ],
+    "M09": [
+      "figure_26",
+      26
+    ],
+    "M10": [
+      "figure_28",
+      28
+    ],
+    "M11": [
+      "figure_30",
+      30
+    ],
+    "M12": [
+      "figure_32",
+      32
+    ],
+    "M13": [
+      "figure_34",
+      34
+    ],
+    "M14": [
+      "figure_36",
+      36
+    ],
+    "M15": [
+      "figure_38",
+      38
+    ],
+    "M16": [
+      "figure_40",
+      40
+    ],
+    "M17": [
+      "figure_42",
+      42
+    ],
+    "M18": [
+      "figure_44",
+      44
+    ],
+    "M19": [
+      "figure_46",
+      46
+    ],
+    "M20": [
+      "figure_48",
+      48
+    ],
+    "M21": [
+      "figure_50",
+      50
+    ],
+    "M22": [
+      "figure_52",
+      52
+    ]
+  },
+  "diagram_figures": {
+    "P01": [
+      "figure_1",
+      1
+    ],
+    "P02": [
+      "figure_2",
+      2
+    ],
+    "P03": [
+      "figure_3",
+      3
+    ],
+    "P04": [
+      "figure_4",
+      4
+    ],
+    "P05": [
+      "figure_5",
+      5
+    ],
+    "P06": [
+      "figure_6",
+      6
+    ],
+    "P07": [
+      "figure_7",
+      7
+    ],
+    "P08": [
+      "figure_8",
+      8
+    ],
+    "P09": [
+      "figure_9",
+      9
+    ]
+  },
+  "requirements": 133,
+  "source_features": 70,
+  "screens": 22,
+  "fields": 130,
+  "events": 30,
+  "quality": 31,
+  "interfaces": 12
+}

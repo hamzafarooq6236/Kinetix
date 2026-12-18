@@ -1,0 +1,71 @@
+Source feature,Feature description,Use cases,Phase 1 rules
+7.1 FE-1,"Email-based registration and authentication; Client, Freelancer, and Admin access. Apply D01/D02, D10 role activation, D17 verification gates, and D22 email confirmation/password recovery.",UC-01; UC-02; UC-03; UC-04; UC-05; UC-07; UC-44,R02
+7.1 FE-2,"Profiles, contact information, role attributes, account status, and login history.",UC-06; UC-08; UC-44; UC-45,R03
+7.1 FE-3,"Freelancer skills, portfolio links, completed-project count, verification level, and reputation. D12 also requires a numeric competency score and badge tiers.",UC-35; UC-37; UC-61,R03/R15
+7.1 FE-4,"Source Proof-of-Competence fields include test status, certificate score, issue/expiry dates, and badge. D07 selects uploaded evidence with Admin review; D12 adds completion records/certificates and scored/tiered competency. D28 requires accepted/paid/unfrozen project completion before awards. Reconcile source test fields with that workflow.",UC-36; UC-37; UC-46; UC-61,R04/R15
+7.1 FE-5,"Reputation Passport containing identity, competence, completion, and reliability information.",UC-37,R04/R15/R16
+7.1 FE-6,"Fraud-risk indicators and CAP-07 scoring; Admin review before enforcement. D21 requires real-time posting/proposal eligibility, required-field, and scam/spam checks with an Admin hold for suspicious submissions. D23 implements this using rules plus expanded CAP-07, without adding an AI function.",UC-47; UC-55; UC-56,R08/R14
+7.1 FE-7,Append-only log of critical user events.,UC-54; UC-63,R19
+7.2 FE-1,"Guided brief with title, category, goals, budget, deadline, deliverables, target users, and constraints.",UC-20,R06
+7.2 FE-2,"AG-01 clarification of missing acceptance criteria, technical requirements, and revision limits.",UC-21,R06
+7.2 FE-3,"Structured PRD with summary, objectives, deliverables, milestones, success criteria, and exclusions.",UC-21; UC-22,R06
+7.2 FE-4,CAP-01 clarity score from 0 to 100 and identification of ambiguity or missing information.,UC-21,R06
+7.2 FE-5,Scope-creep risk score from 0 to 10.,UC-21,R06
+7.2 FE-6,CAP-02 budget advice using seeded or manually collected rates and three named ratings.,UC-21,R06
+7.2 FE-7,PRD version history and client approval before matching. D25 additionally requires all core fields and at least 80-percent completed/structured checklist coverage. D24 requires mutually approved amendment versions for later locked-scope changes.,UC-14; UC-15; UC-22; UC-28,R06/R09
+7.3 FE-1,"Matching inputs from the approved PRD, skills, budget, category, deadline, and complexity.",UC-22; UC-23; UC-38,R07
+7.3 FE-2,"AG-02 semantic ranking using verification, availability, reputation, and budget; CAP-03 explanations.",UC-23; UC-55,R07
+7.3 FE-3,Top-5 recommendations and priority invites exempt from proposal credits. Apply D03; D13 provides the broader eligible group with a personalized Matched Opportunities feed.,UC-23; UC-24; UC-38; UC-39; UC-64,R07
+7.3 FE-4,Candidate match explanations.,UC-23; UC-24,R07
+7.3 FE-5,"Client shortlisting, rejection, and invitation of recommended candidates.",UC-24,R07
+7.3 FE-6,Storage of client-selection feedback for future ranking improvement.,UC-24,R07
+7.3 FE-7,"Exclusion of unverified and inactive users from recommendations. D17 requires complete Freelancer profile and approved mock identity, with skill certificates optional.",UC-23; UC-35; UC-38; UC-45,R07
+7.4 FE-1,"Structured matched-freelancer proposals and CAP-04 scoring against relevance, budget, time, evidence, and verification. D26 keeps unavailable-check/unscored submissions pending and invisible until required checks succeed.",UC-39; UC-56; UC-57; UC-65,R05/R08
+7.4 FE-2,"Client proposal sorting and filtering by score, budget fit, delivery time, verification, and status.",UC-25,R08
+7.4 FE-3,"Counter-offers on milestone amount, delivery date, revision count, and deliverable clarification.",UC-26,R08/R09
+7.4 FE-4,"CAP-05 draft contracts with parties, scope, milestones, acceptance criteria, payments, and revision limits.",UC-14; UC-27; UC-55,R09/R14
+7.4 FE-5,Earn-to-Bid credits earned through successful completion and platform activity. Apply D06 and the approved policy in section 2.1.,UC-07; UC-39; UC-40; UC-61; UC-64; UC-65,R05
+7.4 FE-6,Approval of the final proposal and contract before execution.,UC-27; UC-28,R09
+7.4 FE-7,Locking the approved PRD and contract version for QA and later reference. D24 permits subsequent amendment versions only after both parties approve them.,UC-14; UC-15; UC-28,R09
+7.5 FE-1,"Workspace creation after contract approval, containing milestones, tasks, files, messages, timeline, and progress.",UC-16; UC-28,R09/R10
+7.5 FE-2,"Task board with To Do, In Progress, Submitted, QA Review, Approved, and Completed.",UC-12,R10
+7.5 FE-3,Freelancer deliverable uploads against specific milestones.,UC-41,R10/R13/R19
+7.5 FE-4,"Project context containing approved PRD, contract, references, and task history.",UC-16,R09/R10/R19
+7.5 FE-5,Human approval gates for payment and AI outputs below their configured confidence threshold.,UC-15; UC-28; UC-30; UC-32; UC-33; UC-43; UC-47; UC-59,R11/R14
+7.5 FE-6,"Weighted progress using milestone value, completion, QA, and client approval.",UC-17,R16
+7.5 FE-7,Auditable workspace activity timeline.,UC-16; UC-63,R19
+7.6 FE-1,"Simulated escrow after contract approval. D14 selects separately allocated milestone balances, funded before work on the respective milestone starts.",UC-29,R11
+7.6 FE-2,Milestone-linked amounts and escrow balances visible to Client and Freelancer. D15/D16 select Rs/PKR.,UC-29; UC-34,R03/R11
+7.6 FE-3,Automatic simulated release after the required client and QA decisions.,UC-32; UC-33; UC-59,R11
+7.6 FE-4,"The source originally proposes an 8-percent Client fee preserving the full Freelancer payout. D16/D20 supersede this: both fees use the agreed milestone amount, Client pays 108 percent, Freelancer receives 92 percent, and platform retains 16 percent.",UC-29; UC-34; UC-59; UC-60,R11/R12
+7.6 FE-5,"Payment records, invoices, transaction IDs, and status history.",UC-34; UC-59; UC-60,R11
+7.6 FE-6,Refund-request and partial-release records with reasons.,UC-19; UC-51; UC-60,R12
+7.6 FE-7,"Escrow freeze and milestone flag when either party raises a concern. D19 makes the escrow freeze project-wide and permits Admin release, refund, or partial settlement with a recorded reason.",UC-19; UC-50; UC-51,R12
+7.7 FE-1,"AG-03 evaluation against locked acceptance criteria, returning pass/fail and confidence.",UC-41; UC-58,R13/R14
+7.7 FE-2,"QA score from 0 to 100 using completeness, coverage, file availability, deadline compliance, and revision count.",UC-58,R13
+7.7 FE-3,"Category checks for software, design, content, documentation, and data analysis.",UC-58,R13
+7.7 FE-4,"Detection of missing deliverables, incomplete evidence, unresolved tasks, and mismatched submissions.",UC-12; UC-41; UC-58,R10/R13
+7.7 FE-5,"CAP-06 gap reports with passed and failed criteria, warnings, and recommended revisions.",UC-42; UC-55; UC-58,R13/R14
+7.7 FE-6,"QA history for client decisions, revisions, and analytics.",UC-30; UC-42; UC-58,R13/R16
+7.7 FE-7,Payment eligibility according to QA status and the client decision.,UC-32; UC-33; UC-59,R11/R12/R13
+7.8 FE-1,"Client dashboard for projects, spending, milestones, QA, approvals, and flagged or held milestones.",UC-17,R16
+7.8 FE-2,"Freelancer dashboard for proposals, work, earnings, reputation, QA, and completion trends.",UC-17; UC-37; UC-40,R15/R16
+7.8 FE-3,"Admin AI monitoring of usage, success or agreement, confidence, and interventions.",UC-53,R14/R16
+7.8 FE-4,"Admin metrics for users, projects, payments, QA failures, fraud, and flagged milestones.",UC-17; UC-53,R16
+7.8 FE-5,"Project-health indicators using deadlines, unresolved tasks, QA, inactivity, and budget use.",UC-17,R16
+7.8 FE-6,Exportable PDF or CSV reports for academic demonstration.,UC-18; UC-54,R16
+7.8 FE-7,Category QA benchmarks and milestone-approval-time comparisons.,UC-17; UC-53,R16
+7.9 FE-1,"Real-time threaded project chat, file references, mentions, and system messages. D29 additionally specifies in-app and email delivery for project-event notifications.",UC-09; UC-13; UC-62,R17/R18
+7.9 FE-2,"Admin-moderated tickets for account, payment, and technical issues.",UC-10; UC-48,R17
+7.9 FE-3,"CAP-08 ticket categorization, prioritization, and routing.",UC-10; UC-48; UC-55,R14/R17
+7.9 FE-4,CAP-09 conversation summaries triggered by a configured message threshold.,UC-13; UC-43; UC-55,R14/R17
+7.9 FE-5,Translation-ready message storage; translation itself remains deferred.,UC-13,R17
+7.9 FE-6,"Feature voting, issue reporting, and policy suggestions.",UC-11,R17
+7.9 FE-7,"Moderation of spam, abusive content, and account warnings.",UC-44; UC-49,R17/R19
+7.10 FE-1,One configurable AI client and shared service interface used by all modules.,UC-52; UC-55,R14/R20
+7.10 FE-2,The three named orchestrated Agents.,UC-21; UC-23; UC-58,R14
+7.10 FE-3,The nine named single-call Capabilities.,UC-10; UC-13; UC-21; UC-23; UC-27; UC-48; UC-55; UC-56; UC-57; UC-58,R14
+7.10 FE-4,"Registry metadata for module, tier, trigger, output, confidence threshold, and human approval.",UC-52,R14
+7.10 FE-5,"Human gates for outputs affecting payments, contract terms, or account status.",UC-15; UC-28; UC-32; UC-33; UC-43; UC-44; UC-47; UC-51; UC-59,R09/R11/R12/R14
+7.10 FE-6,"Admin registry visibility with usage, success or agreement, and intervention metrics.",UC-52; UC-53,R14/R16
+7.10 FE-7,"Audit records of AI input references, function, output, and approval outcome.",UC-54; UC-55; UC-63,R19

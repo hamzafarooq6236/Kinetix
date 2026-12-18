@@ -1,0 +1,15 @@
+# Rebuilt by npm install and npm run build
+node_modules/
+.next/
+*.tsbuildinfo
+# Local settings with passwords; .env.example documents them
+.env
+.env.*
+!.env.example
+# Local test output and uploaded files
+storage/
+storage-test/
+test-results/
+playwright-report/
+# Office lock files
+~$*

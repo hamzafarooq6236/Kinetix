@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="808" viewBox="-1 -1 1042 808" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="808" fill="#fff"/><rect width="1040" height="806" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-54 Inspect and export audit history</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Administrator</text>
+<path d="M346.7 34V806" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 196.0L520.0 196.0L520.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 264.0L520.0 287.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 302.0L716.7 302.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="296.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[purpose missing]</text>
+<path d="M866.7 320.0L866.7 359.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 317.0L520.0 344.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="333.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[purpose supplied]</text>
+<path d="M520.0 402.0L520.0 422.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 480.0L520.0 514.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 529.0L716.7 529.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="523.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[export requested]</text>
+<path d="M520.0 544.0L520.0 578.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="560.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[inspection only]</text>
+<path d="M520.0 636.0L520.0 656.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 686.0L520.0 696.0L173.3 696.0L173.3 706.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 742.0L173.3 762.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 558.0L866.7 671.0L535.0 671.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">State the purpose and choose</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">event filters</text>
+<rect x="370.0" y="206.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check Administrator authority and</text>
+<text x="520.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">purpose</text>
+<path d="M520.0 287.0L535.0 302.0L520.0 317.0L505.0 302.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="284.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse access</text>
+<circle cx="866.6666666666667" cy="373.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="373.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="344.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="368.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record this access as a new audit</text>
+<text x="520.0" y="390.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">event</text>
+<rect x="370.0" y="422.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="446.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Select permitted fields of matching</text>
+<text x="520.0" y="468.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">events</text>
+<path d="M520.0 514.0L535.0 529.0L520.0 544.0L505.0 529.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="500.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="524.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Limit to 5,000 rows and prepare a</text>
+<text x="866.7" y="546.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">CSV file</text>
+<rect x="370.0" y="578.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="602.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Return the 100 most recent</text>
+<text x="520.0" y="624.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">matching events</text>
+<path d="M520.0 656.0L535.0 671.0L520.0 686.0L505.0 671.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="23.3" y="706.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="730.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Examine the returned history</text>
+<circle cx="173.33333333333334" cy="776.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="173.33333333333334" cy="776.0" r="7.5" fill="#193236"/>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="1027" viewBox="-1 -1 1042 1027" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="1027" fill="#fff"/><rect width="1040" height="1025" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-10 Manage own support ticket</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Marketplace User</text>
+<path d="M260.0 34V1025" stroke="#193236" stroke-width="1.2"/>
+<text x="520.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M780.0 34V1025" stroke="#193236" stroke-width="1.2"/>
+<text x="910.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">AI Service</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 186.0L130.0 196.0L650.0 196.0L650.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 264.0L650.0 311.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M635.0 326.0L507.0 326.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="630.0" y="284.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[ticket open, or</text>
+<text x="630.0" y="302.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">resolved within</text>
+<text x="630.0" y="320.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">seven days]</text>
+<path d="M390.0 355.0L390.0 397.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 433.0L390.0 479.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 341.0L650.0 386.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="357.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[new problem or</text>
+<text x="659.0" y="375.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">late reply]</text>
+<path d="M650.0 444.0L650.0 454.0L910.0 454.0L910.0 464.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 522.0L910.0 532.0L650.0 532.0L650.0 566.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M635.0 581.0L507.0 581.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="630.0" y="557.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[no valid</text>
+<text x="630.0" y="575.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">suggestion]</text>
+<path d="M650.0 596.0L650.0 641.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="612.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[valid suggestion</text>
+<text x="659.0" y="630.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">returned]</text>
+<path d="M650.0 699.0L650.0 719.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 749.0L650.0 769.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 827.0L650.0 847.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 883.0L650.0 893.0L130.0 893.0L130.0 903.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 961.0L130.0 981.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 610.0L390.0 734.0L635.0 734.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="13.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Describe a new problem or</text>
+<text x="130.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">reply to an own ticket</text>
+<rect x="533.0" y="206.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check the state of any</text>
+<text x="650.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">earlier ticket</text>
+<path d="M650.0 311.0L665.0 326.0L650.0 341.0L635.0 326.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="273.0" y="297.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="321.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Add the reply and reopen</text>
+<text x="390.0" y="343.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the ticket if resolved</text>
+<rect x="273.0" y="397.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="421.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify the Administrator</text>
+<circle cx="390.0" cy="493.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="390.0" cy="493.0" r="7.5" fill="#193236"/>
+<rect x="533.0" y="386.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="410.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the ticket and link</text>
+<text x="650.0" y="432.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">any earlier one</text>
+<rect x="793.0" y="464.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="488.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Suggest a category and</text>
+<text x="910.0" y="510.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">priority</text>
+<path d="M650.0 566.0L665.0 581.0L650.0 596.0L635.0 581.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="273.0" y="552.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="576.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Mark the ticket as</text>
+<text x="390.0" y="598.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">untriaged</text>
+<rect x="533.0" y="641.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="665.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Attach the suggestion for</text>
+<text x="650.0" y="687.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">confirmation</text>
+<path d="M650.0 719.0L665.0 734.0L650.0 749.0L635.0 734.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="769.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="793.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Queue the ticket for an</text>
+<text x="650.0" y="815.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Administrator</text>
+<rect x="533.0" y="847.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="871.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify the owner</text>
+<rect x="13.0" y="903.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="927.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Follow the responses and</text>
+<text x="130.0" y="949.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">supply further information</text>
+<circle cx="130.0" cy="995.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="130.0" cy="995.0" r="7.5" fill="#193236"/>
+</svg>

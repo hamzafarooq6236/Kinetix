@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="960" viewBox="-1 -1 1042 960" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="960" fill="#fff"/><rect width="1040" height="958" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-13 Use project chat and file references</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Project Party</text>
+<path d="M260.0 34V958" stroke="#193236" stroke-width="1.2"/>
+<text x="520.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M780.0 34V958" stroke="#193236" stroke-width="1.2"/>
+<text x="910.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">AI Service</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 186.0L130.0 196.0L390.0 196.0L390.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 264.0L390.0 293.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 308.0L533.0 308.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="284.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[not</text>
+<text x="410.0" y="302.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">authorized]</text>
+<path d="M650.0 326.0L650.0 365.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 323.0L390.0 350.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="339.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[authorized]</text>
+<path d="M390.0 408.0L390.0 442.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 457.0L533.0 457.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="451.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[fewer than 50]</text>
+<path d="M650.0 486.0L650.0 538.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 472.0L390.0 513.0L910.0 513.0L910.0 523.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="488.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[50 new human</text>
+<text x="399.0" y="506.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">messages]</text>
+<path d="M910.0 581.0L910.0 591.0L390.0 591.0L390.0 625.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 640.0L533.0 640.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="616.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[no valid</text>
+<text x="410.0" y="634.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">summary]</text>
+<path d="M650.0 669.0L650.0 704.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 655.0L390.0 700.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="671.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[valid summary</text>
+<text x="399.0" y="689.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">returned]</text>
+<path d="M390.0 736.0L390.0 783.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 798.0L533.0 798.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="756.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[confidence</text>
+<text x="410.0" y="774.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">below</text>
+<text x="410.0" y="792.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">threshold]</text>
+<path d="M650.0 827.0L650.0 862.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 813.0L390.0 858.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="829.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[confidence at or</text>
+<text x="399.0" y="847.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">above threshold]</text>
+<path d="M390.0 894.0L390.0 914.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="13.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Send a message or an</text>
+<text x="130.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">authorized file reference</text>
+<rect x="273.0" y="206.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Verify session and project</text>
+<text x="390.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">membership</text>
+<path d="M390.0 293.0L405.0 308.0L390.0 323.0L375.0 308.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="290.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="314.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Reject the message</text>
+<circle cx="650.0" cy="379.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="379.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="350.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="374.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store the original message</text>
+<text x="390.0" y="396.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and notify the other party</text>
+<path d="M390.0 442.0L405.0 457.0L390.0 472.0L375.0 457.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="428.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="452.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep counting new</text>
+<text x="650.0" y="474.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">messages</text>
+<circle cx="650.0" cy="552.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="552.0" r="7.5" fill="#193236"/>
+<rect x="793.0" y="523.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="547.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Summarize the new</text>
+<text x="910.0" y="569.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">messages</text>
+<path d="M390.0 625.0L405.0 640.0L390.0 655.0L375.0 640.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="611.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="635.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the conversation</text>
+<text x="650.0" y="657.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">unchanged</text>
+<circle cx="650.0" cy="718.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="718.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="700.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="724.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store the summary version</text>
+<path d="M390.0 783.0L405.0 798.0L390.0 813.0L375.0 798.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="769.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="793.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Hold the summary for</text>
+<text x="650.0" y="815.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">review by a project party</text>
+<circle cx="650.0" cy="876.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="876.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="858.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="882.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Pin the summary version</text>
+<circle cx="390.0" cy="928.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="390.0" cy="928.0" r="7.5" fill="#193236"/>
+</svg>

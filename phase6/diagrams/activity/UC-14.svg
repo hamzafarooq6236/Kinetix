@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="887" viewBox="-1 -1 1042 887" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="887" fill="#fff"/><rect width="1040" height="885" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-14 Propose contract or PRD amendment</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Project Party</text>
+<path d="M260.0 34V885" stroke="#193236" stroke-width="1.2"/>
+<text x="520.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M780.0 34V885" stroke="#193236" stroke-width="1.2"/>
+<text x="910.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">AI Service</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 186.0L130.0 196.0L390.0 196.0L390.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 286.0L390.0 333.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 348.0L533.0 348.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="306.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[accepted or</text>
+<text x="410.0" y="324.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">paid work</text>
+<text x="410.0" y="342.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">affected]</text>
+<path d="M650.0 377.0L650.0 423.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 363.0L390.0 408.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="379.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[only unaccepted</text>
+<text x="399.0" y="397.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">work affected]</text>
+<path d="M390.0 466.0L390.0 476.0L910.0 476.0L910.0 486.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 522.0L910.0 532.0L390.0 532.0L390.0 566.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 581.0L533.0 581.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="557.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[drafting</text>
+<text x="410.0" y="575.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">unavailable]</text>
+<path d="M650.0 599.0L650.0 667.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 596.0L390.0 641.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="612.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[valid draft</text>
+<text x="399.0" y="630.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">returned]</text>
+<path d="M390.0 721.0L390.0 741.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 821.0L390.0 841.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="13.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Propose changed terms</text>
+<text x="130.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">with a reason</text>
+<rect x="273.0" y="206.0" width="234.0" height="80" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Identify affected</text>
+<text x="390.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">milestones and fee</text>
+<text x="390.0" y="274.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">changes</text>
+<path d="M390.0 333.0L405.0 348.0L390.0 363.0L375.0 348.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="319.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="343.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse the change and</text>
+<text x="650.0" y="365.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">preserve history</text>
+<circle cx="650.0" cy="437.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="437.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="408.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="432.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Create a versioned</text>
+<text x="390.0" y="454.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">amendment proposal</text>
+<rect x="793.0" y="486.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="510.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Draft the amended terms</text>
+<path d="M390.0 566.0L405.0 581.0L390.0 596.0L375.0 581.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="563.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="587.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep a retryable draft</text>
+<circle cx="650.0" cy="681.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="681.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="641.0" width="234.0" height="80" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="665.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Request review of the</text>
+<text x="390.0" y="687.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">identical version from both</text>
+<text x="390.0" y="709.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">parties</text>
+<rect x="273.0" y="741.0" width="234.0" height="80" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="765.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the current terms</text>
+<text x="390.0" y="787.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">effective until both</text>
+<text x="390.0" y="809.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">acknowledge</text>
+<circle cx="390.0" cy="855.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="390.0" cy="855.0" r="7.5" fill="#193236"/>
+</svg>

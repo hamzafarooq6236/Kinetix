@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="822" viewBox="-1 -1 1042 822" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="822" fill="#fff"/><rect width="1040" height="820" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-49 Moderate reported content and feedback</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Administrator</text>
+<path d="M346.7 34V820" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 196.0L520.0 196.0L520.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 242.0L520.0 271.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 286.0L716.7 286.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="262.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[financial, contract or</text>
+<text x="540.0" y="280.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">audit record]</text>
+<path d="M866.7 304.0L866.7 367.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 301.0L520.0 342.0L173.3 342.0L173.3 352.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="317.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[content may be</text>
+<text x="529.0" y="335.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">moderated]</text>
+<path d="M173.3 410.0L173.3 420.0L520.0 420.0L520.0 430.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 488.0L520.0 517.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 532.0L716.7 532.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="508.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[account measure</text>
+<text x="540.0" y="526.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">needed]</text>
+<path d="M520.0 547.0L520.0 592.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="563.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[no account measure</text>
+<text x="529.0" y="581.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">needed]</text>
+<path d="M520.0 622.0L520.0 642.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 678.0L520.0 698.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 756.0L520.0 776.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 550.0L866.7 607.0L535.0 607.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Examine the reported content and</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">its context</text>
+<rect x="370.0" y="206.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check the record type</text>
+<path d="M520.0 271.0L535.0 286.0L520.0 301.0L505.0 286.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="268.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="292.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse removal</text>
+<circle cx="866.6666666666667" cy="381.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="381.0" r="7.5" fill="#193236"/>
+<rect x="23.3" y="352.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="376.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Decide to hide, restore or update</text>
+<text x="173.3" y="398.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the status with a reason</text>
+<rect x="370.0" y="430.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="454.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the moderation decision</text>
+<text x="520.0" y="476.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and keep the original</text>
+<path d="M520.0 517.0L535.0 532.0L520.0 547.0L505.0 532.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="514.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="538.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refer the account to enforcement</text>
+<path d="M520.0 592.0L535.0 607.0L520.0 622.0L505.0 607.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="642.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="666.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Close the report</text>
+<rect x="370.0" y="698.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="722.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify affected users where</text>
+<text x="520.0" y="744.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">appropriate</text>
+<circle cx="520.0" cy="790.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="790.0" r="7.5" fill="#193236"/>
+</svg>

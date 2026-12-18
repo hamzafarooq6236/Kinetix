@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="680" viewBox="-1 -1 1042 680" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="680" fill="#fff"/><rect width="1040" height="678" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-62 Deliver account and project notifications</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="390.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M780.0 34V678" stroke="#193236" stroke-width="1.2"/>
+<text x="910.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Email Delivery Service</text>
+<path d="M390.0 108.0L390.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 186.0L390.0 231.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 246.0L533.0 246.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="240.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[chat message]</text>
+<path d="M390.0 261.0L390.0 306.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="277.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[event other than</text>
+<text x="399.0" y="295.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">chat]</text>
+<path d="M390.0 364.0L390.0 384.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 414.0L390.0 424.0L910.0 424.0L910.0 434.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 470.0L910.0 480.0L390.0 480.0L390.0 514.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M375.0 529.0L247.0 529.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="370.0" y="505.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[failed, retry</text>
+<text x="370.0" y="523.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">remaining]</text>
+<path d="M405.0 529.0L533.0 529.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="505.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[third retry</text>
+<text x="410.0" y="523.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">failed]</text>
+<path d="M650.0 558.0L650.0 582.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 544.0L390.0 578.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="560.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[delivered]</text>
+<path d="M390.0 614.0L390.0 634.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 286.0L650.0 399.0L405.0 399.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 511.0L130.0 399.0L375.0 399.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="390.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="273.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store the in-app notice</text>
+<text x="390.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">with its event</text>
+<path d="M390.0 231.0L405.0 246.0L390.0 261.0L375.0 246.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="206.0" width="234.0" height="80" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Collect messages unread</text>
+<text x="650.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">after 15 minutes in a</text>
+<text x="650.0" y="274.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">digest</text>
+<rect x="273.0" y="306.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="330.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Prepare a minimal</text>
+<text x="390.0" y="352.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">message and secure link</text>
+<path d="M390.0 384.0L405.0 399.0L390.0 414.0L375.0 399.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="434.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="458.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Attempt delivery</text>
+<path d="M390.0 514.0L405.0 529.0L390.0 544.0L375.0 529.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="13.0" y="511.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="535.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Wait before the next retry</text>
+<rect x="533.0" y="500.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="524.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Report the failure to an</text>
+<text x="650.0" y="546.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Administrator</text>
+<circle cx="650.0" cy="596.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="596.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="578.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="602.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the delivery</text>
+<circle cx="390.0" cy="648.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="390.0" cy="648.0" r="7.5" fill="#193236"/>
+</svg>

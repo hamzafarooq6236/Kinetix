@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="1046" viewBox="-1 -1 1042 1046" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="1046" fill="#fff"/><rect width="1040" height="1044" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-15 Review and acknowledge amendment</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Client</text>
+<path d="M260.0 34V1044" stroke="#193236" stroke-width="1.2"/>
+<text x="390.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Freelancer</text>
+<path d="M520.0 34V1044" stroke="#193236" stroke-width="1.2"/>
+<text x="780.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M260.0 108.0L260.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 136.0L130.0 156.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 214.0L130.0 234.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 136.0L390.0 156.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 214.0L390.0 234.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M260.0 242.0L260.0 252.0L650.0 252.0L650.0 262.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 320.0L650.0 367.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M665.0 382.0L793.0 382.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="670.0" y="340.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[rejected or</text>
+<text x="670.0" y="358.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">version</text>
+<text x="670.0" y="376.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">changed]</text>
+<path d="M910.0 411.0L910.0 475.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 397.0L650.0 460.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="413.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[both</text>
+<text x="659.0" y="431.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">acknowledged the</text>
+<text x="659.0" y="449.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">same version]</text>
+<path d="M650.0 518.0L650.0 552.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M665.0 567.0L793.0 567.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="670.0" y="561.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[funds on hold]</text>
+<path d="M910.0 596.0L910.0 642.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 582.0L650.0 627.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="598.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[no held-fund</text>
+<text x="659.0" y="616.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">conflict]</text>
+<path d="M650.0 685.0L650.0 719.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M665.0 734.0L793.0 734.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="670.0" y="710.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[added work</text>
+<text x="670.0" y="728.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">needs funding]</text>
+<path d="M650.0 749.0L650.0 794.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="765.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[no additional</text>
+<text x="659.0" y="783.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">funding needed]</text>
+<path d="M650.0 852.0L650.0 872.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 902.0L650.0 922.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 980.0L650.0 1000.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 763.0L910.0 887.0L665.0 887.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="260.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="85.0" y="128.0" width="350.0" height="8" fill="#193236"/>
+<rect x="13.0" y="156.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="180.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Review and decide on the</text>
+<text x="130.0" y="202.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">amendment</text>
+<rect x="273.0" y="156.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="180.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Review and decide on the</text>
+<text x="390.0" y="202.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">amendment</text>
+<rect x="85.0" y="234.0" width="350.0" height="8" fill="#193236"/>
+<rect x="533.0" y="262.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="286.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Compare decisions and</text>
+<text x="650.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">version numbers</text>
+<path d="M650.0 367.0L665.0 382.0L650.0 397.0L635.0 382.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="353.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="377.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the current terms</text>
+<text x="910.0" y="399.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">effective</text>
+<circle cx="910.0" cy="489.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="910.0" cy="489.0" r="7.5" fill="#193236"/>
+<rect x="533.0" y="460.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="484.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check the change against</text>
+<text x="650.0" y="506.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">project holds</text>
+<path d="M650.0 552.0L665.0 567.0L650.0 582.0L635.0 567.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="538.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="562.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Block activation until the</text>
+<text x="910.0" y="584.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">hold ends</text>
+<circle cx="910.0" cy="656.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="910.0" cy="656.0" r="7.5" fill="#193236"/>
+<rect x="533.0" y="627.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="651.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Activate the amendment</text>
+<text x="650.0" y="673.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and keep the old version</text>
+<path d="M650.0 719.0L665.0 734.0L650.0 749.0L635.0 734.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="705.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="729.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Block the added work until</text>
+<text x="910.0" y="751.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">it is funded</text>
+<rect x="533.0" y="794.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="818.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Permit work under the new</text>
+<text x="650.0" y="840.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">terms</text>
+<path d="M650.0 872.0L665.0 887.0L650.0 902.0L635.0 887.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="922.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="946.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify both parties and</text>
+<text x="650.0" y="968.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">record the audit event</text>
+<circle cx="650.0" cy="1014.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="1014.0" r="7.5" fill="#193236"/>
+</svg>

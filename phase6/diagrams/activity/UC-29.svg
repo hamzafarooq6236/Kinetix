@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="1038" viewBox="-1 -1 1042 1038" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="1038" fill="#fff"/><rect width="1040" height="1036" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-29 Fund a simulated milestone</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Client</text>
+<path d="M260.0 34V1036" stroke="#193236" stroke-width="1.2"/>
+<text x="520.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M780.0 34V1036" stroke="#193236" stroke-width="1.2"/>
+<text x="910.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Payment Test Service</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 186.0L130.0 196.0L390.0 196.0L390.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 264.0L390.0 287.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 302.0L533.0 302.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="296.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[not eligible]</text>
+<path d="M650.0 320.0L650.0 377.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 317.0L390.0 362.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="333.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[milestone can be</text>
+<text x="399.0" y="351.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">funded]</text>
+<path d="M390.0 420.0L390.0 430.0L910.0 430.0L910.0 440.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 498.0L910.0 508.0L390.0 508.0L390.0 518.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 576.0L390.0 610.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 625.0L533.0 625.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="601.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[failed, canceled</text>
+<text x="410.0" y="619.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">or mismatched]</text>
+<path d="M650.0 654.0L650.0 689.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 640.0L390.0 674.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="656.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[valid success]</text>
+<path d="M390.0 732.0L390.0 761.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 776.0L533.0 776.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="752.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[duplicate</text>
+<text x="410.0" y="770.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">confirmation]</text>
+<path d="M650.0 794.0L650.0 851.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 791.0L390.0 836.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="807.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[first</text>
+<text x="399.0" y="825.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">confirmation]</text>
+<path d="M390.0 894.0L390.0 914.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 972.0L390.0 992.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="13.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Agree to base amount,</text>
+<text x="130.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">fees and total funding</text>
+<rect x="273.0" y="206.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check Client, contract,</text>
+<text x="390.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">milestone and hold</text>
+<path d="M390.0 287.0L405.0 302.0L390.0 317.0L375.0 302.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="284.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse funding</text>
+<circle cx="650.0" cy="391.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="391.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="362.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="386.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Create one uniquely</text>
+<text x="390.0" y="408.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">referenced funding request</text>
+<rect x="793.0" y="440.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="464.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Process the test payment</text>
+<text x="910.0" y="486.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and confirm the result</text>
+<rect x="273.0" y="518.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="542.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Verify authenticity, amount</text>
+<text x="390.0" y="564.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and reference</text>
+<path d="M390.0 610.0L405.0 625.0L390.0 640.0L375.0 625.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="596.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="620.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Leave the milestone</text>
+<text x="650.0" y="642.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">unfunded</text>
+<circle cx="650.0" cy="703.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="703.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="674.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="698.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Look for an earlier</text>
+<text x="390.0" y="720.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">confirmation</text>
+<path d="M390.0 761.0L405.0 776.0L390.0 791.0L375.0 776.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="758.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="782.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Return the earlier outcome</text>
+<circle cx="650.0" cy="865.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="865.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="836.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="860.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Allocate the funds to</text>
+<text x="390.0" y="882.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">milestone escrow</text>
+<rect x="273.0" y="914.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="938.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Activate the milestone and</text>
+<text x="390.0" y="960.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">notify both parties</text>
+<circle cx="390.0" cy="1006.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="390.0" cy="1006.0" r="7.5" fill="#193236"/>
+</svg>

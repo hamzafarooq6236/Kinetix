@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="933" viewBox="-1 -1 1042 933" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="933" fill="#fff"/><rect width="1040" height="931" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-31 Request delivery revision</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Client</text>
+<path d="M260.0 34V931" stroke="#193236" stroke-width="1.2"/>
+<text x="520.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M780.0 34V931" stroke="#193236" stroke-width="1.2"/>
+<text x="910.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Freelancer</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 186.0L130.0 196.0L390.0 196.0L390.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 264.0L390.0 311.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 326.0L533.0 326.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="284.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[additional</text>
+<text x="410.0" y="302.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">scope</text>
+<text x="410.0" y="320.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">requested]</text>
+<path d="M650.0 355.0L650.0 401.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 341.0L390.0 386.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="357.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[within agreed</text>
+<text x="399.0" y="375.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">scope]</text>
+<path d="M390.0 444.0L390.0 478.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 493.0L533.0 493.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="469.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[allowance</text>
+<text x="410.0" y="487.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">used]</text>
+<path d="M650.0 522.0L650.0 568.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 508.0L390.0 553.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="524.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[revision</text>
+<text x="399.0" y="542.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">available]</text>
+<path d="M390.0 611.0L390.0 631.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 711.0L390.0 731.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 789.0L390.0 799.0L910.0 799.0L910.0 809.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 867.0L910.0 887.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="13.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Name the unmet agreed</text>
+<text x="130.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">criteria and the reason</text>
+<rect x="273.0" y="206.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Compare the request with</text>
+<text x="390.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the effective criteria</text>
+<path d="M390.0 311.0L405.0 326.0L390.0 341.0L375.0 326.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="297.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="321.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Require a mutual</text>
+<text x="650.0" y="343.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">amendment</text>
+<circle cx="650.0" cy="415.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="415.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="386.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="410.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check the remaining</text>
+<text x="390.0" y="432.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">revision allowance</text>
+<path d="M390.0 478.0L405.0 493.0L390.0 508.0L375.0 493.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="464.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="488.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Require a mutual</text>
+<text x="650.0" y="510.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">amendment</text>
+<circle cx="650.0" cy="582.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="582.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="553.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="577.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Preserve the submission</text>
+<text x="390.0" y="599.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and its QA report</text>
+<rect x="273.0" y="631.0" width="234.0" height="80" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="655.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Count the revision and</text>
+<text x="390.0" y="677.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">return the milestone to</text>
+<text x="390.0" y="699.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Active</text>
+<rect x="273.0" y="731.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="755.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Set affected tasks to In</text>
+<text x="390.0" y="777.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Progress</text>
+<rect x="793.0" y="809.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="833.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Receive the findings and</text>
+<text x="910.0" y="855.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">prepare a correction</text>
+<circle cx="910.0" cy="901.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="910.0" cy="901.0" r="7.5" fill="#193236"/>
+</svg>

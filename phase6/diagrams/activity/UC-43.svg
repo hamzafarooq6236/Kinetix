@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="830" viewBox="-1 -1 1042 830" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="830" fill="#fff"/><rect width="1040" height="828" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-43 Review uncertain conversation summary</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Project Party</text>
+<path d="M346.7 34V828" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 264.0L173.3 274.0L520.0 274.0L520.0 284.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 342.0L520.0 365.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 380.0L716.7 380.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="374.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[already reviewed]</text>
+<path d="M866.7 398.0L866.7 418.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 395.0L520.0 480.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="411.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[candidate still</text>
+<text x="529.0" y="429.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">unreviewed]</text>
+<path d="M535.0 495.0L716.7 495.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="489.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[rejected]</text>
+<path d="M520.0 510.0L520.0 544.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="526.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[approved]</text>
+<path d="M520.0 580.0L520.0 600.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 630.0L520.0 650.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 686.0L520.0 706.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 764.0L520.0 784.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 524.0L866.7 615.0L535.0 615.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Compare the candidate with the</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">original messages</text>
+<rect x="23.3" y="206.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Decide whether the summary is</text>
+<text x="173.3" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">accurate</text>
+<rect x="370.0" y="284.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Verify project membership and</text>
+<text x="520.0" y="330.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">candidate version</text>
+<path d="M520.0 365.0L535.0 380.0L520.0 395.0L505.0 380.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="362.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="386.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the earlier decision</text>
+<circle cx="866.6666666666667" cy="432.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="432.0" r="7.5" fill="#193236"/>
+<path d="M520.0 480.0L535.0 495.0L520.0 510.0L505.0 495.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="466.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="490.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the rejection and keep it</text>
+<text x="866.7" y="512.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">unpinned</text>
+<rect x="370.0" y="544.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="568.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Pin the approved summary version</text>
+<path d="M520.0 600.0L535.0 615.0L520.0 630.0L505.0 615.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="650.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="674.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Preserve all original messages</text>
+<rect x="370.0" y="706.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="730.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the decision for AI</text>
+<text x="520.0" y="752.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">monitoring</text>
+<circle cx="520.0" cy="798.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="798.0" r="7.5" fill="#193236"/>
+</svg>

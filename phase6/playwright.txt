@@ -1,0 +1,19 @@
+
+Running 12 tests using 1 worker
+
+(node:25244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\journey.spec.ts:69:1 › ATC-76 protected pages send a visitor to sign in (2.1s)
+  ok  2 tests\e2e\journey.spec.ts:78:1 › ATC-77 a Client and a Freelancer register, confirm and activate their roles (18.4s)
+  ok  3 tests\e2e\journey.spec.ts:95:1 › ATC-78 an Admin approves both identities with a reason (5.0s)
+  ok  4 tests\e2e\journey.spec.ts:112:1 › ATC-79 a Freelancer submits evidence and an Admin approves it (5.6s)
+  ok  5 tests\e2e\journey.spec.ts:138:1 › ATC-80 a Client shapes a brief and generates a PRD (3.0s)
+  ok  6 tests\e2e\journey.spec.ts:172:1 › ATC-81 a suggestion completes the checklist and the PRD is published (1.6s)
+  ok  7 tests\e2e\journey.spec.ts:184:1 › ATC-82 matching ranks the verified Freelancer and sends an invitation (3.0s)
+  ok  8 tests\e2e\journey.spec.ts:204:1 › ATC-83 an Admin sees AI calls labelled as offline and must state an audit purpose (2.2s)
+  ok  9 tests\e2e\journey.spec.ts:220:1 › ATC-84 one account cannot open another account's project or the Admin pages (672ms)
+  ok 10 tests\e2e\journey.spec.ts:229:1 › ATC-85 main pages fit a phone without sideways scrolling (3.3s)
+  ok 11 tests\e2e\journey.spec.ts:240:1 › ATC-86 signing out ends the session (795ms)
+  ok 12 tests\e2e\journey.spec.ts:248:1 › ATC-87 an account left idle for 31 minutes must sign in again (373ms)
+
+  12 passed (1.3m)

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="784" viewBox="-1 -1 1042 784" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="784" fill="#fff"/><rect width="1040" height="782" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-11 Submit governance feedback and vote</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Marketplace User</text>
+<path d="M260.0 34V782" stroke="#193236" stroke-width="1.2"/>
+<text x="650.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 186.0L130.0 196.0L650.0 196.0L650.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 264.0L650.0 287.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M665.0 302.0L793.0 302.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="670.0" y="296.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[issue report]</text>
+<path d="M910.0 320.0L910.0 382.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 317.0L650.0 381.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="333.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[suggestion or</text>
+<text x="659.0" y="351.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">vote]</text>
+<path d="M635.0 396.0L507.0 396.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="630.0" y="372.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[new</text>
+<text x="630.0" y="390.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">suggestion]</text>
+<path d="M650.0 411.0L650.0 457.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="427.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[vote]</text>
+<path d="M665.0 472.0L793.0 472.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="670.0" y="448.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[account</text>
+<text x="670.0" y="466.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">already voted]</text>
+<path d="M650.0 487.0L650.0 532.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="503.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[first vote of this</text>
+<text x="659.0" y="521.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">account]</text>
+<path d="M650.0 590.0L650.0 610.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 640.0L650.0 660.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 718.0L650.0 738.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 425.0L390.0 625.0L635.0 625.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 490.0L910.0 625.0L665.0 625.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="13.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Submit a suggestion, a</text>
+<text x="130.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">vote or an issue report</text>
+<rect x="533.0" y="206.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check the contribution and</text>
+<text x="650.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">earlier votes</text>
+<path d="M650.0 287.0L665.0 302.0L650.0 317.0L635.0 302.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="284.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Create a support ticket</text>
+<circle cx="910.0" cy="396.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="910.0" cy="396.0" r="7.5" fill="#193236"/>
+<path d="M650.0 381.0L665.0 396.0L650.0 411.0L635.0 396.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="273.0" y="367.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="391.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the suggestion as</text>
+<text x="390.0" y="413.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Submitted</text>
+<path d="M650.0 457.0L665.0 472.0L650.0 487.0L635.0 472.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="454.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="478.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the earlier vote</text>
+<rect x="533.0" y="532.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="556.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Count the vote for the</text>
+<text x="650.0" y="578.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">suggestion</text>
+<path d="M650.0 610.0L665.0 625.0L650.0 640.0L635.0 625.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="660.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="684.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Inform the user of the</text>
+<text x="650.0" y="706.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">current status</text>
+<circle cx="650.0" cy="752.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="752.0" r="7.5" fill="#193236"/>
+</svg>

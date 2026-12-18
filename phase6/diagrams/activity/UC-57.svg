@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="731" viewBox="-1 -1 1042 731" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="731" fill="#fff"/><rect width="1040" height="729" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-57 Score proposed application</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="346.7" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M693.3 34V729" stroke="#193236" stroke-width="1.2"/>
+<text x="866.7" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">AI Service</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 196.0L866.7 196.0L866.7 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 264.0L866.7 274.0L173.3 274.0L173.3 298.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M188.3 313.0L370.0 313.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="193.3" y="307.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[scoring unavailable]</text>
+<path d="M520.0 342.0L520.0 377.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 328.0L173.3 362.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="182.3" y="344.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[valid ratings returned]</text>
+<path d="M173.3 420.0L173.3 440.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 498.0L173.3 532.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M188.3 547.0L370.0 547.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="193.3" y="523.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[confidence below</text>
+<text x="193.3" y="541.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">threshold]</text>
+<path d="M520.0 576.0L520.0 622.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 562.0L173.3 607.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="182.3" y="578.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[confidence at or above</text>
+<text x="182.3" y="596.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">threshold]</text>
+<path d="M173.3 665.0L173.3 685.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Select the proposal version and</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">approved PRD</text>
+<rect x="716.7" y="206.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Rate relevance, budget, time,</text>
+<text x="866.7" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">evidence and verification</text>
+<path d="M173.33333333333334 298.0L188.33333333333334 313.0L173.33333333333334 328.0L158.33333333333334 313.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="284.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the version pending for a</text>
+<text x="520.0" y="330.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">retry</text>
+<circle cx="520.0" cy="391.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="391.0" r="7.5" fill="#193236"/>
+<rect x="23.3" y="362.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="386.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Combine ratings with weights 40,</text>
+<text x="173.3" y="408.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">20, 20, 10 and 10</text>
+<rect x="23.3" y="440.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="464.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store component and total scores</text>
+<text x="173.3" y="486.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">with the version</text>
+<path d="M173.33333333333334 532.0L188.33333333333334 547.0L173.33333333333334 562.0L158.33333333333334 547.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="518.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="542.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Hold the version for an</text>
+<text x="520.0" y="564.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Administrator</text>
+<circle cx="520.0" cy="636.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="636.0" r="7.5" fill="#193236"/>
+<rect x="23.3" y="607.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="631.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Release the score for publication</text>
+<text x="173.3" y="653.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">without a cutoff</text>
+<circle cx="173.33333333333334" cy="699.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="173.33333333333334" cy="699.0" r="7.5" fill="#193236"/>
+</svg>

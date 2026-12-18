@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="706" viewBox="-1 -1 1042 706" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="706" fill="#fff"/><rect width="1040" height="704" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-02 Confirm email address</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Account Holder</text>
+<path d="M346.7 34V704" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 164.0L173.3 174.0L866.7 174.0L866.7 184.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 242.0L866.7 276.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M851.7 291.0L670.0 291.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="846.7" y="267.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[link used, replaced or</text>
+<text x="846.7" y="285.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">expired]</text>
+<path d="M520.0 320.0L520.0 330.0L173.3 330.0L173.3 340.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 306.0L866.7 340.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="875.7" y="322.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[link usable]</text>
+<path d="M866.7 376.0L866.7 396.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 454.0L866.7 474.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 376.0L173.3 386.0L520.0 386.0L520.0 396.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 454.0L520.0 525.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 540.0L716.7 540.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="534.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[three already issued]</text>
+<path d="M866.7 558.0L866.7 597.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 555.0L520.0 582.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="571.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[fewer than three]</text>
+<path d="M520.0 640.0L520.0 660.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Follow the confirmation link</text>
+<rect x="716.7" y="184.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="208.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check purpose, use and 24-hour</text>
+<text x="866.7" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">expiry of the link</text>
+<path d="M866.6666666666667 276.0L881.6666666666667 291.0L866.6666666666667 306.0L851.6666666666667 291.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="262.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="286.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse confirmation and keep the</text>
+<text x="520.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">account unchanged</text>
+<rect x="23.3" y="340.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="364.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Request a replacement link</text>
+<rect x="716.7" y="340.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="364.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Mark the link as used</text>
+<rect x="716.7" y="396.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="420.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the confirmed email and</text>
+<text x="866.7" y="442.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the audit event</text>
+<circle cx="866.6666666666667" cy="488.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="488.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="396.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="420.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Count links of any purpose issued</text>
+<text x="520.0" y="442.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">in the last 15 minutes</text>
+<path d="M520.0 525.0L535.0 540.0L520.0 555.0L505.0 540.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="522.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="546.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Send no further link</text>
+<circle cx="866.6666666666667" cy="611.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="611.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="582.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="606.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Cancel the earlier link and send a</text>
+<text x="520.0" y="628.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">new one</text>
+<circle cx="520.0" cy="674.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="674.0" r="7.5" fill="#193236"/>
+</svg>

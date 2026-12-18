@@ -1,0 +1,891 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation\\node.exe",
+      "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\playwright.config.ts",
+    "rootDir": "C:/Users/hp/OneDrive/Desktop/srs/srs/kinetix/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/hp/OneDrive/Desktop/srs/srs/kinetix/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/hp/OneDrive/Desktop/srs/srs/kinetix/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "channel": "msedge",
+          "baseURL": "http://localhost:3100",
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          },
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npx next start -p 3100",
+      "url": "http://localhost:3100/signin",
+      "timeout": 120000,
+      "reuseExistingServer": false,
+      "env": {
+        "AI_AGENT": "claude-code_2-1-345_agent",
+        "AI_API_KEY": "",
+        "AI_BASE_URL": "https://api.openai.com/v1",
+        "AI_EMBEDDING_MODEL": "text-embedding-3-small",
+        "AI_MODEL": "gpt-4o-mini",
+        "AI_PRICE_INPUT": "0.15",
+        "AI_PRICE_OUTPUT": "0.60",
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "ANTHROPIC_BASE_URL": "https://api.anthropic.com",
+        "API_TIMEOUT_MS": "900000",
+        "APPDATA": "C:\\Users\\hp\\AppData\\Roaming",
+        "APP_URL": "http://localhost:3100",
+        "BUN_CONFIG_CONNECT_ATTEMPT_DELAY_MS": "0",
+        "BUN_ENABLE_CRASH_REPORTING": "0",
+        "ChocolateyInstall": "C:\\ProgramData\\chocolatey",
+        "ChocolateyLastPathUpdate": "133667993316524444",
+        "CLAUDECODE": "1",
+        "CLAUDE_AGENT_SDK_MCP_NO_PREFIX": "0",
+        "CLAUDE_AGENT_SDK_VERSION": "0.3.345",
+        "CLAUDE_CODE_ACCOUNT_UUID": "f086b5f5-fc58-44ad-9278-aefd4c8be62d",
+        "CLAUDE_CODE_CHILD_NOTES_DIR": "C:\\Users\\hp\\AppData\\Local\\Temp\\claude\\981875e8910aee20\\8b53e2a7-4cd8-406e-b1e2-436bcd93e3f7\\started",
+        "CLAUDE_CODE_CHILD_SESSION": "1",
+        "CLAUDE_CODE_DESKTOP_APP_VERSION": "19.9903.1",
+        "CLAUDE_CODE_DISABLE_CRON": "",
+        "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+        "CLAUDE_CODE_EAGER_FLUSH": "1",
+        "CLAUDE_CODE_EMIT_STARTUP_TIMING": "1",
+        "CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES": "false",
+        "CLAUDE_CODE_ENABLE_ASK_USER_QUESTION_TOOL": "true",
+        "CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING": "true",
+        "CLAUDE_CODE_ENTRYPOINT": "claude-desktop",
+        "CLAUDE_CODE_EXECPATH": "C:\\Users\\hp\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\claude-code\\2.1.345\\a93061786b48\\claude.exe",
+        "CLAUDE_CODE_HOST_SESSION_ID": "local_b1323f8d-067a-4a22-a7f0-b4bcc6b08490",
+        "CLAUDE_CODE_HOST_SHORT_SCRATCHPAD": "1",
+        "CLAUDE_CODE_HOST_SHORT_TEMP_DIRS": "1",
+        "CLAUDE_CODE_MESSAGING_SOCKET": "\\\\.\\pipe\\LOCAL\\cc-msg-439b8a107b33e528b23e3e0bc0277cda",
+        "CLAUDE_CODE_MESSAGING_TOKEN": "bf882f049b20c49598ef8285ee046173",
+        "CLAUDE_CODE_ORGANIZATION_UUID": "ec0d3bb6-d4ed-456a-a7bc-6fef01985ac5",
+        "CLAUDE_CODE_REPORT_FINDINGS": "1",
+        "CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH": "1",
+        "CLAUDE_CODE_SESSION_ATTENDED": "1",
+        "CLAUDE_CODE_SESSION_ID": "8b53e2a7-4cd8-406e-b1e2-436bcd93e3f7",
+        "CLAUDE_CODE_SIMPLE": "0",
+        "CLAUDE_CODE_STARTER_READS_FOLDER_SETTINGS": "1",
+        "CLAUDE_CODE_STARTUP_FAILURE_RESULTS": "1",
+        "CLAUDE_CODE_TERMINAL_MCP_TOOLS": "mcp__ccd_turn__wrap_up",
+        "CLAUDE_CODE_USER_EMAIL": "amoeed611@gmail.com",
+        "CLAUDE_EFFORT": "high",
+        "CLAUDE_PID": "5748",
+        "CLAUDE_PREVIEW_CLASSIFIER_FLOOR": "1",
+        "COLOR": "0",
+        "COMMONPROGRAMFILES": "C:\\Program Files\\Common Files",
+        "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+        "CommonProgramW6432": "C:\\Program Files\\Common Files",
+        "COMPUTERNAME": "DESKTOP-887B8DA",
+        "COMSPEC": "C:\\WINDOWS\\system32\\cmd.exe",
+        "COREPACK_ENABLE_AUTO_PIN": "0",
+        "DATABASE_URL": "postgresql://kinetix:kinetix-local@localhost:5433/kinetix_test",
+        "DISABLE_AUTOUPDATER": "1",
+        "DISABLE_MICROCOMPACT": "1",
+        "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+        "EDITOR": "C:\\WINDOWS\\notepad.exe",
+        "EXEPATH": "C:\\Program Files\\Git\\bin",
+        "FORCE_COLOR": "0",
+        "GIT_EDITOR": "true",
+        "HOME": "C:\\Users\\hp",
+        "HOMEDRIVE": "C:",
+        "HOMEPATH": "\\Users\\hp",
+        "IMPECCABLE_SESSION_ID": "8b53e2a7-4cd8-406e-b1e2-436bcd93e3f7",
+        "INIT_CWD": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix",
+        "IntelliJ IDEA": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2024.3.1.1\\bin;",
+        "JAVA_HOME": "C:\\Program Files\\Java\\jdk-21",
+        "LOCALAPPDATA": "C:\\Users\\hp\\AppData\\Local",
+        "LOGONSERVER": "\\\\DESKTOP-887B8DA",
+        "MAIL_OUTBOX": "1",
+        "MAVEN_HOME": "C:\\apache-maven-3.9.9",
+        "MCP_CONNECTION_NONBLOCKING": "true",
+        "MCP_SERVER_CONNECTION_BATCH_SIZE": "8",
+        "MSYSTEM": "MINGW64",
+        "NODE": "C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation\\node.exe",
+        "NoDefaultCurrentDirectoryInExePath": "1",
+        "NODE_USE_SYSTEM_CA": "1",
+        "NO_COLOR": "1",
+        "npm_command": "exec",
+        "npm_config_cache": "C:\\Users\\hp\\AppData\\Local\\npm-cache",
+        "npm_config_globalconfig": "C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation\\etc\\npmrc",
+        "npm_config_global_prefix": "C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation",
+        "npm_config_init_module": "C:\\Users\\hp\\.npm-init.js",
+        "npm_config_local_prefix": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix",
+        "npm_config_node_gyp": "C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation\\node_modules\\npm\\node_modules\\node-gyp\\bin\\node-gyp.js",
+        "npm_config_noproxy": "",
+        "npm_config_npm_version": "10.9.9",
+        "npm_config_prefix": "C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation",
+        "npm_config_userconfig": "C:\\Users\\hp\\.npmrc",
+        "npm_config_user_agent": "npm/10.9.9 node/v22.23.5 win32 x64 workspaces/false",
+        "npm_execpath": "C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation\\node_modules\\npm\\bin\\npm-cli.js",
+        "npm_lifecycle_event": "npx",
+        "npm_lifecycle_script": "playwright",
+        "npm_node_execpath": "C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation\\node.exe",
+        "npm_package_json": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\package.json",
+        "npm_package_name": "kinetix",
+        "npm_package_version": "0.1.0",
+        "NUMBER_OF_PROCESSORS": "8",
+        "NVM_HOME": "C:\\Users\\hp\\AppData\\Local\\nvm",
+        "NVM_SYMLINK": "C:\\nvm4w\\nodejs",
+        "OLDPWD": "C:/Users/hp/OneDrive/Desktop/srs/srs/kinetix",
+        "OneDrive": "C:\\Users\\hp\\OneDrive",
+        "OS": "Windows_NT",
+        "PATH": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\node_modules\\.bin;C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\node_modules\\.bin;C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\node_modules\\.bin;C:\\Users\\hp\\OneDrive\\Desktop\\srs\\node_modules\\.bin;C:\\Users\\hp\\OneDrive\\Desktop\\node_modules\\.bin;C:\\Users\\hp\\OneDrive\\node_modules\\.bin;C:\\Users\\hp\\node_modules\\.bin;C:\\Users\\node_modules\\.bin;C:\\node_modules\\.bin;C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation\\node_modules\\npm\\node_modules\\@npmcli\\run-script\\lib\\node-gyp-bin;C:\\Users\\hp\\AppData\\Roaming\\fnm\\node-versions\\v22.23.5\\installation;C:\\Users\\hp\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\hp\\bin;C:\\Program Files\\Java\\jdk-21\\bin;C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\apache-maven-3.9.9\\bin;C:\\Program Files\\Git\\cmd;C:\\Program Files\\GitHub CLI;C:\\Program Files\\dotnet;C:\\Users\\hp\\AppData\\Local\\nvm;C:\\nvm4w\\nodejs;C:\\Program Files\\WireGuard;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\nodejs;C:\\Users\\hp\\.local\\bin;C:\\Users\\hp\\AppData\\Local\\agy\\bin;C:\\Users\\hp\\scoop\\shims;C:\\Users\\hp\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\hp\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\flutter\\bin;C:\\Users\\hp\\AppData\\Local\\Android\\Sdk\\platform-tools;C:\\MinGW\\bin;C:\\Program Files\\JetBrains\\IntelliJ IDEA 2024.3.1.1\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\hp\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\Scripts;C:\\Users\\hp\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\javafx-sdk-24.0.1;C:\\Users\\hp\\AppData\\Local\\Programs\\Antigravity\\bin;C:\\Users\\hp\\AppData\\Local\\Pub\\Cache\\bin;C:\\Users\\hp\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\hp\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Users\\hp\\AppData\\Local\\Programs\\Amazon\\AWSCLIV2;C:\\Users\\hp\\AppData\\Roaming\\npm;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\GitHub CLI;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl",
+        "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW",
+        "PLAYWRIGHT_JSON_OUTPUT_NAME": "C:/Users/hp/OneDrive/Desktop/srs/srs//phase6/playwright.json",
+        "PLINK_PROTOCOL": "ssh",
+        "PROCESSOR_ARCHITECTURE": "AMD64",
+        "PROCESSOR_IDENTIFIER": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+        "PROCESSOR_LEVEL": "6",
+        "PROCESSOR_REVISION": "8e0a",
+        "ProgramData": "C:\\ProgramData",
+        "PROGRAMFILES": "C:\\Program Files",
+        "ProgramFiles(x86)": "C:\\Program Files (x86)",
+        "ProgramW6432": "C:\\Program Files",
+        "PROMPT": "$P$G",
+        "PSModulePath": "C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules",
+        "PT8HOME": "C:\\Program Files\\Cisco Packet Tracer 8.2.2",
+        "PUBLIC": "C:\\Users\\Public",
+        "PWD": "C:/Users/hp/OneDrive/Desktop/srs/srs/kinetix",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "SEED_PASSWORD": "kinetix demo passphrase",
+        "SHELL": "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+        "SHLVL": "2",
+        "SHOTS_DIR": "C:/Users/hp/OneDrive/Desktop/srs/srs//phase6/screens",
+        "SYSTEMDRIVE": "C:",
+        "SYSTEMROOT": "C:\\WINDOWS",
+        "TEMP": "C:\\Users\\hp\\AppData\\Local\\Temp",
+        "TERM": "xterm-256color",
+        "TEST_DATABASE_URL": "postgresql://kinetix:kinetix-local@localhost:5433/kinetix_test",
+        "TMP": "C:\\Users\\hp\\AppData\\Local\\Temp",
+        "USERDOMAIN": "DESKTOP-887B8DA",
+        "USERDOMAIN_ROAMINGPROFILE": "DESKTOP-887B8DA",
+        "USERNAME": "hp",
+        "USERPROFILE": "C:\\Users\\hp",
+        "USE_LOCAL_OAUTH": "",
+        "USE_STAGING_OAUTH": "",
+        "VBOX_MSI_INSTALL_PATH": "C:\\Program Files\\Oracle\\VirtualBox\\",
+        "WINDIR": "C:\\WINDOWS",
+        "ZES_ENABLE_SYSMAN": "1",
+        "_": "C:/Users/hp/AppData/Roaming/fnm/node-versions/v22.23.5/installation/node.exe",
+        "STORAGE_DIR": "storage-test"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "journey.spec.ts",
+      "file": "journey.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ATC-76 protected pages send a visitor to sign in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:03:46.415Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-5fffd0520e40bb2f1f6d",
+          "file": "journey.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "ATC-77 a Client and a Freelancer register, confirm and activate their roles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18425,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:03:53.001Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-cee6191c08901d2815ab",
+          "file": "journey.spec.ts",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "ATC-78 an Admin approves both identities with a reason",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5021,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:11.490Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-dd126c7ae3e36416946c",
+          "file": "journey.spec.ts",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "ATC-79 a Freelancer submits evidence and an Admin approves it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5579,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:16.551Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-4b0b32cacf40a50fc287",
+          "file": "journey.spec.ts",
+          "line": 112,
+          "column": 1
+        },
+        {
+          "title": "ATC-80 a Client shapes a brief and generates a PRD",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2973,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:22.178Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-7cb60a7c50e9ab1fcb47",
+          "file": "journey.spec.ts",
+          "line": 138,
+          "column": 1
+        },
+        {
+          "title": "ATC-81 a suggestion completes the checklist and the PRD is published",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1552,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:25.200Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-7f006552dcc72301ca21",
+          "file": "journey.spec.ts",
+          "line": 172,
+          "column": 1
+        },
+        {
+          "title": "ATC-82 matching ranks the verified Freelancer and sends an invitation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2965,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:26.803Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-398ccbdb21fbbfbb0db8",
+          "file": "journey.spec.ts",
+          "line": 184,
+          "column": 1
+        },
+        {
+          "title": "ATC-83 an Admin sees AI calls labelled as offline and must state an audit purpose",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2155,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:29.822Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-662821b50e4882172a54",
+          "file": "journey.spec.ts",
+          "line": 204,
+          "column": 1
+        },
+        {
+          "title": "ATC-84 one account cannot open another account's project or the Admin pages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 672,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:32.027Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-6c8c6608e1ead12cf7ea",
+          "file": "journey.spec.ts",
+          "line": 220,
+          "column": 1
+        },
+        {
+          "title": "ATC-85 main pages fit a phone without sideways scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3341,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:32.740Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-15d4e7f085ead0346de6",
+          "file": "journey.spec.ts",
+          "line": 229,
+          "column": 1
+        },
+        {
+          "title": "ATC-86 signing out ends the session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 795,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:36.144Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-3ffaa4cb13ad900c7f55",
+          "file": "journey.spec.ts",
+          "line": 240,
+          "column": 1
+        },
+        {
+          "title": "ATC-87 an account left idle for 31 minutes must sign in again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 373,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:04:36.982Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\hp\\OneDrive\\Desktop\\srs\\srs\\kinetix\\tests\\e2e\\journey.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bf222bad70f76648f722-2c8bceb7f5c5626cb091",
+          "file": "journey.spec.ts",
+          "line": 248,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T07:03:23.373Z",
+    "duration": 75128.664,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

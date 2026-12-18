@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="1018" viewBox="-1 -1 1042 1018" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="1018" fill="#fff"/><rect width="1040" height="1016" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-45 Review mock identity request</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Administrator</text>
+<path d="M260.0 34V1016" stroke="#193236" stroke-width="1.2"/>
+<text x="650.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 186.0L130.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 264.0L130.0 274.0L390.0 274.0L390.0 284.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 342.0L390.0 389.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 404.0L533.0 404.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="362.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[already</text>
+<text x="410.0" y="380.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">decided or</text>
+<text x="410.0" y="398.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">reason missing]</text>
+<path d="M650.0 422.0L650.0 442.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 419.0L390.0 504.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="435.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[pending and</text>
+<text x="399.0" y="453.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">reason supplied]</text>
+<path d="M405.0 519.0L793.0 519.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="513.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[rejected]</text>
+<path d="M390.0 534.0L390.0 568.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="550.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[approved]</text>
+<path d="M390.0 626.0L390.0 691.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 706.0L533.0 706.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="646.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[profile</text>
+<text x="410.0" y="664.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">incomplete or</text>
+<text x="410.0" y="682.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">bonus already</text>
+<text x="410.0" y="700.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">granted]</text>
+<path d="M390.0 721.0L390.0 766.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="737.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[Freelancer bonus</text>
+<text x="399.0" y="755.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">due]</text>
+<path d="M390.0 824.0L390.0 844.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 874.0L390.0 894.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 952.0L390.0 972.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 548.0L910.0 859.0L405.0 859.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 724.0L650.0 859.0L405.0 859.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="13.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Examine the synthetic</text>
+<text x="130.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">reference and declaration</text>
+<rect x="13.0" y="206.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Decide and state the</text>
+<text x="130.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">reason</text>
+<rect x="273.0" y="284.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check that the request is</text>
+<text x="390.0" y="330.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">still Pending</text>
+<path d="M390.0 389.0L405.0 404.0L390.0 419.0L375.0 404.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="386.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="410.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse the decision</text>
+<circle cx="650.0" cy="456.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="456.0" r="7.5" fill="#193236"/>
+<path d="M390.0 504.0L405.0 519.0L390.0 534.0L375.0 519.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="490.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="514.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the rejection and</text>
+<text x="910.0" y="536.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">permit a new request</text>
+<rect x="273.0" y="568.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="592.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the approved</text>
+<text x="390.0" y="614.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">mock identity</text>
+<path d="M390.0 691.0L405.0 706.0L390.0 721.0L375.0 706.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="688.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="712.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Grant no bonus</text>
+<rect x="273.0" y="766.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="790.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Grant the one-time bonus</text>
+<text x="390.0" y="812.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">of 2 credits</text>
+<path d="M390.0 844.0L405.0 859.0L390.0 874.0L375.0 859.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="273.0" y="894.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="918.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify the owner and</text>
+<text x="390.0" y="940.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">record the audit event</text>
+<circle cx="390.0" cy="986.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="390.0" cy="986.0" r="7.5" fill="#193236"/>
+</svg>

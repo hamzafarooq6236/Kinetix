@@ -1,0 +1,26 @@
+[
+  {
+    "textHeight": 72.0,
+    "text": "Kinetix",
+    "boxHeight": 66.0,
+    "slide": 2,
+    "boxWidth": 360.0,
+    "textWidth": 238.62505
+  },
+  {
+    "textHeight": 51.6,
+    "text": "BUSINESS RULE  R06\rAt least 16 of 20 items, including all 14 core items, plus approval and screening.",
+    "boxHeight": 57.6,
+    "slide": 14,
+    "boxWidth": 201.6,
+    "textWidth": 204.62505
+  },
+  {
+    "textHeight": 33.6,
+    "text": "Commit within 60 seconds after the last gate",
+    "boxHeight": 64.8,
+    "slide": 25,
+    "boxWidth": 237.6,
+    "textWidth": 239.75
+  }
+]

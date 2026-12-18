@@ -1,0 +1,116 @@
+
+ RUN  v3.2.7 C:/Users/hp/OneDrive/Desktop/srs/srs/kinetix
+
+ ✓ tests/integration/marketplace.test.ts > Project scoping > ATC-56 creates a PRD version with coverage, clarity, risk and budget advice 4818ms
+ ✓ tests/integration/marketplace.test.ts > Project scoping > ATC-57 keeps suggestions out of coverage until the Client uses one 710ms
+ ✓ tests/integration/marketplace.test.ts > Project scoping > ATC-58 saves an incomplete draft but refuses to approve it 669ms
+ ✓ tests/integration/marketplace.test.ts > Project scoping > ATC-59 needs the acknowledgement and an approved identity 1633ms
+ ✓ tests/integration/marketplace.test.ts > Project scoping > ATC-60 hides a project from every other account 1562ms
+ ✓ tests/integration/marketplace.test.ts > Project scoping > ATC-61 preserves the brief when PRD generation is unavailable 766ms
+ ✓ tests/integration/marketplace.test.ts > Screening and publication > ATC-62 publishes nothing when screening is unavailable, then succeeds on retry 1099ms
+ ✓ tests/integration/marketplace.test.ts > Screening and publication > ATC-63 holds a suspicious posting until an Admin accepts it with a reason 974ms
+ ✓ tests/integration/marketplace.test.ts > Screening and publication > ATC-64 keeps a rejected posting unpublished 929ms
+ ✓ tests/integration/marketplace.test.ts > Screening and publication > ATC-65 holds a duplicate posting from another account 1805ms
+ ✓ tests/integration/marketplace.test.ts > Screening and publication > ATC-66 publishes once when two tabs approve the same version 898ms
+ ✓ tests/integration/marketplace.test.ts > Screening and publication > ATC-67 supersedes the old version only when the new one is published 1079ms
+ ✓ tests/integration/marketplace.test.ts > Publication after later changes > ATC-90 refuses to publish an old held version over a newer published one 1185ms
+ ✓ tests/integration/marketplace.test.ts > Publication after later changes > ATC-91 holds a posting below a raised CAP-07 threshold 867ms
+ ✓ tests/integration/marketplace.test.ts > Talent matching > ATC-68 ranks eligible Freelancers and invites no more than five, once 5786ms
+ ✓ tests/integration/marketplace.test.ts > Talent matching > ATC-69 never ranks the owner, an unavailable profile or one above the budget 2954ms
+ ✓ tests/integration/marketplace.test.ts > Talent matching > ATC-70 reports an honest empty result 938ms
+ ✓ tests/integration/marketplace.test.ts > Talent matching > ATC-71 waits for the Client when confidence is low 1745ms
+ ✓ tests/integration/marketplace.test.ts > Talent matching > ATC-72 stores shortlist, rejection and ordinary invitation as feedback 2714ms
+ ✓ tests/integration/marketplace.test.ts > Talent matching > ATC-73 shows a Freelancer only matched projects and their credit cost 2518ms
+ ✓ tests/integration/marketplace.test.ts > Talent matching > ATC-74 opens a Passport to the matched Client and to nobody else 2392ms
+ ✓ tests/integration/marketplace.test.ts > Invitation safety > ATC-92 does not match a skill that contains only punctuation 1687ms
+ ✓ tests/integration/marketplace.test.ts > Invitation safety > ATC-93 sends five priority invitations per project even when new people join 5630ms
+ ✓ tests/integration/marketplace.test.ts > Invitation safety > ATC-94 names the published title in an invitation, not an unscreened draft 1723ms
+ ✓ tests/integration/marketplace.test.ts > Invitation safety > ATC-95 invites nobody who became ineligible before confirmation 1724ms
+ ✓ tests/integration/marketplace.test.ts > Audit history > ATC-75 needs a purpose and records each read and export 38ms
+ ✓ tests/integration/identity.test.ts > Registration and confirmation > ATC-25 registers an unconfirmed account and queues one confirmation email 2685ms
+ ✓ tests/integration/identity.test.ts > Registration and confirmation > ATC-26 refuses a duplicate email and an Admin role 623ms
+ ✓ tests/integration/identity.test.ts > Registration and confirmation > ATC-27 accepts a confirmation link once and only before it expires 796ms
+ ✓ tests/integration/identity.test.ts > Registration and confirmation > ATC-28 limits links to three in 15 minutes 817ms
+ ✓ tests/integration/identity.test.ts > Sign in and sessions > ATC-29 opens and ends a session 1391ms
+ ✓ tests/integration/identity.test.ts > Sign in and sessions > ATC-30 locks login for 15 minutes after five failures 4092ms
+ ✓ tests/integration/identity.test.ts > Sign in and sessions > ATC-31 ends idle sessions after 30 minutes and all sessions after 24 hours 1464ms
+ ✓ tests/integration/identity.test.ts > Sign in and sessions > ATC-32 resets the password once and revokes every session 3778ms
+ ✓ tests/integration/identity.test.ts > Sign in and sessions > ATC-33 answers recovery for an unknown address without an error or an email 5ms
+ ✓ tests/integration/identity.test.ts > Sign in and sessions > ATC-34 changes the email only after password and link confirmation, and tells the old address 1893ms
+ ✓ tests/integration/identity.test.ts > Account recovery after misuse > ATC-88 cancels a pending email change when the password is reset 1855ms
+ ✓ tests/integration/identity.test.ts > Account recovery after misuse > ATC-89 counts login failures over the last 15 minutes, not from the first one 1905ms
+ ✓ tests/integration/identity.test.ts > Profiles, roles and credits > ATC-35 keeps an incomplete Freelancer role inactive 820ms
+ ✓ tests/integration/identity.test.ts > Profiles, roles and credits > ATC-36 grants 10 and 2 credits once across repeated activation 792ms
+ ✓ tests/integration/identity.test.ts > Profiles, roles and credits > ATC-37 grants the verified bonus when approval follows the profile 1547ms
+ ✓ tests/integration/identity.test.ts > Verification > ATC-38 accepts only a declared synthetic reference 709ms
+ ✓ tests/integration/identity.test.ts > Verification > ATC-39 requires a reason, decides once and lets a rejected user try again 704ms
+ ✓ tests/integration/identity.test.ts > Verification > ATC-40 rejects a file whose content is not PDF, PNG or JPEG 726ms
+ ✓ tests/integration/identity.test.ts > Verification > ATC-41 counts evidence only while it is approved and unexpired 794ms
+ ✓ tests/integration/identity.test.ts > Verification > ATC-42 keeps evidence files private and logs Admin reads 1414ms
+ ✓ tests/integration/identity.test.ts > Verification > ATC-43 enforces account access only with a reason and never on an Admin 767ms
+ ✓ tests/integration/identity.test.ts > Verification > ATC-44 prevents changes to committed audit history 70ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-45 records provenance, tokens and completion 4851ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-46 retries a transient failure after 2 and 4 seconds, then fails without an output 774ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-47 recovers when a later attempt succeeds 643ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-48 never accepts malformed output 551ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-49 routes confidence below the threshold to a human 584ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-50 reuses a result for the same owner only 1329ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-51 allows ten new jobs in 15 minutes and refuses the eleventh 915ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-52 runs at most two jobs at the same time for one user 2746ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-53 holds new calls when the monthly budget is used 727ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-54 versions configuration and leaves saved results unchanged 799ms
+ ✓ tests/integration/ai-service.test.ts > AI service > ATC-55 rejects fields outside the approved input schema 921ms
+ ✓ tests/unit/rules.test.ts > Account rules > ATC-01 password of 14 characters is accepted: false 2ms
+ ✓ tests/unit/rules.test.ts > Account rules > ATC-01 password of 15 characters is accepted: true 0ms
+ ✓ tests/unit/rules.test.ts > Account rules > ATC-01 password of 128 characters is accepted: true 0ms
+ ✓ tests/unit/rules.test.ts > Account rules > ATC-01 password of 129 characters is accepted: false 0ms
+ ✓ tests/unit/rules.test.ts > Account rules > ATC-02 rejects a known compromised password 0ms
+ ✓ tests/unit/rules.test.ts > Account rules > ATC-03 normalizes email so one person has one account 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-04 gives 22 points for one project, QA 79 and one certificate 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-05 counts at most four certificates and never awards a tier without delivery 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-06 1 projects and 9 points earn New 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-06 1 projects and 10 points earn Bronze 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-06 2 projects and 45 points earn Bronze 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-06 3 projects and 44 points earn Bronze 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-06 3 projects and 45 points earn Silver 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-06 5 projects and 90 points earn Gold 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-06 10 projects and 179 points earn Gold 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-06 10 projects and 180 points earn Platinum 0ms
+ ✓ tests/unit/rules.test.ts > Reputation rules > ATC-07 uses the neutral value 50 when a component has no observations 0ms
+ ✓ tests/unit/rules.test.ts > Credit rules > ATC-08 limits a grant to the space left under the cap of 20 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-09 passes the gate with all 14 core items and 16 of 20 4ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-10 blocks the gate at 15 items even when every core item is present 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-11 blocks the gate when a core item is missing even at 16 items 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-12 rejects milestones whose amounts do not sum to the budget 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-13 rejects a milestone dated after the deadline 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-14 rounds clarity from coverage and criterion specificity 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-15 adds 2.5 creep points per flag and never exceeds 10 1ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-16 budget 4999 against a median of 10000 is Significantly Below Market 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-16 budget 5000 against a median of 10000 is Low 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-16 budget 7999 against a median of 10000 is Low 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-16 budget 8000 against a median of 10000 is Realistic 0ms
+ ✓ tests/unit/rules.test.ts > Scoping rules > ATC-17 invents no budget rating without comparable samples 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-18 excludes a candidate: suspended 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-18 excludes a candidate: unconfirmed email 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-18 excludes a candidate: unapproved identity 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-18 excludes a candidate: incomplete profile 1ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-18 excludes a candidate: unavailable 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-18 excludes a candidate: project owner 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-18 excludes a candidate: minimum budget too high 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-18 excludes a candidate: skill similarity below 0.50 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-19 accepts a newcomer and the exact similarity boundary 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-20 applies the 50/15/10/15/10 weights 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-21 drops totals below 50 and breaks ties by relevance then reference 0ms
+ ✓ tests/unit/rules.test.ts > Matching rules > ATC-22 clamps cosine similarity to the range 0 to 1 0ms
+ ✓ tests/unit/rules.test.ts > Screening rules > ATC-23 risk 69, confidence 0.85, blocking [] gives Clear 0ms
+ ✓ tests/unit/rules.test.ts > Screening rules > ATC-23 risk 70, confidence 0.99, blocking [] gives Held 0ms
+ ✓ tests/unit/rules.test.ts > Screening rules > ATC-23 risk 10, confidence 0.84, blocking [] gives Held 0ms
+ ✓ tests/unit/rules.test.ts > Screening rules > ATC-23 risk 10, confidence 0.99, blocking ["Duplicate submission"] gives Held 0ms
+ ✓ tests/unit/rules.test.ts > Screening rules > ATC-24 detects unsafe links and blocked terms but not ordinary text 1ms
+
+ Test Files  4 passed (4)
+      Tests  106 passed (106)
+   Start at  12:01:26
+   Duration  111.31s (transform 378ms, setup 16ms, collect 1.05s, tests 93.37s, environment 1ms, prepare 761ms)
+
+JSON report written to C:/Users/hp/OneDrive/Desktop/srs/srs/phase6/vitest.json

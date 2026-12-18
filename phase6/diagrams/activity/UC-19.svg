@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="782" viewBox="-1 -1 1042 782" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="782" fill="#fff"/><rect width="1040" height="780" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-19 Raise project concern or cancellation request</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Project Party</text>
+<path d="M346.7 34V780" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 196.0L520.0 196.0L520.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 264.0L520.0 298.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 313.0L716.7 313.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="289.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[Client cancels before</text>
+<text x="540.0" y="307.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">hiring]</text>
+<path d="M866.7 342.0L866.7 373.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 328.0L520.0 362.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="344.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[contract exists]</text>
+<path d="M520.0 420.0L520.0 440.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 476.0L520.0 496.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 554.0L520.0 574.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 610.0L520.0 630.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 660.0L520.0 680.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 716.0L520.0 736.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 409.0L866.7 645.0L535.0 645.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">State the concern or cancellation,</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">its reason and the affected work</text>
+<rect x="370.0" y="206.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Verify membership and project</text>
+<text x="520.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">state</text>
+<path d="M520.0 298.0L535.0 313.0L520.0 328.0L505.0 313.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="284.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Cancel the project and close</text>
+<text x="866.7" y="330.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">applications</text>
+<rect x="716.7" y="373.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="397.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Return eligible proposal credits</text>
+<rect x="370.0" y="362.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="386.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the concern with its reason</text>
+<text x="520.0" y="408.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and milestones</text>
+<rect x="370.0" y="440.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="464.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Freeze all unsettled project escrow</text>
+<rect x="370.0" y="496.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="520.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Preserve settled payments and all</text>
+<text x="520.0" y="542.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">project records</text>
+<rect x="370.0" y="574.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="598.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Alert the Administrator</text>
+<path d="M520.0 630.0L535.0 645.0L520.0 660.0L505.0 645.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="680.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="704.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify the affected parties</text>
+<circle cx="520.0" cy="750.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="750.0" r="7.5" fill="#193236"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="814" viewBox="-1 -1 1042 814" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="814" fill="#fff"/><rect width="1040" height="812" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-52 Configure governed AI registry</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Administrator</text>
+<path d="M346.7 34V812" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 236.0L173.3 256.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 314.0L173.3 324.0L520.0 324.0L520.0 334.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 392.0L520.0 421.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 436.0L716.7 436.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="412.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[value or reason</text>
+<text x="540.0" y="430.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">invalid]</text>
+<path d="M520.0 451.0L520.0 478.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="467.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[change valid]</text>
+<path d="M520.0 514.0L520.0 534.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 592.0L520.0 612.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 670.0L520.0 690.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 748.0L520.0 768.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 418.0L866.7 221.0L188.3 221.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Examine the twelve registered</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">functions</text>
+<path d="M173.33333333333334 206.0L188.33333333333334 221.0L173.33333333333334 236.0L158.33333333333334 221.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="23.3" y="256.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="280.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Propose a threshold, model or</text>
+<text x="173.3" y="302.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">budget with a reason</text>
+<rect x="370.0" y="334.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="358.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check permitted ranges and the</text>
+<text x="520.0" y="380.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">stated reason</text>
+<path d="M520.0 421.0L535.0 436.0L520.0 451.0L505.0 436.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="418.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="442.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse the change and explain why</text>
+<rect x="370.0" y="478.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="502.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store the new configuration</text>
+<rect x="370.0" y="534.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="558.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep saved results and their</text>
+<text x="520.0" y="580.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">versions unchanged</text>
+<rect x="370.0" y="612.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="636.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the change in the audit</text>
+<text x="520.0" y="658.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">history</text>
+<rect x="370.0" y="690.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="714.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Apply the new configuration to</text>
+<text x="520.0" y="736.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">later jobs only</text>
+<circle cx="520.0" cy="782.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="782.0" r="7.5" fill="#193236"/>
+</svg>

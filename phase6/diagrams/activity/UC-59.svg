@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="794" viewBox="-1 -1 1042 794" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="794" fill="#fff"/><rect width="1040" height="792" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-59 Settle an eligible milestone</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="520.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M520.0 108.0L520.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 186.0L520.0 209.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 224.0L716.7 224.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="218.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[a condition is missing]</text>
+<path d="M866.7 242.0L866.7 268.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 239.0L520.0 267.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="255.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[all conditions hold]</text>
+<path d="M505.0 282.0L323.3 282.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="500.0" y="276.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[already settled]</text>
+<path d="M173.3 300.0L173.3 339.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 297.0L520.0 324.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="313.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[not yet settled]</text>
+<path d="M520.0 382.0L520.0 402.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 460.0L520.0 494.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 509.0L716.7 509.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="503.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[transfer failed]</text>
+<path d="M866.7 538.0L866.7 573.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 524.0L520.0 558.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="540.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[transfer committed]</text>
+<path d="M520.0 616.0L520.0 636.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 644.0L173.3 664.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 700.0L173.3 720.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 644.0L520.0 664.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 700.0L520.0 720.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 644.0L866.7 664.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 700.0L866.7 720.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 728.0L520.0 748.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="520.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="370.0" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check funding, completed QA,</text>
+<text x="520.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">acceptance and hold</text>
+<path d="M520.0 209.0L535.0 224.0L520.0 239.0L505.0 224.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="206.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Wait for the next relevant event</text>
+<circle cx="866.6666666666667" cy="282.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="282.0" r="7.5" fill="#193236"/>
+<path d="M520.0 267.0L535.0 282.0L520.0 297.0L505.0 282.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="23.3" y="264.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="288.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Return the earlier outcome</text>
+<circle cx="173.33333333333334" cy="353.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="173.33333333333334" cy="353.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="324.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="348.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Calculate Freelancer net and both</text>
+<text x="520.0" y="370.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">platform fees</text>
+<rect x="370.0" y="402.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="426.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Commit all ledger entries as one</text>
+<text x="520.0" y="448.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">transfer</text>
+<path d="M520.0 494.0L535.0 509.0L520.0 524.0L505.0 509.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="480.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="504.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the milestone Approved for a</text>
+<text x="866.7" y="526.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">retry</text>
+<circle cx="866.6666666666667" cy="587.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="587.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="558.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="582.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Set the milestone to Paid and its</text>
+<text x="520.0" y="604.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">tasks to Completed</text>
+<rect x="128.3" y="636.0" width="783.3" height="8" fill="#193236"/>
+<rect x="23.3" y="664.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="688.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Issue invoices to both parties</text>
+<rect x="370.0" y="664.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="688.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify both parties</text>
+<rect x="716.7" y="664.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="688.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check for project completion</text>
+<rect x="128.3" y="720.0" width="783.3" height="8" fill="#193236"/>
+<circle cx="520.0" cy="762.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="762.0" r="7.5" fill="#193236"/>
+</svg>

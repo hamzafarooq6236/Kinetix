@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="950" viewBox="-1 -1 1042 950" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="950" fill="#fff"/><rect width="1040" height="948" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-58 Evaluate formal milestone submission</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="346.7" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M693.3 34V948" stroke="#193236" stroke-width="1.2"/>
+<text x="866.7" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">AI Service</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 264.0L173.3 274.0L866.7 274.0L866.7 284.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 320.0L866.7 330.0L173.3 330.0L173.3 364.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M188.3 379.0L370.0 379.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="193.3" y="355.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[evaluation</text>
+<text x="193.3" y="373.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">unavailable]</text>
+<path d="M520.0 408.0L520.0 443.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 394.0L173.3 428.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="182.3" y="410.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[valid result returned]</text>
+<path d="M173.3 486.0L173.3 533.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M188.3 548.0L370.0 548.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="193.3" y="506.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[score too low or</text>
+<text x="193.3" y="524.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">mandatory item</text>
+<text x="193.3" y="542.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">unmet]</text>
+<path d="M173.3 563.0L173.3 608.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="182.3" y="579.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[score at least 80 and all</text>
+<text x="182.3" y="597.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">mandatory items met]</text>
+<path d="M173.3 644.0L173.3 664.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 694.0L173.3 704.0L866.7 704.0L866.7 714.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 750.0L866.7 760.0L173.3 760.0L173.3 770.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 828.0L173.3 848.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 884.0L173.3 904.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 566.0L520.0 679.0L188.3 679.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Select the submission and its</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">effective criteria</text>
+<rect x="23.3" y="206.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Identify readable evidence without</text>
+<text x="173.3" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">executing files</text>
+<rect x="716.7" y="284.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Evaluate criteria and evidence</text>
+<path d="M173.33333333333334 364.0L188.33333333333334 379.0L173.33333333333334 394.0L158.33333333333334 379.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="350.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="374.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the submission pending for a</text>
+<text x="520.0" y="396.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">retry</text>
+<circle cx="520.0" cy="457.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="457.0" r="7.5" fill="#193236"/>
+<rect x="23.3" y="428.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="452.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Combine completeness, coverage,</text>
+<text x="173.3" y="474.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">files, deadline and revision</text>
+<path d="M173.33333333333334 533.0L188.33333333333334 548.0L173.33333333333334 563.0L158.33333333333334 548.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="530.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="554.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the verdict Fail</text>
+<rect x="23.3" y="608.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="632.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the verdict Pass</text>
+<path d="M173.33333333333334 664.0L188.33333333333334 679.0L173.33333333333334 694.0L158.33333333333334 679.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="714.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="738.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Describe the gaps for each criterion</text>
+<rect x="23.3" y="770.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="794.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store the original score, verdict,</text>
+<text x="173.3" y="816.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">confidence and report</text>
+<rect x="23.3" y="848.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="872.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify both project parties</text>
+<circle cx="173.33333333333334" cy="918.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="173.33333333333334" cy="918.0" r="7.5" fill="#193236"/>
+</svg>

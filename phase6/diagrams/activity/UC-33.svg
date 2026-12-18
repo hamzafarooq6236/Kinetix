@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="862" viewBox="-1 -1 1042 862" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="862" fill="#fff"/><rect width="1040" height="860" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-33 Override failed or uncertain QA</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Client</text>
+<path d="M346.7 34V860" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 196.0L520.0 196.0L520.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 264.0L520.0 287.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 302.0L716.7 302.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="296.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[result missing]</text>
+<path d="M866.7 320.0L866.7 359.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 317.0L520.0 344.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="333.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[original QA result exists]</text>
+<path d="M520.0 402.0L520.0 431.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 446.0L716.7 446.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="422.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[result passed with</text>
+<text x="540.0" y="440.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">confidence]</text>
+<path d="M866.7 464.0L866.7 492.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 461.0L520.0 488.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="477.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[result failed or uncertain]</text>
+<path d="M520.0 524.0L520.0 547.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 562.0L716.7 562.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="556.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[reason missing]</text>
+<path d="M866.7 580.0L866.7 619.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 577.0L520.0 604.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="593.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[reason supplied]</text>
+<path d="M520.0 662.0L520.0 682.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 740.0L520.0 760.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 796.0L520.0 816.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">State the reason for overriding the</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">QA result</text>
+<rect x="370.0" y="206.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check ownership, submission</text>
+<text x="520.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">version and QA version</text>
+<path d="M520.0 287.0L535.0 302.0L520.0 317.0L505.0 302.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="284.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse the override</text>
+<circle cx="866.6666666666667" cy="373.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="373.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="344.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="368.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Examine the original verdict and</text>
+<text x="520.0" y="390.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">confidence</text>
+<path d="M520.0 431.0L535.0 446.0L520.0 461.0L505.0 446.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="428.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="452.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Continue with ordinary acceptance</text>
+<circle cx="866.6666666666667" cy="506.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="506.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="488.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="512.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check the stated reason</text>
+<path d="M520.0 547.0L535.0 562.0L520.0 577.0L505.0 562.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="544.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="568.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse the override</text>
+<circle cx="866.6666666666667" cy="633.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="633.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="604.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="628.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Preserve the original score, verdict</text>
+<text x="520.0" y="650.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and confidence</text>
+<rect x="370.0" y="682.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="706.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the override with Client</text>
+<text x="520.0" y="728.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">identity and reason</text>
+<rect x="370.0" y="760.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="784.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Resume acceptance of the delivery</text>
+<circle cx="520.0" cy="830.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="830.0" r="7.5" fill="#193236"/>
+</svg>

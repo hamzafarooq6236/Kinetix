@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "slides": 32,
+  "updated_slides": [2, 7, 9],
+  "content_checks": "All supplied names, registration numbers, supervisor and university/program text verified. Both new slide titles present. No Relay project names or approval-with-concerns claim in slide text.",
+  "visual_review": "All 32 slides rendered in PowerPoint. Slides 2, 7 and 9 reviewed individually. Twenty-eight retained slides match the previously reviewed renders above the page-number region. The module overview has a rendering difference and was separately inspected with no unintended content or layout change.",
+  "limitations": "Google Slides was not tested. Elicitation describes documented methods; interviews and questionnaires are not claimed as completed."
+}

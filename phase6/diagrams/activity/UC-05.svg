@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="1078" viewBox="-1 -1 1042 1078" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="1078" fill="#fff"/><rect width="1040" height="1076" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-05 Recover account access</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Account Holder</text>
+<path d="M346.7 34V1076" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 196.0L520.0 196.0L520.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 264.0L520.0 311.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 326.0L716.7 326.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="284.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[unknown address or</text>
+<text x="540.0" y="302.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">three links already</text>
+<text x="540.0" y="320.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">issued]</text>
+<path d="M866.7 344.0L866.7 419.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 341.0L520.0 404.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="357.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[account exists, fewer</text>
+<text x="529.0" y="375.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">than three links in 15</text>
+<text x="529.0" y="393.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">minutes]</text>
+<path d="M520.0 462.0L520.0 472.0L173.3 472.0L173.3 482.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 512.0L173.3 532.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 590.0L173.3 600.0L520.0 600.0L520.0 610.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 646.0L520.0 675.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 690.0L716.7 690.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="666.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[password not</text>
+<text x="540.0" y="684.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">acceptable]</text>
+<path d="M520.0 705.0L520.0 732.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="721.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[password acceptable]</text>
+<path d="M520.0 790.0L520.0 819.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 834.0L716.7 834.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="810.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[link used, replaced or</text>
+<text x="540.0" y="828.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">expired]</text>
+<path d="M866.7 852.0L866.7 891.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 849.0L520.0 876.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="865.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[link usable]</text>
+<path d="M520.0 934.0L520.0 954.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 1012.0L520.0 1032.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 672.0L866.7 497.0L188.3 497.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Request password recovery for an</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">email address</text>
+<rect x="370.0" y="206.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Give the same neutral response for</text>
+<text x="520.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">every address</text>
+<path d="M520.0 311.0L535.0 326.0L520.0 341.0L505.0 326.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="308.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="332.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Send no link</text>
+<circle cx="866.6666666666667" cy="433.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="433.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="404.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="428.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Replace any earlier recovery link</text>
+<text x="520.0" y="450.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">with a 30-minute link</text>
+<path d="M173.33333333333334 482.0L188.33333333333334 497.0L173.33333333333334 512.0L158.33333333333334 497.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="23.3" y="532.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="556.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Supply a replacement password</text>
+<text x="173.3" y="578.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">through the link</text>
+<rect x="370.0" y="610.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="634.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check password policy</text>
+<path d="M520.0 675.0L535.0 690.0L520.0 705.0L505.0 690.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="672.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="696.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Explain the correction needed</text>
+<rect x="370.0" y="732.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="756.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check purpose, use and expiry of</text>
+<text x="520.0" y="778.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the link</text>
+<path d="M520.0 819.0L535.0 834.0L520.0 849.0L505.0 834.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="816.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="840.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse the reset</text>
+<circle cx="866.6666666666667" cy="905.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="905.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="876.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="900.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store the new password and cancel</text>
+<text x="520.0" y="922.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">any pending email-change link</text>
+<rect x="370.0" y="954.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="978.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">End all sessions, notify the holder</text>
+<text x="520.0" y="1000.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and audit</text>
+<circle cx="520.0" cy="1046.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="1046.0" r="7.5" fill="#193236"/>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="893" viewBox="-1 -1 1042 893" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="893" fill="#fff"/><rect width="1040" height="891" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-07 Activate second marketplace role</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Marketplace User</text>
+<path d="M346.7 34V891" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 158.0L173.3 178.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 236.0L173.3 246.0L520.0 246.0L520.0 256.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 292.0L520.0 326.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 341.0L716.7 341.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="335.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[fields missing]</text>
+<path d="M520.0 356.0L520.0 390.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="372.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[profile complete]</text>
+<path d="M520.0 448.0L520.0 468.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 526.0L520.0 560.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 575.0L716.7 575.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="551.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[Client role or repeated</text>
+<text x="540.0" y="569.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">activation]</text>
+<path d="M866.7 604.0L866.7 639.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 590.0L520.0 635.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="606.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[first Freelancer</text>
+<text x="529.0" y="624.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">activation]</text>
+<path d="M520.0 671.0L520.0 694.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 709.0L716.7 709.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="703.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[identity not approved]</text>
+<path d="M866.7 727.0L866.7 784.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 724.0L520.0 769.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="740.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[identity already</text>
+<text x="529.0" y="758.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">approved]</text>
+<path d="M520.0 827.0L520.0 847.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 312.0L866.7 143.0L188.3 143.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<path d="M173.33333333333334 128.0L188.33333333333334 143.0L173.33333333333334 158.0L158.33333333333334 143.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="23.3" y="178.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="202.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Supply the required profile of the</text>
+<text x="173.3" y="224.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">other role</text>
+<rect x="370.0" y="256.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="280.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check the required profile fields</text>
+<path d="M520.0 326.0L535.0 341.0L520.0 356.0L505.0 341.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="312.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="336.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the role inactive and name</text>
+<text x="866.7" y="358.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the missing fields</text>
+<rect x="370.0" y="390.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="414.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Activate the role on the same</text>
+<text x="520.0" y="436.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">account</text>
+<rect x="370.0" y="468.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="492.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the activation in the audit</text>
+<text x="520.0" y="514.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">history</text>
+<path d="M520.0 560.0L535.0 575.0L520.0 590.0L505.0 575.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="546.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="570.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Leave the credit balance</text>
+<text x="866.7" y="592.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">unchanged</text>
+<circle cx="866.6666666666667" cy="653.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="653.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="635.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="659.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Grant 10 starting credits once</text>
+<path d="M520.0 694.0L535.0 709.0L520.0 724.0L505.0 709.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="691.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="715.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Leave the verified bonus pending</text>
+<circle cx="866.6666666666667" cy="798.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="798.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="769.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="793.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Grant the one-time bonus of 2</text>
+<text x="520.0" y="815.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">credits</text>
+<circle cx="520.0" cy="861.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="861.0" r="7.5" fill="#193236"/>
+</svg>

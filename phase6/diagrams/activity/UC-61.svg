@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="718" viewBox="-1 -1 1042 718" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="718" fill="#fff"/><rect width="1040" height="716" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-61 Award completion evidence and credits</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="520.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M520.0 108.0L520.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 186.0L520.0 215.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 230.0L716.7 230.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="206.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[partial, refunded,</text>
+<text x="540.0" y="224.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">canceled or held]</text>
+<path d="M866.7 248.0L866.7 292.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 245.0L520.0 291.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="261.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[all accepted, fully paid</text>
+<text x="529.0" y="279.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">and not held]</text>
+<path d="M505.0 306.0L323.3 306.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="500.0" y="300.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[already awarded]</text>
+<path d="M173.3 324.0L173.3 352.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 321.0L520.0 348.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="337.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[project not yet awarded]</text>
+<path d="M520.0 384.0L520.0 404.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 412.0L173.3 443.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 479.0L173.3 510.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 412.0L520.0 432.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 490.0L520.0 510.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 412.0L866.7 443.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 479.0L866.7 510.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 518.0L520.0 538.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 574.0L520.0 594.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 652.0L520.0 672.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="520.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="370.0" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check all milestones and project</text>
+<text x="520.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">holds</text>
+<path d="M520.0 215.0L535.0 230.0L520.0 245.0L505.0 230.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="212.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="236.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Grant no award</text>
+<circle cx="866.6666666666667" cy="306.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="306.0" r="7.5" fill="#193236"/>
+<path d="M520.0 291.0L535.0 306.0L520.0 321.0L505.0 306.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="23.3" y="288.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="312.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Return the earlier awards</text>
+<circle cx="173.33333333333334" cy="366.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="173.33333333333334" cy="366.0" r="7.5" fill="#193236"/>
+<rect x="370.0" y="348.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="372.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record one verified completion</text>
+<rect x="128.3" y="404.0" width="783.3" height="8" fill="#193236"/>
+<rect x="23.3" y="443.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="467.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Issue a project-linked certificate</text>
+<rect x="370.0" y="432.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="456.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Add points from original QA</text>
+<text x="520.0" y="478.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">scores</text>
+<rect x="716.7" y="443.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="467.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Grant up to 3 credits within the cap</text>
+<rect x="128.3" y="510.0" width="783.3" height="8" fill="#193236"/>
+<rect x="370.0" y="538.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="562.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Recalculate badge and reputation</text>
+<rect x="370.0" y="594.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="618.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify the Freelancer and record</text>
+<text x="520.0" y="640.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the audit event</text>
+<circle cx="520.0" cy="686.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="686.0" r="7.5" fill="#193236"/>
+</svg>

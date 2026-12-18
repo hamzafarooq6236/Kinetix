@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="911" viewBox="-1 -1 1042 911" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="911" fill="#fff"/><rect width="1040" height="909" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-36 Submit competence evidence for review</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Freelancer</text>
+<path d="M260.0 34V909" stroke="#193236" stroke-width="1.2"/>
+<text x="650.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 158.0L130.0 178.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 236.0L130.0 246.0L390.0 246.0L390.0 256.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 314.0L390.0 348.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 363.0L533.0 363.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="357.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[details invalid]</text>
+<path d="M390.0 378.0L390.0 412.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="394.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[details valid]</text>
+<path d="M390.0 470.0L390.0 504.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 519.0L793.0 519.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="513.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[file not permitted]</text>
+<path d="M390.0 534.0L390.0 597.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="550.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[PDF, PNG or</text>
+<text x="399.0" y="568.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">JPEG up to 10</text>
+<text x="399.0" y="586.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">MB]</text>
+<path d="M390.0 633.0L390.0 653.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 711.0L390.0 731.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 789.0L390.0 809.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 845.0L390.0 865.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 334.0L650.0 143.0L145.0 143.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 490.0L910.0 143.0L145.0 143.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<path d="M130.0 128.0L145.0 143.0L130.0 158.0L115.0 143.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="13.0" y="178.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="202.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Supply credential details</text>
+<text x="130.0" y="224.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and an evidence file</text>
+<rect x="273.0" y="256.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="280.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check issuer, skills, issue</text>
+<text x="390.0" y="302.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">date and expiry date</text>
+<path d="M390.0 348.0L405.0 363.0L390.0 378.0L375.0 363.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="334.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="358.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Explain the correction</text>
+<text x="650.0" y="380.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">needed</text>
+<rect x="273.0" y="412.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="436.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check file size and identify</text>
+<text x="390.0" y="458.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">its type from content</text>
+<path d="M390.0 504.0L405.0 519.0L390.0 534.0L375.0 519.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="490.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="514.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse the file without</text>
+<text x="910.0" y="536.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">storing it</text>
+<rect x="273.0" y="597.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="621.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store the file privately</text>
+<rect x="273.0" y="653.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="677.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the details and any</text>
+<text x="390.0" y="699.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">supplied issuer score</text>
+<rect x="273.0" y="731.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="755.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Queue the evidence as</text>
+<text x="390.0" y="777.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Pending</text>
+<rect x="273.0" y="809.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="833.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Record the audit event</text>
+<circle cx="390.0" cy="879.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="390.0" cy="879.0" r="7.5" fill="#193236"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "slides": 30,
+  "all_22_kinetix_mockups_embedded": true,
+  "relay_project_content_found": false,
+  "source_references_in_all_slide_notes": true,
+  "reference_unchanged": true,
+  "native_powerpoint_render": "All 30 final slides inspected individually at 1440x810",
+  "native_text_warnings": "Three slightly exceeded shape bounds; visual inspection confirms all text remains visible with no clipping or overlap.",
+  "limitations": "Mockups and the source use-case diagram remain embedded images. No Google Slides rendering test. Application metrics are planned acceptance targets.",
+  "sha256": "93730ddda4c6d75328930ac083b7382c4ab63c0985e6e863958d5a32387d6723"
+}

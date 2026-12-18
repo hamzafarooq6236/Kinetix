@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="992" viewBox="-1 -1 1042 992" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="992" fill="#fff"/><rect width="1040" height="990" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-46 Review competence evidence</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="173.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Administrator</text>
+<path d="M346.7 34V990" stroke="#193236" stroke-width="1.2"/>
+<text x="693.3" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M173.3 108.0L173.3 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 186.0L173.3 196.0L520.0 196.0L520.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 264.0L520.0 274.0L173.3 274.0L173.3 284.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 342.0L173.3 362.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M173.3 398.0L173.3 408.0L520.0 408.0L520.0 418.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 476.0L520.0 505.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M535.0 520.0L716.7 520.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="496.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[already decided or</text>
+<text x="540.0" y="514.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">reason missing]</text>
+<path d="M866.7 538.0L866.7 558.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 535.0L520.0 620.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="551.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[decision allowed and</text>
+<text x="529.0" y="569.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">reason supplied]</text>
+<path d="M535.0 635.0L716.7 635.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="540.0" y="629.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[rejected or revoked]</text>
+<path d="M520.0 650.0L520.0 684.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="529.0" y="666.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[approved]</text>
+<path d="M520.0 720.0L520.0 740.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 798.0L520.0 818.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 848.0L520.0 868.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520.0 926.0L520.0 946.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M866.7 664.0L866.7 833.0L535.0 833.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="173.33333333333334" cy="96.0" r="12" fill="#193236"/>
+<rect x="23.3" y="128.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Request the private evidence for</text>
+<text x="173.3" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">review</text>
+<rect x="370.0" y="206.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Log the access and provide the</text>
+<text x="520.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">private file</text>
+<rect x="23.3" y="284.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Examine issuer, skills, dates and</text>
+<text x="173.3" y="330.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">content</text>
+<rect x="23.3" y="362.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="173.3" y="386.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Decide and state the reason</text>
+<rect x="370.0" y="418.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="442.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Check the decision against the</text>
+<text x="520.0" y="464.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">current status</text>
+<path d="M520.0 505.0L535.0 520.0L520.0 535.0L505.0 520.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="502.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="526.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Refuse the decision</text>
+<circle cx="866.6666666666667" cy="572.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="866.6666666666667" cy="572.0" r="7.5" fill="#193236"/>
+<path d="M520.0 620.0L535.0 635.0L520.0 650.0L505.0 635.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="716.7" y="606.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="866.7" y="630.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Exclude it from the competency</text>
+<text x="866.7" y="652.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">calculation</text>
+<rect x="370.0" y="684.0" width="300.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="708.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Publish approved metadata only</text>
+<rect x="370.0" y="740.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="764.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Add the credential to the</text>
+<text x="520.0" y="786.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">competency calculation</text>
+<path d="M520.0 818.0L535.0 833.0L520.0 848.0L505.0 833.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="370.0" y="868.0" width="300.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="520.0" y="892.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Notify the Freelancer and record</text>
+<text x="520.0" y="914.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the audit event</text>
+<circle cx="520.0" cy="960.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="520.0" cy="960.0" r="7.5" fill="#193236"/>
+</svg>

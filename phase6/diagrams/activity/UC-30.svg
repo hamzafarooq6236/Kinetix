@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="970" viewBox="-1 -1 1042 970" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="970" fill="#fff"/><rect width="1040" height="968" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-30 Review delivery and QA evidence</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="260.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Client</text>
+<path d="M520.0 34V968" stroke="#193236" stroke-width="1.2"/>
+<text x="780.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M390.0 108.0L390.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 186.0L390.0 196.0L650.0 196.0L650.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 242.0L650.0 276.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M665.0 291.0L793.0 291.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="670.0" y="267.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[QA result</text>
+<text x="670.0" y="285.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">absent]</text>
+<path d="M910.0 320.0L910.0 366.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 306.0L650.0 351.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="322.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[QA result</text>
+<text x="659.0" y="340.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">available]</text>
+<path d="M650.0 409.0L650.0 429.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 509.0L650.0 519.0L390.0 519.0L390.0 529.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 587.0L390.0 616.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M375.0 631.0L247.0 631.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="370.0" y="607.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[criteria not</text>
+<text x="370.0" y="625.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">satisfied]</text>
+<path d="M130.0 649.0L130.0 704.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 646.0L390.0 669.0L650.0 669.0L650.0 703.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="662.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[criteria satisfied]</text>
+<path d="M665.0 718.0L793.0 718.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="670.0" y="694.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[failed or</text>
+<text x="670.0" y="712.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">uncertain QA]</text>
+<path d="M650.0 733.0L650.0 796.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="659.0" y="749.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[QA passed with</text>
+<text x="659.0" y="767.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">sufficient</text>
+<text x="659.0" y="785.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">confidence]</text>
+<path d="M650.0 854.0L650.0 874.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M650.0 904.0L650.0 924.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 747.0L910.0 889.0L665.0 889.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="390.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="273.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Request the submitted</text>
+<text x="390.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">delivery and its evidence</text>
+<rect x="533.0" y="206.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Verify project ownership</text>
+<path d="M650.0 276.0L665.0 291.0L650.0 306.0L635.0 291.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="262.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="286.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep the decision pending</text>
+<text x="910.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">and allow a QA retry</text>
+<circle cx="910.0" cy="380.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="910.0" cy="380.0" r="7.5" fill="#193236"/>
+<rect x="533.0" y="351.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="375.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Gather files, criteria, score,</text>
+<text x="650.0" y="397.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">confidence and gaps</text>
+<rect x="533.0" y="429.0" width="234.0" height="80" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="453.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Add warnings for evidence</text>
+<text x="650.0" y="475.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">that could not be</text>
+<text x="650.0" y="497.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">inspected</text>
+<rect x="273.0" y="529.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="553.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Compare the delivery with</text>
+<text x="390.0" y="575.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">the agreed criteria</text>
+<path d="M390.0 616.0L405.0 631.0L390.0 646.0L375.0 631.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="13.0" y="613.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="637.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Request a delivery revision</text>
+<circle cx="130.0" cy="718.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="130.0" cy="718.0" r="7.5" fill="#193236"/>
+<path d="M650.0 703.0L665.0 718.0L650.0 733.0L635.0 718.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="793.0" y="689.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="713.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Require a reasoned</text>
+<text x="910.0" y="735.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">override before acceptance</text>
+<rect x="533.0" y="796.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="820.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Permit ordinary</text>
+<text x="650.0" y="842.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">acceptance</text>
+<path d="M650.0 874.0L665.0 889.0L650.0 904.0L635.0 889.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<circle cx="650.0" cy="938.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="938.0" r="7.5" fill="#193236"/>
+</svg>

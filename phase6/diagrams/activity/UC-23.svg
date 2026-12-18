@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="1084" viewBox="-1 -1 1042 1084" font-family="Segoe UI, Noto Sans, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#33565a" stroke-width="1.6"/></marker></defs>
+<rect x="-1" y="-1" width="1042" height="1084" fill="#fff"/><rect width="1040" height="1082" fill="none" stroke="#193236" stroke-width="1.5"/>
+<text x="12.0" y="24.0" font-size="17" font-weight="700" text-anchor="start" fill="#193236">activity UC-23 Run and review talent matching</text>
+<path d="M0 34H1040M0 64H1040" stroke="#193236" stroke-width="1.2"/><rect y="34" width="1040" height="30" fill="#e8f1ed" stroke="#193236"/>
+<text x="130.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Client</text>
+<path d="M260.0 34V1082" stroke="#193236" stroke-width="1.2"/>
+<text x="520.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">Kinetix</text>
+<path d="M780.0 34V1082" stroke="#193236" stroke-width="1.2"/>
+<text x="910.0" y="53.0" font-size="18" font-weight="700" text-anchor="middle" fill="#193236">AI Service</text>
+<path d="M130.0 108.0L130.0 128.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 186.0L130.0 196.0L390.0 196.0L390.0 206.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 264.0L390.0 274.0L910.0 274.0L910.0 284.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M910.0 342.0L910.0 352.0L390.0 352.0L390.0 386.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 401.0L533.0 401.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="377.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[matching</text>
+<text x="410.0" y="395.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">unavailable]</text>
+<path d="M650.0 430.0L650.0 476.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 416.0L390.0 461.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="432.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[valid result</text>
+<text x="399.0" y="450.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">returned]</text>
+<path d="M390.0 519.0L390.0 553.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M405.0 568.0L533.0 568.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="410.0" y="544.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[no such</text>
+<text x="410.0" y="562.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">candidate]</text>
+<path d="M650.0 597.0L650.0 667.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 583.0L390.0 642.0L910.0 642.0L910.0 652.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="599.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[candidate with</text>
+<text x="399.0" y="617.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">total of 50 or</text>
+<text x="399.0" y="635.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">more]</text>
+<path d="M910.0 710.0L910.0 720.0L390.0 720.0L390.0 730.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 766.0L390.0 813.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M375.0 828.0L247.0 828.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="370.0" y="786.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">[confidence</text>
+<text x="370.0" y="804.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">below</text>
+<text x="370.0" y="822.0" font-size="16" font-weight="400" text-anchor="end" fill="#245a79">threshold]</text>
+<path d="M390.0 843.0L390.0 888.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="399.0" y="859.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">[confidence at or</text>
+<text x="399.0" y="877.0" font-size="16" font-weight="400" text-anchor="start" fill="#245a79">above threshold]</text>
+<path d="M390.0 918.0L390.0 938.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M390.0 1018.0L390.0 1038.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M130.0 857.0L130.0 903.0L375.0 903.0" fill="none" stroke="#33565a" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="130.0" cy="96.0" r="12" fill="#193236"/>
+<rect x="13.0" y="128.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="152.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Request matching for the</text>
+<text x="130.0" y="174.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">published PRD</text>
+<rect x="273.0" y="206.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="230.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Select active, verified and</text>
+<text x="390.0" y="252.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">available profiles</text>
+<rect x="793.0" y="284.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="308.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Measure semantic</text>
+<text x="910.0" y="330.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">similarity of skills</text>
+<path d="M390.0 386.0L405.0 401.0L390.0 416.0L375.0 401.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="372.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="396.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Keep earlier rankings for a</text>
+<text x="650.0" y="418.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">retry</text>
+<circle cx="650.0" cy="490.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="490.0" r="7.5" fill="#193236"/>
+<rect x="273.0" y="461.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="485.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Apply skill, budget and</text>
+<text x="390.0" y="507.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">weight rules</text>
+<path d="M390.0 553.0L405.0 568.0L390.0 583.0L375.0 568.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="533.0" y="539.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="650.0" y="563.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store and report an empty</text>
+<text x="650.0" y="585.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">ranking</text>
+<circle cx="650.0" cy="681.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="650.0" cy="681.0" r="7.5" fill="#193236"/>
+<rect x="793.0" y="652.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="910.0" y="676.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Explain the leading</text>
+<text x="910.0" y="698.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">candidates</text>
+<rect x="273.0" y="730.0" width="234.0" height="36" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="754.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Store the ranking version</text>
+<path d="M390.0 813.0L405.0 828.0L390.0 843.0L375.0 828.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="13.0" y="799.0" width="234.0" height="58" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="130.0" y="823.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Confirm the uncertain</text>
+<text x="130.0" y="845.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">shortlist</text>
+<path d="M390.0 888.0L405.0 903.0L390.0 918.0L375.0 903.0Z" fill="#fff" stroke="#193236" stroke-width="1.6"/>
+<rect x="273.0" y="938.0" width="234.0" height="80" rx="14" fill="#f2f8f5" stroke="#086b63" stroke-width="1.5"/>
+<text x="390.0" y="962.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">Invite top candidates still</text>
+<text x="390.0" y="984.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">eligible and not rejected, at</text>
+<text x="390.0" y="1006.0" font-size="18" font-weight="400" text-anchor="middle" fill="#193236">most five per project</text>
+<circle cx="390.0" cy="1052.0" r="13" fill="#fff" stroke="#193236" stroke-width="1.8"/><circle cx="390.0" cy="1052.0" r="7.5" fill="#193236"/>
+</svg>

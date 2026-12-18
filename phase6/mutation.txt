@@ -1,0 +1,18 @@
+caught   ATC-01 rules/account.ts: password.length < 15
+caught   ATC-06 rules/reputation.ts: completed >= n && points >= p
+caught   ATC-10 rules/scoping.ts: completed >= 16
+caught   ATC-13 rules/scoping.ts: m.date > b.deadline
+caught   ATC-19 rules/matching.ts: >= MIN_SIMILARITY
+caught   ATC-23 rules/screening.ts: r.risk >= HOLD_RISK
+caught   ATC-30 account-service.ts: failures >= FAILURES
+caught   ATC-32 account-service.ts: await tx.session.updateMany({ where: { accountId, revokedAt:
+caught   ATC-36 credit-service.ts: if (await tx.creditEvent.findUnique({ where: { eventKey } })
+caught   ATC-40 infra/files.ts: ?? null
+caught   ATC-49 ai-service.ts: confidence < config.threshold
+caught   ATC-50 ai-service.ts: JSON.stringify([accountId, functionId
+caught   ATC-92 ai-functions.ts: COALESCE(NULLIF(a."embedding" <=> b."embedding", 'NaN'::floa
+caught   ATC-60 scoping-service.ts: where: { id: projectId, ownerId: accountId }
+caught   ATC-62 scoping-service.ts: if (risk.status === "Failed") {
+caught   ATC-66 scoping-service.ts: if (!["Draft", "PendingRetry"].includes(latest.status) && !a
+caught   ATC-18 rules/matching.ts: !p.open || c.accountId === p.ownerId
+17 of 17 deliberate faults were caught.

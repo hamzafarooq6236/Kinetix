@@ -32,5 +32,21 @@
       "comp": ".impeccable/mocks/decision/operate-c-docket-studio-1440.png"
     }
   ],
-  "reroll": { "registers": ["safer", "bolder"] }
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "decision": {
+    "chosen": "b-spine",
+    "by": "owner",
+    "date": "2026-12-21",
+    "answer": "B · Gate spine",
+    "contract": ".impeccable/surfaces/kinetix-src-app-workspace-layout-tsx.md",
+    "unchosen": [
+      "a-folio",
+      "c-docket"
+    ]
+  }
 }

@@ -37,6 +37,7 @@ figcaption{font-size:12.5px;color:var(--muted);display:flex;justify-content:spac
 .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:8px 28px 24px}
 .mgrid img{width:62%;border:1px solid var(--line);border-radius:10px;display:block;background:#fff}
 .ask{margin-top:32px;background:var(--violet-soft);border:1px solid #D9D4FA;border-radius:12px;padding:20px 24px}
+.opt.chosen{border:2px solid var(--violet)}.opt.muted{opacity:.62}.badge{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:500;vertical-align:middle}.badge.ok{background:#E4F4EC;color:#17694D}.badge.no{background:#F0F1F5;color:#4B5165}
 .ask ol{margin:8px 0 0 20px;color:var(--slate)}
 @media (max-width:900px){.wrap{padding:24px 16px 48px}.shared{grid-template-columns:1fr 1fr}.opt-h{grid-template-columns:1fr;padding:18px 16px;gap:14px}.grid,.mgrid{grid-template-columns:1fr 1fr;padding:14px 16px}.mgrid img{width:100%}h1{font-size:26px}}
 </style>
@@ -45,10 +46,10 @@ figcaption{font-size:12.5px;color:var(--muted);display:flex;justify-content:spac
 <div class="wrap">
 <header>
 <div>
-<h1>Operate workspace: pick a layout</h1>
+<h1>Operate workspace: layout decision</h1>
 <p class="lede">Three workspace structures, all in the locked Civic Prospectus world (bone-white ground, midnight-indigo ink, violet actions, Albert Sans 400/500). The world is fixed; what you are choosing is the shell, how the work areas split, and where the silk-ribbon meter lives. Each option is shown on all five Operate screens at 1440 and 390.</p>
 </div>
-<span class="pending"><i></i>Owner decision pending: nothing locked</span>
+<span class="pending" style="background:#E4F4EC;color:#17694D;border-color:#BFE3CF"><i></i>Locked 21 Dec 2026: Option B · Gate spine</span>
 </header>
 
 <section class="shared" aria-label="Same in every option">
@@ -58,10 +59,10 @@ figcaption{font-size:12.5px;color:var(--muted);display:flex;justify-content:spac
 <div><b>Admin control tower</b>Queue + inline evidence viewer with the EVIDENCE_VIEWED audit notice, reason-required decision.</div>
 </section>
 
-<article class="opt" id="a">
+<article class="opt muted" id="a">
 <div class="strip"></div>
 <div class="opt-h">
-<div><div class="k">Option A · dealt lead</div><h2>Folio &amp; rail</h2><p class="thesis">A top navigation bar, the record set as a centred document, a docked right rail for AG-01 or the Passport, and one silk meter pinned along the bottom edge of every screen (readiness, setup, invitations, reviews).</p></div>
+<div><div class="k">Option A · dealt lead</div><h2>Folio &amp; rail<span class="badge no">Not chosen · exploration only</span></h2><p class="thesis">A top navigation bar, the record set as a centred document, a docked right rail for AG-01 or the Passport, and one silk meter pinned along the bottom edge of every screen (readiness, setup, invitations, reviews).</p></div>
 <dl><dt>Navigation</dt><dd>Top bar: Dashboard, Projects, Talent, Passport</dd><dt>Work areas</dt><dd>Document centre + 380–420px rail</dd><dt>Signature</dt><dd>Bottom silk meter on every screen</dd><dt>On a phone</dt><dd>Rail hides behind a tab; the meter stays at the bottom</dd><dt>Trade-off</dt><dd>Calmest reading; the 20-item detail sits one click away</dd></dl>
 </div>
 <div class="grid">
@@ -76,10 +77,10 @@ figcaption{font-size:12.5px;color:var(--muted);display:flex;justify-content:spac
 </div>
 </article>
 
-<article class="opt" id="b">
+<article class="opt chosen" id="b">
 <div class="strip"></div>
 <div class="opt-h">
-<div><div class="k">Option B</div><h2>Gate spine</h2><p class="thesis">A midnight-indigo icon rail, then a vertical spine on every screen that is the page's own navigation: the 20 checklist items, the 4 setup steps, the ranked candidates or the review queue, threaded by the silk ribbon as it fills.</p></div>
+<div><div class="k">Option B</div><h2>Gate spine<span class="badge ok">Chosen by owner</span></h2><p class="thesis">A midnight-indigo icon rail, then a vertical spine on every screen that is the page's own navigation: the 20 checklist items, the 4 setup steps, the ranked candidates or the review queue, threaded by the silk ribbon as it fills.</p></div>
 <dl><dt>Navigation</dt><dd>Indigo icon rail (bottom tab bar on phones)</dd><dt>Work areas</dt><dd>Spine + main work + optional panel</dd><dt>Signature</dt><dd>Vertical silk thread through the gate</dd><dt>On a phone</dt><dd>Spine collapses to a one-line progress header</dd><dt>Trade-off</dt><dd>Every gate item always visible; the most committed shell colour</dd></dl>
 </div>
 <div class="grid">
@@ -94,10 +95,10 @@ figcaption{font-size:12.5px;color:var(--muted);display:flex;justify-content:spac
 </div>
 </article>
 
-<article class="opt" id="c">
+<article class="opt muted" id="c">
 <div class="strip"></div>
 <div class="opt-h">
-<div><div class="k">Option C</div><h2>Status docket</h2><p class="thesis">A lilac-tinted sidebar, then a full-width status band across the top of every screen with the record's numbers (Readiness, CAP-01, CAP-02, CAP-07 · Setup, Email · Invitations, Top score), and a two-pane split under it.</p></div>
+<div><div class="k">Option C</div><h2>Status docket<span class="badge no">Not chosen · exploration only</span></h2><p class="thesis">A lilac-tinted sidebar, then a full-width status band across the top of every screen with the record's numbers (Readiness, CAP-01, CAP-02, CAP-07 · Setup, Email · Invitations, Top score), and a two-pane split under it.</p></div>
 <dl><dt>Navigation</dt><dd>Grouped sidebar (menu on phones)</dd><dt>Work areas</dt><dd>Status band + 2–3 pane split</dd><dt>Signature</dt><dd>Silk meter inside the band's lead cell</dd><dt>On a phone</dt><dd>Band stacks into a 2-column grid; second pane becomes a tab</dd><dt>Trade-off</dt><dd>Most familiar dashboard pattern; least vertical room on laptops</dd></dl>
 </div>
 <div class="grid">
@@ -113,12 +114,8 @@ figcaption{font-size:12.5px;color:var(--muted);display:flex;justify-content:spac
 </article>
 
 <section class="ask">
-<h2 style="font-size:18px">What the owner needs to decide</h2>
-<ol>
-<li>Which option to lock (A, B or C), or which parts to combine, for example B's spine in the Studio with C's status band elsewhere.</li>
-<li>Anything that feels wrong for Civic Prospectus or for the people using these screens.</li>
-<li>Approve, revise or reject. The Operate direction contract is written only after your answer.</li>
-</ol>
+<h2 style="font-size:18px">Decision</h2>
+<p class="lede" style="margin-top:6px">The owner chose <b>Option B · Gate spine</b> (their answer: "B · Gate spine"). The Operate direction contract is in <code>.impeccable/surfaces/kinetix-src-app-workspace-layout-tsx.md</code>. Options A and C stay here as unchosen exploration and do not bind the build.</p>
 <p class="lede" style="margin-top:12px">All names, figures and documents are synthetic demo data. Click any desktop thumbnail to open the live HTML comp.</p>
 </section>
 </div>

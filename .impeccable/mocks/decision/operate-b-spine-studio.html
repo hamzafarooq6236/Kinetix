@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio · Gate spine</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet"><style>
+:root{--ground:#F7F7FA;--surface:#FFFFFF;--ink:#1B1547;--slate:#4B5165;--muted:#5F6478;--violet:#6B5CE7;--violet-h:#5A4BD6;--violet-soft:#EFEDFD;--line:#E6E7EE;--line-2:#D7D9E3;
+--silk:linear-gradient(90deg,#7FD8D0 0%,#C9B8F0 52%,#5B4FD6 100%);--silk-v:linear-gradient(180deg,#7FD8D0 0%,#C9B8F0 52%,#5B4FD6 100%);
+--ok:#17694D;--ok-s:#E4F4EC;--warn:#875400;--warn-s:#FFF3D9;--bad:#A8261B;--bad-s:#FDECEA;--info:#4A3FC0;--info-s:#EFEDFD}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Albert Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.5;color:var(--ink);background:var(--ground);overflow:hidden;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+b,strong,h1,h2,h3,h4,.m{font-weight:500}
+h1{font-size:24px;line-height:1.25;letter-spacing:-.02em}
+h2{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+h3{font-size:14px;line-height:1.35}
+.muted{color:var(--muted)}.slate{color:var(--slate)}.small{font-size:12.5px}.xs{font-size:12px}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.s{width:15px;height:15px}
+.row{display:flex;align-items:center;gap:8px}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}.col{display:flex;flex-direction:column}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 13.5px/1 "Albert Sans",sans-serif;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);white-space:nowrap}
+.btn.p{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.g{border-color:transparent;background:transparent;color:var(--violet)}
+.btn.o{border-color:var(--violet);color:var(--violet)}
+.btn.d{opacity:.55}
+.btn.sm{height:30px;padding:0 10px;font-size:12.5px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#F0F1F5;color:var(--slate)}
+.chip i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.chip.ok{background:var(--ok-s);color:var(--ok)}.chip.warn{background:var(--warn-s);color:var(--warn)}.chip.bad{background:var(--bad-s);color:var(--bad)}.chip.v{background:var(--violet-soft);color:var(--info)}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid var(--line-2);border-radius:999px;font-size:12.5px;background:#fff}
+.tag.on{border-color:var(--violet);background:var(--violet-soft);color:var(--info)}
+.code{font-size:11.5px;letter-spacing:.02em;color:var(--muted);font-weight:500}
+.field{border:1px solid var(--line-2);border-radius:8px;background:#fff;padding:8px 10px;font-size:13.5px;min-height:36px}
+.lbl{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.hr{height:1px;background:var(--line)}
+.silk{height:6px;border-radius:999px;background:#ECEDF3;overflow:hidden;position:relative}
+.silk>s{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--silk);text-decoration:none}
+.ticks{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.ticks>i{height:8px;border-radius:2px;background:var(--silk);background-size:2000% 100%}
+.ticks>i.n{background:#E3E4EC}.ticks>i.a{background:var(--warn-s);outline:1px solid #E9C67A}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line)}
+.tabs>span{padding:9px 12px;font-size:13px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs>span.on{color:var(--ink);border-color:var(--violet)}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:500;color:var(--info);background:var(--violet-soft);flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:500;font-size:17px;letter-spacing:-.01em}
+.logo svg{width:22px;height:22px}
+.banner{border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.banner.bad{background:var(--bad-s);border:1px solid #F3C7C1}.banner.warn{background:var(--warn-s);border:1px solid #F0D9A6}.banner.v{background:var(--violet-soft);border:1px solid #D9D4FA}
+.bars .b{display:grid;grid-template-columns:118px 1fr 44px;gap:10px;align-items:center;font-size:12.5px}
+.bars .b+.b{margin-top:7px}
+.dflt{font-size:11.5px;color:var(--warn);font-weight:500}
+table{border-collapse:collapse;width:100%}
+th{font-size:11.5px;text-align:left;color:var(--muted);font-weight:500;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+td.n,th.n{text-align:right}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.pane-scroll{overflow:hidden}
+.sel{background:var(--violet-soft)}
+.mob{display:none}
+@media (max-width:600px){.desk{display:none!important}.mob{display:flex}table.cands th:nth-child(n+3):nth-child(-n+7),table.cands td:nth-child(n+3):nth-child(-n+7){display:none}}
+
+.app{display:grid;grid-template-columns:76px 1fr;height:100vh}
+.nav{background:#1B1547;color:#C9C4EE;display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px}
+.nav .logo{margin-bottom:14px}
+.nav span{width:56px;padding:8px 0;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500}
+.nav span.on{background:rgba(255,255,255,.1);color:#fff}
+.main{display:grid;grid-template-columns:268px 1fr;overflow:hidden}
+.spine{background:#fff;border-right:1px solid var(--line);padding:18px 0 18px 18px;overflow:hidden;position:relative}
+.spine .thread{position:absolute;left:6.5px;top:12px;bottom:12px;width:3px;border-radius:3px;background:#ECEDF3}
+.spine .thread s{position:absolute;inset:0 0 auto 0;border-radius:3px;background:var(--silk-v);text-decoration:none}
+.spine ol{list-style:none;position:relative}
+.spine li{display:flex;align-items:center;gap:10px;padding:4.5px 14px 4.5px 0;font-size:12.5px}
+.spine li .k{width:16px;height:16px;border-radius:50%;border:2px solid #fff;flex:none;background:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.spine li.n .k{background:#fff;box-shadow:0 0 0 1px var(--line-2)}
+.spine li.n{color:var(--muted)}
+.spine li.cur{background:var(--violet-soft);border-radius:8px 0 0 8px;font-weight:500}
+.work{overflow:hidden;padding:22px 28px;display:grid;gap:18px}
+.mtab{display:none}
+@media (max-width:600px){.app{grid-template-columns:1fr;grid-template-rows:1fr 62px}.nav{order:2;flex-direction:row;justify-content:space-around;padding:0}.nav .logo{display:none}.nav span{width:auto;padding:6px 10px}
+.main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.spine{border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}.spine ol,.spine .thread,.spine .extra{display:none}.mtab{display:block}.work{padding:14px 16px;grid-template-columns:1fr!important}}
+</style></head><body><div class="app"><nav class="nav"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 3h5v8l8-8h6L12 13l10 8h-7l-7-6v6H3z" fill="#fff"/></svg></div><span class=""><svg class="ico " viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</span><span class="on"><svg class="ico " viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Projects</span><span class=""><svg class="ico " viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg>Talent</span><span class=""><svg class="ico " viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg>Passport</span><span class=""><svg class="ico " viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</span></nav><div class="main"><aside class="spine"><div style="padding-right:14px;margin-bottom:14px"><div class="xs muted">PRD v2 · 14/14 core met</div><div style="font-weight:500;font-size:15px;margin-top:2px">Readiness 18/20</div></div>
+<ol><div class="thread"><s style="height:90%"></s></div><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Problem statement</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Target users</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Goals</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">In scope</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Out of scope</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Deliverables</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Functional requirements</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Acceptance criteria</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Budget (PKR)</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Milestones</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Deadline</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Technical constraints</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" cur"><span class="k"></span><span style="flex:1">Data & integrations</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Success metrics</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Assumptions</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Non-functional requirements</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Hosting & deployment</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class=" "><span class="k"></span><span style="flex:1">Support & handover</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class="n "><span class="k"></span><span style="flex:1">Risks</span></li><li style="padding-top:3.4px;padding-bottom:3.4px" class="n "><span class="k"></span><span style="flex:1">Glossary</span></li></ol><div class="mtab"><div class="row sp" style="margin-bottom:8px"><b>Readiness 18/20</b><span class="chip ok"><i></i>Gate met</span></div><div class="ticks"><i class="" style="background-position:0.0% 0"></i><i class="" style="background-position:5.2% 0"></i><i class="" style="background-position:10.4% 0"></i><i class="" style="background-position:15.600000000000001% 0"></i><i class="" style="background-position:20.8% 0"></i><i class="" style="background-position:26.0% 0"></i><i class="" style="background-position:31.200000000000003% 0"></i><i class="" style="background-position:36.4% 0"></i><i class="" style="background-position:41.6% 0"></i><i class="" style="background-position:46.800000000000004% 0"></i><i class="" style="background-position:52.0% 0"></i><i class="" style="background-position:57.2% 0"></i><i class="" style="background-position:62.400000000000006% 0"></i><i class="" style="background-position:67.60000000000001% 0"></i><i class="" style="background-position:72.8% 0"></i><i class="" style="background-position:78.0% 0"></i><i class="" style="background-position:83.2% 0"></i><i class="" style="background-position:88.4% 0"></i><i class="n" style="background-position:93.60000000000001% 0"></i><i class="n" style="background-position:98.8% 0"></i></div></div></aside>
+<div class="work" style="grid-template-columns:1fr 360px;align-content:start">
+<div class="col" style="gap:14px;min-width:0"><div class="col" style="gap:2px"><div class="xs muted">Shifa Pharmacies · PKR 480,000 · due 15 Feb 2027</div><h1>Multi-branch pharmacy POS & inventory sync</h1></div><div class="banner bad"><svg class="ico " viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><div style="flex:1;min-width:0">
+<div class="row sp wrap"><b>v2 is held by CAP-07 screening</b><span class="chip bad">Risk 72 · threshold 70</span></div>
+<div class="small slate" style="margin-top:3px">Reason categories: <b>Off-platform contact</b> (phone number in §4 Deliverables) · <b>Duplicate signal</b> (0.91 similar to a held posting). v2 stays unchanged; a fork never supersedes it.</div>
+<div class="row wrap" style="gap:8px;margin-top:10px"><span class="btn p sm"><svg class="ico s" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></svg>Fork editable v3</span><span class="btn sm">Wait for Admin review</span></div></div></div>
+<div class="row sp wrap"><div class="tabs" style="border:0"><span class="on">Canvas</span><span>v1 → v2 diff</span><span class="desk">Criteria</span></div><div class="row wrap desk" style="gap:6px"><span class="chip v">CAP-01 Clarity 86</span><span class="chip ok">CAP-02 Realistic · 0.94× median</span><span class="chip">Creep risk 2.5/10</span></div></div>
+<div class="col" style="gap:14px">
+<div><div class="lbl">Goals</div><div class="field" style="line-height:1.55">Give Shifa Pharmacies' 6 branches one POS that keeps selling offline and reconciles stock to head office within 5 minutes of reconnecting.</div></div>
+<div><div class="lbl">Deliverables</div><div class="field" style="line-height:1.55">Android POS app · branch inventory web console · sync service with conflict log · <span style="background:var(--bad-s);color:var(--bad);border-radius:3px;padding:0 3px">call 0300-•••-4417 for access</span></div></div>
+<div><div class="row sp"><div class="lbl">Milestones · PKR 480,000 budget</div></div><div class="card" style="border-radius:10px"><table><thead><tr><th>#</th><th>Milestone</th><th class="n">PKR</th><th class="n">Due</th></tr></thead><tbody><tr><td class="code">M1</td><td>Discovery & data model</td><td class="n">96,000</td><td class="n slate">05 Jan 2027</td></tr><tr><td class="code">M2</td><td>POS terminal & offline sync</td><td class="n">168,000</td><td class="n slate">22 Jan 2027</td></tr><tr><td class="code">M3</td><td>Inventory & branch transfers</td><td class="n">144,000</td><td class="n slate">05 Feb 2027</td></tr><tr><td class="code">M4</td><td>UAT & handover</td><td class="n">72,000</td><td class="n slate">14 Feb 2027</td></tr></tbody></table>
+<div class="row sp" style="padding:9px 10px 0"><span class="row small" style="color:var(--ok)"><svg class="ico s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sum PKR 480,000.00 = budget · all dates before 15 Feb 2027</span><span class="btn g sm"><svg class="ico s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</span></div></div></div>
+</div></div>
+<div class="card desk" style="padding:14px 16px;align-self:start"><div class="col" style="gap:12px">
+<div class="tabs"><span class="on">ScopeScribe AG-01</span><span>Checklist 18/20</span></div>
+<div class="col" style="gap:10px">
+<div class="small slate" style="background:#F1F2F6;border-radius:10px;padding:9px 11px;margin-right:28px"><span class="code">AG-01</span><br>How often must branches sync stock when online? This sets M2's acceptance criteria.</div>
+<div class="small" style="background:var(--violet);color:#fff;border-radius:10px;padding:9px 11px;margin-left:36px">Every few minutes is fine, but sales must never block.</div>
+<div class="card" style="padding:11px;border-color:#D9D4FA">
+<div class="row sp"><span class="code">PROVISIONAL · NOT COUNTED</span><span class="chip warn">Pending</span></div>
+<div class="small" style="margin:6px 0 9px">Acceptance criterion for M2: “Queued sales sync within 5 min of reconnect; conflicts logged, never overwritten.”</div>
+<div class="row" style="gap:6px"><span class="btn p sm">Adopt into draft</span><span class="btn g sm">Dismiss</span></div></div>
+<div class="row small muted" style="gap:6px"><svg class="ico s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Turn 4 · streaming via job #a1f3 · 1.2s</div>
+</div>
+<div class="field row sp muted" style="margin-top:2px">Answer or paste more of the brief…<svg class="ico s" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></div></div></div></div></div></div></body></html>

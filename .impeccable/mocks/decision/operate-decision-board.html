@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operate Layout Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#F7F7FA;--surface:#fff;--ink:#1B1547;--slate:#4B5165;--muted:#5F6478;--violet:#6B5CE7;--violet-soft:#EFEDFD;--line:#E6E7EE;--silk:linear-gradient(90deg,#7FD8D0 0%,#C9B8F0 52%,#5B4FD6 100%);--warn:#875400;--warn-s:#FFF3D9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Albert Sans",system-ui,sans-serif;background:var(--ground);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+b,h1,h2,h3{font-weight:500}
+a{color:var(--violet);text-underline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:40px 40px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
+h1{font-size:32px;letter-spacing:-.02em;line-height:1.2}
+.lede{color:var(--slate);max-width:72ch;margin-top:8px}
+.pending{display:inline-flex;align-items:center;gap:8px;background:var(--warn-s);color:var(--warn);border:1px solid #F0D9A6;border-radius:999px;padding:6px 14px;font-weight:500;font-size:13.5px;white-space:nowrap}
+.pending i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.shared{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 8px}
+.shared div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--slate)}
+.shared b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:28px;overflow:hidden}
+.opt-h{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;padding:24px 28px;border-bottom:1px solid var(--line)}
+.opt h2{font-size:22px;letter-spacing:-.015em}
+.opt .k{font-size:12.5px;color:var(--muted);font-weight:500}
+.opt dl{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:13.5px}
+.opt dt{color:var(--muted);font-weight:500}
+.opt dd{color:var(--slate)}
+.thesis{color:var(--slate);margin-top:6px}
+.strip{height:6px;background:var(--silk)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:20px 28px 8px}
+.grid figure{display:flex;flex-direction:column;gap:6px}
+.grid img{width:100%;border:1px solid var(--line);border-radius:8px;display:block;background:#fff}
+figcaption{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:8px 28px 24px}
+.mgrid img{width:62%;border:1px solid var(--line);border-radius:10px;display:block;background:#fff}
+.ask{margin-top:32px;background:var(--violet-soft);border:1px solid #D9D4FA;border-radius:12px;padding:20px 24px}
+.ask ol{margin:8px 0 0 20px;color:var(--slate)}
+@media (max-width:900px){.wrap{padding:24px 16px 48px}.shared{grid-template-columns:1fr 1fr}.opt-h{grid-template-columns:1fr;padding:18px 16px;gap:14px}.grid,.mgrid{grid-template-columns:1fr 1fr;padding:14px 16px}.mgrid img{width:100%}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<h1>Operate workspace: pick a layout</h1>
+<p class="lede">Three workspace structures, all in the locked Civic Prospectus world (bone-white ground, midnight-indigo ink, violet actions, Albert Sans 400/500). The world is fixed; what you are choosing is the shell, how the work areas split, and where the silk-ribbon meter lives. Each option is shown on all five Operate screens at 1440 and 390.</p>
+</div>
+<span class="pending"><i></i>Owner decision pending: nothing locked</span>
+</header>
+
+<section class="shared" aria-label="Same in every option">
+<div><b>ScopeScribe Studio</b>Editable PRD canvas, AG-01 chat rail with an unadopted provisional card, 20-item readiness, CAP-07 held banner with Fork v3 / Wait for Admin.</div>
+<div><b>Dashboard + onboarding</b>Soft gate: Setup 2/4, unconfirmed-email banner, Draft PRD locked with the reason; wizard step 3 of 4 with Save &amp; finish later.</div>
+<div><b>Talent dossier</b>Exact 50/15/15/10/10 weights, Reputation 50 and Budget fit 100 labelled as defaults, CAP-03 rationale, Passport slide-over, 3/5 invitations.</div>
+<div><b>Admin control tower</b>Queue + inline evidence viewer with the EVIDENCE_VIEWED audit notice, reason-required decision.</div>
+</section>
+
+<article class="opt" id="a">
+<div class="strip"></div>
+<div class="opt-h">
+<div><div class="k">Option A · dealt lead</div><h2>Folio &amp; rail</h2><p class="thesis">A top navigation bar, the record set as a centred document, a docked right rail for AG-01 or the Passport, and one silk meter pinned along the bottom edge of every screen (readiness, setup, invitations, reviews).</p></div>
+<dl><dt>Navigation</dt><dd>Top bar: Dashboard, Projects, Talent, Passport</dd><dt>Work areas</dt><dd>Document centre + 380–420px rail</dd><dt>Signature</dt><dd>Bottom silk meter on every screen</dd><dt>On a phone</dt><dd>Rail hides behind a tab; the meter stays at the bottom</dd><dt>Trade-off</dt><dd>Calmest reading; the 20-item detail sits one click away</dd></dl>
+</div>
+<div class="grid">
+<figure><a href="operate-a-folio-studio.html"><img src="operate-a-folio-studio-1440.png" alt="Option A ScopeScribe Studio at 1440"></a><figcaption><span>Studio</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-a-folio-dashboard.html"><img src="operate-a-folio-dashboard-1440.png" alt="Option A dashboard at 1440"></a><figcaption><span>Dashboard</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-a-folio-onboarding.html"><img src="operate-a-folio-onboarding-1440.png" alt="Option A onboarding at 1440"></a><figcaption><span>Onboarding</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-a-folio-dossier.html"><img src="operate-a-folio-dossier-1440.png" alt="Option A talent dossier at 1440"></a><figcaption><span>Dossier</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-a-folio-admin.html"><img src="operate-a-folio-admin-1440.png" alt="Option A admin control tower at 1440"></a><figcaption><span>Admin</span><span>1440</span></figcaption></figure>
+</div>
+<div class="mgrid">
+<img src="operate-a-folio-studio-390.png" alt="Option A Studio at 390"><img src="operate-a-folio-dashboard-390.png" alt="Option A dashboard at 390"><img src="operate-a-folio-onboarding-390.png" alt="Option A onboarding at 390"><img src="operate-a-folio-dossier-390.png" alt="Option A dossier at 390"><img src="operate-a-folio-admin-390.png" alt="Option A admin at 390">
+</div>
+</article>
+
+<article class="opt" id="b">
+<div class="strip"></div>
+<div class="opt-h">
+<div><div class="k">Option B</div><h2>Gate spine</h2><p class="thesis">A midnight-indigo icon rail, then a vertical spine on every screen that is the page's own navigation: the 20 checklist items, the 4 setup steps, the ranked candidates or the review queue, threaded by the silk ribbon as it fills.</p></div>
+<dl><dt>Navigation</dt><dd>Indigo icon rail (bottom tab bar on phones)</dd><dt>Work areas</dt><dd>Spine + main work + optional panel</dd><dt>Signature</dt><dd>Vertical silk thread through the gate</dd><dt>On a phone</dt><dd>Spine collapses to a one-line progress header</dd><dt>Trade-off</dt><dd>Every gate item always visible; the most committed shell colour</dd></dl>
+</div>
+<div class="grid">
+<figure><a href="operate-b-spine-studio.html"><img src="operate-b-spine-studio-1440.png" alt="Option B ScopeScribe Studio at 1440"></a><figcaption><span>Studio</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-b-spine-dashboard.html"><img src="operate-b-spine-dashboard-1440.png" alt="Option B dashboard at 1440"></a><figcaption><span>Dashboard</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-b-spine-onboarding.html"><img src="operate-b-spine-onboarding-1440.png" alt="Option B onboarding at 1440"></a><figcaption><span>Onboarding</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-b-spine-dossier.html"><img src="operate-b-spine-dossier-1440.png" alt="Option B talent dossier at 1440"></a><figcaption><span>Dossier</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-b-spine-admin.html"><img src="operate-b-spine-admin-1440.png" alt="Option B admin control tower at 1440"></a><figcaption><span>Admin</span><span>1440</span></figcaption></figure>
+</div>
+<div class="mgrid">
+<img src="operate-b-spine-studio-390.png" alt="Option B Studio at 390"><img src="operate-b-spine-dashboard-390.png" alt="Option B dashboard at 390"><img src="operate-b-spine-onboarding-390.png" alt="Option B onboarding at 390"><img src="operate-b-spine-dossier-390.png" alt="Option B dossier at 390"><img src="operate-b-spine-admin-390.png" alt="Option B admin at 390">
+</div>
+</article>
+
+<article class="opt" id="c">
+<div class="strip"></div>
+<div class="opt-h">
+<div><div class="k">Option C</div><h2>Status docket</h2><p class="thesis">A lilac-tinted sidebar, then a full-width status band across the top of every screen with the record's numbers (Readiness, CAP-01, CAP-02, CAP-07 · Setup, Email · Invitations, Top score), and a two-pane split under it.</p></div>
+<dl><dt>Navigation</dt><dd>Grouped sidebar (menu on phones)</dd><dt>Work areas</dt><dd>Status band + 2–3 pane split</dd><dt>Signature</dt><dd>Silk meter inside the band's lead cell</dd><dt>On a phone</dt><dd>Band stacks into a 2-column grid; second pane becomes a tab</dd><dt>Trade-off</dt><dd>Most familiar dashboard pattern; least vertical room on laptops</dd></dl>
+</div>
+<div class="grid">
+<figure><a href="operate-c-docket-studio.html"><img src="operate-c-docket-studio-1440.png" alt="Option C ScopeScribe Studio at 1440"></a><figcaption><span>Studio</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-c-docket-dashboard.html"><img src="operate-c-docket-dashboard-1440.png" alt="Option C dashboard at 1440"></a><figcaption><span>Dashboard</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-c-docket-onboarding.html"><img src="operate-c-docket-onboarding-1440.png" alt="Option C onboarding at 1440"></a><figcaption><span>Onboarding</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-c-docket-dossier.html"><img src="operate-c-docket-dossier-1440.png" alt="Option C talent dossier at 1440"></a><figcaption><span>Dossier</span><span>1440</span></figcaption></figure>
+<figure><a href="operate-c-docket-admin.html"><img src="operate-c-docket-admin-1440.png" alt="Option C admin control tower at 1440"></a><figcaption><span>Admin</span><span>1440</span></figcaption></figure>
+</div>
+<div class="mgrid">
+<img src="operate-c-docket-studio-390.png" alt="Option C Studio at 390"><img src="operate-c-docket-dashboard-390.png" alt="Option C dashboard at 390"><img src="operate-c-docket-onboarding-390.png" alt="Option C onboarding at 390"><img src="operate-c-docket-dossier-390.png" alt="Option C dossier at 390"><img src="operate-c-docket-admin-390.png" alt="Option C admin at 390">
+</div>
+</article>
+
+<section class="ask">
+<h2 style="font-size:18px">What the owner needs to decide</h2>
+<ol>
+<li>Which option to lock (A, B or C), or which parts to combine, for example B's spine in the Studio with C's status band elsewhere.</li>
+<li>Anything that feels wrong for Civic Prospectus or for the people using these screens.</li>
+<li>Approve, revise or reject. The Operate direction contract is written only after your answer.</li>
+</ol>
+<p class="lede" style="margin-top:12px">All names, figures and documents are synthetic demo data. Click any desktop thumbnail to open the live HTML comp.</p>
+</section>
+</div>
+</body>
+</html>

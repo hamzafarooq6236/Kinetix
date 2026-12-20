@@ -1,0 +1,36 @@
+{
+  "title": "Pick a layout for the Operate workspace",
+  "question": "Civic Prospectus is locked. Choose the workspace structure for Studio, Dashboard/Onboarding, Talent Dossier and Admin Control Tower: lock one, steer, or re-roll.",
+  "seed": "seed:85ec27eabb3cbef3",
+  "options": [
+    {
+      "id": "a-folio",
+      "kind": "assigned",
+      "kicker": "THE ROLL",
+      "label": "Folio & rail",
+      "title": "Pick a layout for the Operate workspace",
+      "thesis": "Top navigation bar, the record as a centred document, a docked right rail for AG-01 or the Passport, and one silk meter pinned along the bottom edge of every screen.",
+      "html": ".impeccable/mocks/decision/operate-a-folio-studio.html",
+      "comp": ".impeccable/mocks/decision/operate-a-folio-studio-1440.png"
+    },
+    {
+      "id": "b-spine",
+      "kind": "dealt",
+      "label": "Gate spine",
+      "title": "Pick a layout for the Operate workspace",
+      "thesis": "Midnight-indigo icon rail plus a vertical spine on every screen (20 checklist items, 4 setup steps, ranked candidates, review queue) threaded by the silk ribbon as it fills.",
+      "html": ".impeccable/mocks/decision/operate-b-spine-studio.html",
+      "comp": ".impeccable/mocks/decision/operate-b-spine-studio-1440.png"
+    },
+    {
+      "id": "c-docket",
+      "kind": "dealt",
+      "label": "Status docket",
+      "title": "Pick a layout for the Operate workspace",
+      "thesis": "Lilac-tinted grouped sidebar, a full-width status band of the record's numbers at the top of every screen with the silk meter in its lead cell, and a two-pane split beneath.",
+      "html": ".impeccable/mocks/decision/operate-c-docket-studio.html",
+      "comp": ".impeccable/mocks/decision/operate-c-docket-studio-1440.png"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] }
+}

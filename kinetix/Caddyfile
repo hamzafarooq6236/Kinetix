@@ -1,0 +1,20 @@
+{
+	auto_https disable_redirects
+	admin 127.0.0.1:2019
+}
+
+https://localhost:8443, https://kinetix.localhost:8443 {
+	bind 127.0.0.1
+	tls internal
+
+	@sse path /api/*/stream
+	handle @sse {
+		reverse_proxy {$KINETIX_UPSTREAM:127.0.0.1:3000} {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy {$KINETIX_UPSTREAM:127.0.0.1:3000}
+	}
+}

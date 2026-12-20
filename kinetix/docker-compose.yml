@@ -1,16 +1,92 @@
+name: kinetix
+
 services:
   db:
-    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:0.8.7-pg18
     container_name: kinetix-db
     environment:
       POSTGRES_USER: kinetix
       POSTGRES_PASSWORD: kinetix-local
       POSTGRES_DB: kinetix
-    ports: ["127.0.0.1:5433:5432"]
-    volumes: ["kinetix-data:/var/lib/postgresql/data"]
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - kinetix-pg18-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kinetix"]
+      test: ["CMD-SHELL", "pg_isready -U kinetix -d kinetix"]
       interval: 3s
+      timeout: 3s
       retries: 20
+
+  redis:
+    image: redis:7.4-bookworm
+    container_name: kinetix-redis
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - kinetix-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  storage:
+    image: chrislusf/seaweedfs:4.47
+    container_name: kinetix-storage
+    command:
+      - server
+      - -dir=/data
+      - -filer
+      - -s3
+      - -s3.port=8333
+      - -s3.config=/etc/seaweedfs/s3.json
+    ports:
+      - "127.0.0.1:9000:8333"
+    volumes:
+      - kinetix-seaweedfs-data:/data
+      - ./seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8333/status > /dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    container_name: kinetix-mailpit
+    profiles: ["test"]
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8025/livez"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    container_name: kinetix-caddy
+    # Linux host firewalls (e.g. ufw) block bridge-to-host-gateway traffic to :3000.
+    # Host networking + `bind 127.0.0.1` in Caddyfile keeps HTTPS strictly loopback-only on :8443.
+    network_mode: host
+    environment:
+      KINETIX_UPSTREAM: ${KINETIX_UPSTREAM:-127.0.0.1:3000}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - kinetix-caddy-data:/data
+      - kinetix-caddy-config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2019/config/"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
 volumes:
-  kinetix-data:
+  kinetix-pg18-data:
+  kinetix-redis-data:
+  kinetix-seaweedfs-data:
+  kinetix-caddy-data:
+  kinetix-caddy-config:

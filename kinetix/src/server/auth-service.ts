@@ -52,6 +52,7 @@ export type AuthServiceErrorCode =
   | "ACCOUNT_NOT_FOUND"
   | "SESSION_NOT_FOUND"
   | "UNAUTHORIZED"
+  | "ADMIN_REQUIRED"
   | "INTERNAL_ERROR";
 
 export class AuthServiceError extends Error {

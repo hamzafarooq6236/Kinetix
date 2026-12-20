@@ -180,3 +180,20 @@ model LoginAttempt {
   @@index([email, at])
   @@index([accountId, at])
 }
+
+// Append-only audit log guarded by PostgreSQL BEFORE UPDATE OR DELETE trigger (R01 / Module 10)
+model AuditEvent {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String
+  outcome    String   @default("Success")
+  reason     String?
+  detail     Json?
+  at         DateTime @default(now())
+
+  @@index([at])
+  @@index([action])
+  @@index([targetType, targetId])
+}

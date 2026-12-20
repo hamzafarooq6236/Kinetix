@@ -7,13 +7,19 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run test:unit",
     "test": "vitest run",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
+    "test:mutation": "node scripts/mutation-check.mjs",
     "db:up": "docker compose up -d --wait",
+    "db:stop": "docker compose stop",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx --env-file=.env prisma/seed.ts",
-    "admin:create": "tsx --env-file=.env prisma/create-admin.ts",
-    "typecheck": "tsc --noEmit"
+    "db:test-init": "docker exec kinetix-db createdb -U kinetix kinetix_test",
+    "admin:create": "tsx --env-file=.env prisma/create-admin.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

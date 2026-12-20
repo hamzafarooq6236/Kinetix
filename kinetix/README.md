@@ -1,10 +1,10 @@
-# Kinetix
+# Kinetix Web Application
 
-Increment 1 of the Kinetix freelance marketplace: Identity and Verification, Project Scoping, Talent Matching, and the AI Service Layer. Proposals, contracts, workspace, payments and QA are designed in the SDS and not built yet.
+Increment 1 of the Kinetix freelance marketplace: **Identity and Verification**, **Project Scoping (ScopeScribe)**, **Talent Matching**, and the **AI Service Layer**. Proposals, contracts, workspace, simulated PKR escrow/payments, and QA are designed in Chapter 3 and planned for Increment 2 (see [../docs/implementation-status.md](../docs/implementation-status.md)).
 
-## Run it
+## Run It
 
-Needs Node.js 22 and Docker Desktop (running).
+Prerequisites: Node.js 22+ and Docker (running).
 
 1. `npm install`
 2. Copy `.env.example` to `.env`
@@ -12,23 +12,26 @@ Needs Node.js 22 and Docker Desktop (running).
 4. `npm run db:migrate`
 5. `npm run db:seed`
 6. `npm run build`, then `npm start`
-7. Open http://localhost:3000
+7. Open `http://localhost:3000`
 
-Demonstration accounts use the `SEED_PASSWORD` from `.env`: `areeba@example.test` (Client), `sana@example.test` and seven more Freelancers, `nida@example.test` (Administrator). Emails are not sent; open http://localhost:3000/outbox to use confirmation links.
+Demonstration accounts use `SEED_PASSWORD` from `.env` (`kinetix demo passphrase`): `areeba@example.test` (Client), `sana@example.test` and seven more Freelancers, `nida@example.test` (Administrator). Emails are not sent; open `http://localhost:3000/outbox` for confirmation and password-reset links.
 
-## AI provider
+## AI Provider
 
-Without `AI_API_KEY` the application uses a rule-based offline provider, and every AI record says so. Set `AI_API_KEY`, `AI_BASE_URL` and the model names in `.env` to use an OpenAI-compatible service.
+Without `AI_API_KEY`, Kinetix uses a deterministic rule-based offline provider, and every AI record explicitly labels it (`offline-rules`). Set `AI_API_KEY`, `AI_BASE_URL`, and the model names in `.env` to call an OpenAI-compatible service.
 
-## Test it
+## Test & Verify
 
-- `npm test` runs unit and integration tests against the `kinetix_test` database. Create it once with `docker exec kinetix-db createdb -U kinetix kinetix_test`.
-- `npm run build && npm run test:e2e` runs the browser journey.
-- `node scripts/mutation-check.mjs` breaks one rule at a time and confirms that a test notices.
+* `npm run check` — fast zero-DB gate (`typecheck` + `lint` + pure rule unit tests)
+* `npm run test:unit` — pure domain rules without a database
+* `npm test` — full unit + PostgreSQL integration suite against `kinetix_test` (initialize once with `npm run db:test-init`)
+* `npm run build && npm run test:e2e` — Playwright browser journey
+* `npm run test:mutation` — injects 17 deliberate faults and confirms the test suite catches all 17
 
 ## Structure
 
-- `src/app`, `src/components`: presentation
-- `src/server/*-service.ts`: application services
-- `src/server/rules`: business rules as pure functions
-- `src/server/infra`: database, files, AI provider, audit, notifications
+* `src/app`, `src/components`: presentation layer (App Router pages, Server Actions, shadcn/ui)
+* `src/server/*-service.ts`, `src/server/ai-functions.ts`: application services & governed AI definitions
+* `src/server/rules/`: pure domain business rules
+* `src/server/infra/`: database, crypto, private file storage, AI provider, audit, notifications
+* See [AGENTS.md](AGENTS.md) and [../ARCHITECTURE.md](../ARCHITECTURE.md) for architecture rules and invariants.

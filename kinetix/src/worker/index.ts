@@ -8,8 +8,11 @@ import {
   getRedisPrefix,
 } from "../server/infra/redis";
 import { ensureBuckets } from "../server/infra/storage";
-
-const MAINTENANCE_QUEUE = "maintenance";
+import {
+  MAINTENANCE_QUEUE_NAME,
+  processHousekeepingJob,
+  registerHousekeepingSchedulers,
+} from "./housekeeping";
 
 async function main() {
   getEnv();
@@ -23,18 +26,22 @@ async function main() {
 
   const buckets = await ensureBuckets();
 
-  const maintenanceQueue = new Queue(MAINTENANCE_QUEUE, {
+  const maintenanceQueue = new Queue(MAINTENANCE_QUEUE_NAME, {
     connection: getQueueConnection(),
     prefix,
   });
 
+  await registerHousekeepingSchedulers(maintenanceQueue);
+
   const maintenanceWorker = new Worker(
-    MAINTENANCE_QUEUE,
+    MAINTENANCE_QUEUE_NAME,
     async (job) => {
+      const result = await processHousekeepingJob(job.name);
       console.log(
-        `[kinetix-worker] processed maintenance job ${job.name} (${job.id})`,
+        `[kinetix-worker] processed maintenance job ${job.name} (${job.id}):`,
+        JSON.stringify(result),
       );
-      return { ok: true, processedAt: new Date().toISOString() };
+      return result;
     },
     {
       connection: workerConnection,
@@ -50,7 +57,7 @@ async function main() {
   await maintenanceWorker.waitUntilReady();
 
   console.log(
-    `[kinetix-worker] ready (prefix=${prefix}, buckets=${buckets.join(",")})`,
+    `[kinetix-worker] ready (prefix=${prefix}, buckets=${buckets.join(",")}, schedulers=credential-expiry,tmp-upload-cleanup)`,
   );
 
   let shuttingDown = false;

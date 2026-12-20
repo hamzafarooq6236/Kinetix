@@ -777,8 +777,17 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   Synthetic identity references (
                   <code className="font-medium text-[var(--color-rail)]">MOCK-*</code>)
                   are optional during setup and can be skipped now or submitted
-                  later from your profile settings.
+                  anytime from the verification hub.
                 </p>
+                <div className="mt-3">
+                  <Link
+                    href="/verification"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]"
+                  >
+                    Open identity verification
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
           ) : null}
@@ -1190,12 +1199,25 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
 
               <div className="flex items-start gap-3 rounded-lg border border-[#D9D4FA] bg-[var(--color-accent-soft)] p-4 text-sm text-[var(--color-rail)]">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-                <p className="leading-relaxed">
-                  Synthetic identity (<code className="font-medium">MOCK-*</code>) and
-                  a first competence certificate are optional here and can be skipped
-                  or added later from your Passport. Activating on the next step
-                  grants <strong className="font-medium">+10 Earn-to-Bid credits</strong>.
-                </p>
+                <div>
+                  <p className="leading-relaxed">
+                    Synthetic identity (<code className="font-medium">MOCK-*</code>) and
+                    competence certificates (PDF/PNG/JPEG, up to 10 MB) are optional here
+                    and can be skipped or submitted from your verification hub. Activating
+                    grants <strong className="font-medium">+10 Earn-to-Bid credits</strong>{" "}
+                    (plus <strong className="font-medium">+2 credits</strong> once your
+                    identity is approved).
+                  </p>
+                  <div className="mt-2.5">
+                    <Link
+                      href="/verification"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]"
+                    >
+                      Submit identity or evidence
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           ) : null}

@@ -371,6 +371,30 @@ export default async function DashboardPage() {
                   {roleStatus ?? "Admin"}
                 </dd>
               </div>
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-[var(--color-muted)]">Synthetic identity</dt>
+                <dd className="flex items-center gap-2">
+                  <span
+                    className={`font-medium ${
+                      account.identityStatus === "Approved"
+                        ? "text-[var(--color-ok)]"
+                        : account.identityStatus === "Rejected"
+                          ? "text-[var(--color-fail)]"
+                          : account.identityStatus === "Pending"
+                            ? "text-[var(--color-warn)]"
+                            : "text-[var(--color-muted)]"
+                    }`}
+                  >
+                    {account.identityStatus}
+                  </span>
+                  <Link
+                    href="/verification"
+                    className="text-xs font-medium text-[var(--color-accent)] hover:underline"
+                  >
+                    Manage
+                  </Link>
+                </dd>
+              </div>
               {isFreelancer ? (
                 <div className="flex items-center justify-between py-2">
                   <dt className="text-[var(--color-muted)]">Credits</dt>
@@ -380,6 +404,18 @@ export default async function DashboardPage() {
                 </div>
               ) : null}
             </dl>
+
+            <div className="mt-4">
+              <Link
+                href="/verification"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-xs font-medium text-[var(--color-rail)] transition-colors hover:bg-[var(--color-canvas)]"
+              >
+                {isFreelancer
+                  ? "Identity & competence evidence"
+                  : "Synthetic identity verification"}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
 
             <div className="mt-4 border-t border-[var(--color-hairline)] pt-4">
               <p className="text-xs font-medium text-[var(--color-muted)] uppercase">

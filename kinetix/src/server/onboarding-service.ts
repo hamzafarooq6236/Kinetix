@@ -16,6 +16,7 @@ import { db } from "@/server/infra/db";
 import { AuthRuleError, validateDisplayName } from "@/server/rules/auth";
 import {
   ACTIVATION_CREDIT_GRANT,
+  VERIFIED_PROFILE_BONUS,
   buildCreditEventKey,
 } from "@/server/rules/credits";
 import {
@@ -768,6 +769,23 @@ export async function completeOnboardingRole(
       tx,
     );
 
+    let totalCreditsGranted = creditGrant.amountGranted;
+    let finalBalance = creditGrant.balance;
+
+    if (account.identityStatus === "Approved") {
+      const verifiedBonus = await grantCreditsIdempotent(
+        {
+          accountId,
+          kind: "verified-profile-bonus",
+          amount: VERIFIED_PROFILE_BONUS,
+          eventKey: buildCreditEventKey("verified-profile-bonus", accountId),
+        },
+        tx,
+      );
+      totalCreditsGranted += verifiedBonus.amountGranted;
+      finalBalance = verifiedBonus.balance;
+    }
+
     const refreshed = await tx.account.findUniqueOrThrow({
       where: { id: accountId },
       include: { freelancerProfile: true },
@@ -778,8 +796,8 @@ export async function completeOnboardingRole(
       alreadyActive,
       role: "Freelancer",
       profileStatus: "Active",
-      creditsGranted: creditGrant.amountGranted,
-      creditBalance: creditGrant.balance,
+      creditsGranted: totalCreditsGranted,
+      creditBalance: finalBalance,
       progress: computeFreelancerOnboardingProgress(
         refreshed,
         refreshed.freelancerProfile,
@@ -909,7 +927,9 @@ export async function getDashboardGateState(
       title:
         evt.kind === "freelancer-activation"
           ? `Activation bonus: +${evt.amount} credits`
-          : `Credit adjustment: ${evt.amount > 0 ? `+${evt.amount}` : evt.amount} credits`,
+          : evt.kind === "verified-profile-bonus"
+            ? `Verified profile bonus: +${evt.amount} credits`
+            : `Credit adjustment: ${evt.amount > 0 ? `+${evt.amount}` : evt.amount} credits`,
       detail: `Balance updated (${evt.kind})`,
       timestamp: evt.createdAt.toISOString(),
     });

@@ -42,6 +42,14 @@ enum Availability {
   Unavailable
 }
 
+enum EvidenceStatus {
+  Pending
+  Approved
+  Rejected
+  Revoked
+  Expired
+}
+
 model SystemCheck {
   id        String   @id @default(cuid())
   key       String   @unique
@@ -68,12 +76,18 @@ model Account {
   updatedAt        DateTime       @updatedAt
 
   // Relation names `credentials` and `sessions` match Better Auth Prisma adapter join expectations.
-  credentials       Credential[]
-  sessions          Session[]
-  purposeTokens     PurposeToken[]
-  clientProfile     ClientProfile?
-  freelancerProfile FreelancerProfile?
-  creditEvents      CreditEvent[]
+  credentials                Credential[]
+  sessions                   Session[]
+  purposeTokens              PurposeToken[]
+  clientProfile              ClientProfile?
+  freelancerProfile          FreelancerProfile?
+  creditEvents               CreditEvent[]
+  identityRequests           IdentityRequest[]    @relation("IdentityRequestAccount")
+  decidedIdentityRequests    IdentityRequest[]    @relation("IdentityRequestDecider")
+  competenceEvidences        CompetenceEvidence[] @relation("CompetenceEvidenceAccount")
+  decidedCompetenceEvidences CompetenceEvidence[] @relation("CompetenceEvidenceDecider")
+  notifications              Notification[]
+  tempUploads                TempUpload[]
 }
 
 // Mapped to Better Auth `account` (`userId` -> `accountId`, `accountId` -> `providerAccountId`)
@@ -205,4 +219,76 @@ model CreditEvent {
   account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
   @@index([accountId])
+}
+
+model IdentityRequest {
+  id                String         @id @default(cuid())
+  accountId         String
+  reference         String
+  syntheticDeclared Boolean        @default(true)
+  status            IdentityStatus @default(Pending)
+  reason            String?
+  decidedById       String?
+  decidedAt         DateTime?
+  createdAt         DateTime       @default(now())
+
+  account   Account  @relation("IdentityRequestAccount", fields: [accountId], references: [id], onDelete: Cascade)
+  decidedBy Account? @relation("IdentityRequestDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([accountId, createdAt])
+}
+
+model CompetenceEvidence {
+  id          String         @id @default(cuid())
+  accountId   String
+  title       String
+  issuer      String
+  skills      String[]       @default([])
+  issueDate   DateTime       @db.Date
+  expiryDate  DateTime?      @db.Date
+  reference   String?
+  issuerScore String?
+  fileName    String
+  fileMime    String
+  fileSize    Int
+  storageKey  String         @unique
+  status      EvidenceStatus @default(Pending)
+  reason      String?
+  decidedById String?
+  decidedAt   DateTime?
+  createdAt   DateTime       @default(now())
+
+  account   Account  @relation("CompetenceEvidenceAccount", fields: [accountId], references: [id], onDelete: Cascade)
+  decidedBy Account? @relation("CompetenceEvidenceDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([accountId, createdAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  accountId String
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, createdAt])
+}
+
+model TempUpload {
+  id         String   @id @default(cuid())
+  accountId  String
+  bucket     String
+  storageKey String   @unique
+  status     String   @default("Pending")
+  createdAt  DateTime @default(now())
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
 }

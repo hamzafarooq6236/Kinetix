@@ -17,17 +17,23 @@ export default function HomePage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/health"
+            href="/register"
+            className="inline-flex items-center rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          >
+            Create account
+          </Link>
+          <Link
+            href="/signin"
             className="inline-flex items-center rounded-lg bg-[var(--color-rail)] px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          >
+            Sign in
+          </Link>
+          <Link
+            href="/health"
+            className="inline-flex items-center rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
           >
             Inspect live system health
           </Link>
-          <a
-            href="/api/health"
-            className="inline-flex items-center rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
-          >
-            View JSON health payload
-          </a>
         </div>
       </div>
     </main>

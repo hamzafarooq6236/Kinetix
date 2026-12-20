@@ -21,13 +21,17 @@
   --color-canvas: #f7f7fa;
   --color-surface: #ffffff;
   --color-rail: #1b1547;
+  --color-rail-muted: #c9c4ee;
   --color-ink: #181728;
   --color-muted: #5a5c72;
   --color-hairline: #e6e7ee;
+  --color-track: #ecedf3;
   --color-accent: #6b5ce7;
   --color-accent-soft: #efedfd;
   --color-ok: #1b6b4b;
   --color-ok-surface: #e9f6ef;
+  --color-warn: #9a5b13;
+  --color-warn-surface: #fef6e7;
   --color-fail: #a62639;
   --color-fail-surface: #fdecef;
 }

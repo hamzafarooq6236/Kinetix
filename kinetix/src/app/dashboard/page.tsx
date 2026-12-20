@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   ArrowRight,
+  BadgeCheck,
   CheckCircle2,
   Coins,
   FolderKanban,
@@ -13,6 +14,7 @@ import {
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
 import { GateSpineShell } from "@/components/workspace/gate-spine-shell";
+import { RoleSwitcher } from "@/components/workspace/role-switcher";
 import { getCurrentSession } from "@/server/auth-service";
 import { getDashboardGateState } from "@/server/onboarding-service";
 
@@ -49,6 +51,10 @@ export default async function DashboardPage() {
   const {
     account,
     activeMarketplaceRole,
+    activeRoles,
+    clientProfileStatus,
+    freelancerProfileStatus,
+    inactiveSecondRole,
     roleStatus,
     progress,
     creditBalance,
@@ -102,23 +108,37 @@ export default async function DashboardPage() {
       progressPercent={account.isAdmin ? 100 : progressPercent}
       spineFooter={
         !account.isAdmin ? (
-          <div className="space-y-3 border-t border-[var(--color-hairline)] pt-4">
-            <p className="text-xs leading-relaxed text-[var(--color-muted)]">
-              {isClient
-                ? prdGate.allowed
-                  ? "Client setup and email confirmation are complete. ScopeScribe PRD drafting is unlocked."
-                  : "PRD drafting stays locked until Client setup and email confirmation are complete. Everything else is open."
-                : matchingGate.allowed
-                  ? "Your Freelancer profile is active and eligible for 5-axis talent matching."
-                  : "Matching stays paused until Freelancer setup, email confirmation, and availability are ready."}
-            </p>
-            <Link
-              href="/onboarding"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
-            >
-              {roleStatus === "Active" ? "Update profile setup" : "Continue setup"}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+          <div className="space-y-4 border-t border-[var(--color-hairline)] pt-4">
+            <RoleSwitcher
+              compact
+              activeRole={activeMarketplaceRole}
+              activeRoles={activeRoles}
+              clientProfileStatus={clientProfileStatus}
+              freelancerProfileStatus={freelancerProfileStatus}
+              inactiveSecondRole={inactiveSecondRole}
+            />
+            <div className="space-y-3 border-t border-[var(--color-hairline)] pt-4">
+              <p className="text-xs leading-relaxed text-[var(--color-muted)]">
+                {isClient
+                  ? prdGate.allowed
+                    ? "Client setup and email confirmation are complete. ScopeScribe PRD drafting is unlocked."
+                    : "PRD drafting stays locked until Client setup and email confirmation are complete. Everything else is open."
+                  : matchingGate.allowed
+                    ? "Your Freelancer profile is active and eligible for 5-axis talent matching."
+                    : "Matching stays paused until Freelancer setup, email confirmation, and availability are ready."}
+              </p>
+              <Link
+                href={
+                  activeMarketplaceRole
+                    ? `/onboarding?role=${activeMarketplaceRole}`
+                    : "/onboarding"
+                }
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
+              >
+                {roleStatus === "Active" ? "Update profile setup" : "Continue setup"}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         ) : null
       }
@@ -161,7 +181,16 @@ export default async function DashboardPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {freelancerProfileStatus === "Active" ? (
+              <Link
+                href="/passport"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9D4FA] bg-[var(--color-accent-soft)] px-3 py-2 text-xs font-medium text-[var(--color-accent)] transition-colors hover:bg-[#E4E0FC]"
+              >
+                <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reputation Passport</span>
+              </Link>
+            ) : null}
             {isFreelancer ? (
               <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-rail)]">
                 <Coins
@@ -174,6 +203,16 @@ export default async function DashboardPage() {
             <SignOutButton />
           </div>
         </header>
+
+        <div className="md:hidden">
+          <RoleSwitcher
+            activeRole={activeMarketplaceRole}
+            activeRoles={activeRoles}
+            clientProfileStatus={clientProfileStatus}
+            freelancerProfileStatus={freelancerProfileStatus}
+            inactiveSecondRole={inactiveSecondRole}
+          />
+        </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
           {/* Primary role action & soft-gate explanation card */}

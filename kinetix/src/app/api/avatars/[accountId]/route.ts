@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AuthServiceError, requireSession } from "@/server/auth-service";
+import { AuthServiceError, getCurrentSession } from "@/server/auth-service";
 import {
   AvatarServiceError,
   getAuthorizedAvatarStream,
@@ -19,10 +19,10 @@ export async function GET(
   context: { params: Promise<{ accountId: string }> },
 ) {
   try {
-    const active = await requireSession(request.headers);
+    const active = await getCurrentSession(request.headers);
     const { accountId } = await context.params;
     const avatar = await getAuthorizedAvatarStream(
-      active.account.id,
+      active?.account.id ?? null,
       accountId,
       { signal: request.signal },
     );

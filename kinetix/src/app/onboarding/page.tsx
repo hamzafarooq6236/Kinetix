@@ -12,25 +12,33 @@ interface OnboardingPageProps {
 export default async function OnboardingPage({
   searchParams,
 }: OnboardingPageProps) {
-  const activeSession = await getCurrentSession();
-  if (!activeSession) {
-    redirect("/signin?next=/onboarding");
-  }
-
-  if (activeSession.account.isAdmin) {
-    redirect("/admin/queue");
-  }
-
   const resolvedParams = await searchParams;
   const requestedRole =
     resolvedParams.role === "Client" || resolvedParams.role === "Freelancer"
       ? resolvedParams.role
       : undefined;
 
+  const activeSession = await getCurrentSession();
+  if (!activeSession) {
+    const nextPath = requestedRole
+      ? `/onboarding?role=${requestedRole}`
+      : "/onboarding";
+    redirect(`/signin?next=${encodeURIComponent(nextPath)}`);
+  }
+
+  if (activeSession.account.isAdmin) {
+    redirect("/admin/queue");
+  }
+
   const onboardingState = await getOnboardingState(
     activeSession.account.id,
     requestedRole,
   );
 
-  return <OnboardingWizard initialState={onboardingState} />;
+  return (
+    <OnboardingWizard
+      key={onboardingState.role}
+      initialState={onboardingState}
+    />
+  );
 }

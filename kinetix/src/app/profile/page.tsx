@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   Activity,
+  BadgeCheck,
   CheckCircle2,
   LayoutDashboard,
   ShieldCheck,
@@ -12,7 +13,9 @@ import { EmailChangeForm } from "@/components/account/email-change-form";
 import { ResendConfirmationButton } from "@/components/auth/resend-confirmation-button";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
+import { RoleSwitcher } from "@/components/workspace/role-switcher";
 import { getCurrentSession } from "@/server/auth-service";
+import { getAccountRoleState } from "@/server/passport-service";
 import {
   getPendingEmailChange,
   listActiveSessions,
@@ -27,9 +30,10 @@ export default async function ProfilePage() {
   }
 
   const { account, session } = activeSession;
-  const [sessions, pendingEmailChange] = await Promise.all([
+  const [sessions, pendingEmailChange, roleState] = await Promise.all([
     listActiveSessions(account.id, session.id),
     getPendingEmailChange(account.id),
+    getAccountRoleState(account.id),
   ]);
 
   const activeRoleLabel = account.isAdmin
@@ -117,12 +121,22 @@ export default async function ProfilePage() {
           </Link>
 
           <Link
-            href="/verify-email"
+            href="/verification"
             className="flex flex-col items-center gap-1 rounded-lg px-2.5 py-2 text-[11px] transition-colors hover:bg-white/10 hover:text-white"
           >
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Verify</span>
           </Link>
+
+          {!account.isAdmin ? (
+            <Link
+              href="/passport"
+              className="flex flex-col items-center gap-1 rounded-lg px-2.5 py-2 text-[11px] transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+              <span>Passport</span>
+            </Link>
+          ) : null}
 
           <Link
             href="/health"
@@ -286,6 +300,61 @@ export default async function ProfilePage() {
                 </dd>
               </div>
             </dl>
+          </section>
+
+          <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-hairline)] pb-4">
+              <div>
+                <h2 className="text-base font-medium text-[var(--color-rail)]">
+                  Marketplace roles
+                </h2>
+                <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+                  {account.isAdmin
+                    ? "Isolated Administrator accounts cannot activate or switch to marketplace roles."
+                    : "Switch between your Active roles or complete onboarding to activate your second role."}
+                </p>
+              </div>
+              {!account.isAdmin && roleState.freelancerProfileStatus === "Active" ? (
+                <Link
+                  href="/passport"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-accent)] hover:underline"
+                >
+                  <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  Open Reputation Passport
+                </Link>
+              ) : null}
+            </div>
+
+            {account.isAdmin ? (
+              <p className="mt-4 text-sm text-[var(--color-muted)]">
+                Admin governance accounts remain strictly isolated from Client and
+                Freelancer profiles.
+              </p>
+            ) : (
+              <div className="mt-4 space-y-4">
+                <RoleSwitcher
+                  activeRole={roleState.activeRole}
+                  activeRoles={roleState.activeRoles}
+                  clientProfileStatus={roleState.clientProfileStatus}
+                  freelancerProfileStatus={roleState.freelancerProfileStatus}
+                  inactiveSecondRole={roleState.inactiveSecondRole}
+                />
+                <dl className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-[var(--color-hairline)] pt-3.5 text-sm sm:grid-cols-2">
+                  <div className="flex items-center justify-between">
+                    <dt className="text-[var(--color-muted)]">Client profile</dt>
+                    <dd className="font-medium text-[var(--color-ink)]">
+                      {roleState.clientProfileStatus ?? "Not started"}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <dt className="text-[var(--color-muted)]">Freelancer profile</dt>
+                    <dd className="font-medium text-[var(--color-ink)]">
+                      {roleState.freelancerProfileStatus ?? "Not started"}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            )}
           </section>
 
           <ActiveSessionsPanel

@@ -7,6 +7,7 @@ import type {
   Role,
   RoleProfileStatus,
 } from "@/generated/prisma/client";
+import { AUDIT_ACTIONS, recordAuditEvent } from "@/server/audit-service";
 import {
   getCreditBalance,
   grantCreditsIdempotent,
@@ -19,6 +20,11 @@ import {
   VERIFIED_PROFILE_BONUS,
   buildCreditEventKey,
 } from "@/server/rules/credits";
+import {
+  canStartSecondRole,
+  getAvailableActiveRoles,
+  resolveInactiveSecondRole,
+} from "@/server/rules/passport";
 import {
   type AvailabilityValue,
   type ClientClassification,
@@ -126,6 +132,7 @@ export interface FreelancerProfileDto {
 export interface OnboardingStateResult {
   role: MarketplaceRole;
   profileStatus: RoleProfileStatus;
+  isSecondRoleOnboarding: boolean;
   account: {
     id: string;
     email: string;
@@ -177,6 +184,10 @@ export interface DashboardGateState {
     activeRole: Role | null;
   };
   activeMarketplaceRole: MarketplaceRole | null;
+  activeRoles: MarketplaceRole[];
+  clientProfileStatus: RoleProfileStatus | null;
+  freelancerProfileStatus: RoleProfileStatus | null;
+  inactiveSecondRole: MarketplaceRole | null;
   roleStatus: RoleProfileStatus | null;
   progress: OnboardingProgress;
   creditBalance: number;
@@ -498,9 +509,18 @@ function buildOnboardingStateFromRow(
       ? (row.clientProfile?.status ?? "Incomplete")
       : (row.freelancerProfile?.status ?? "Incomplete");
 
+  const otherRoleActive =
+    role === "Client"
+      ? row.freelancerProfile?.status === "Active"
+      : row.clientProfile?.status === "Active";
+  const isSecondRoleOnboarding =
+    profileStatus !== "Active" &&
+    (otherRoleActive || (row.activeRole !== null && row.activeRole !== role));
+
   return {
     role,
     profileStatus,
+    isSecondRoleOnboarding,
     account: {
       id: row.id,
       email: row.email,
@@ -525,6 +545,8 @@ function buildOnboardingStateFromRow(
 
 /**
  * Loads the account's live onboarding draft state and 4-step Gate Spine progress.
+ * When targeting a second marketplace role whose profile row does not yet exist, lazily creates
+ * an `Incomplete` RoleProfile row WITHOUT disturbing `Account.activeRole`.
  */
 export async function getOnboardingState(
   accountId: string,
@@ -566,8 +588,43 @@ export async function getOnboardingState(
       ? "Freelancer"
       : "Client";
 
+  if (!canStartSecondRole(account, role)) {
+    throw new OnboardingServiceError(
+      "ADMIN_NOT_ALLOWED",
+      403,
+      "This account cannot initiate marketplace onboarding.",
+    );
+  }
+
+  let hydratedAccount = account;
+  if (role === "Client" && !account.clientProfile) {
+    const createdClient = await db.clientProfile.upsert({
+      where: { accountId: account.id },
+      create: { accountId: account.id, status: "Incomplete" },
+      update: {},
+    });
+    hydratedAccount = { ...account, clientProfile: createdClient };
+  } else if (role === "Freelancer" && !account.freelancerProfile) {
+    const createdFreelancer = await db.freelancerProfile.upsert({
+      where: { accountId: account.id },
+      create: { accountId: account.id, status: "Incomplete" },
+      update: {},
+    });
+    hydratedAccount = { ...account, freelancerProfile: createdFreelancer };
+  }
+
   const creditBalance = await getCreditBalance(account.id);
-  return buildOnboardingStateFromRow(account, role, creditBalance);
+  return buildOnboardingStateFromRow(hydratedAccount, role, creditBalance);
+}
+
+/**
+ * Initiates onboarding for a participant's second marketplace role without changing `Account.activeRole`.
+ */
+export async function initiateSecondRoleOnboarding(
+  accountId: string,
+  targetRole: string,
+): Promise<OnboardingStateResult> {
+  return getOnboardingState(accountId, assertMarketplaceRole(targetRole));
 }
 
 /**
@@ -714,11 +771,30 @@ export async function completeOnboardingRole(
           },
         });
       }
-      if (!account.activeRole) {
+      if (account.activeRole !== "Client") {
         await tx.account.update({
           where: { id: accountId },
           data: { activeRole: "Client" },
         });
+      }
+
+      if (!alreadyActive) {
+        await recordAuditEvent(
+          {
+            actorId: accountId,
+            action: AUDIT_ACTIONS.ROLE_ACTIVATED,
+            targetType: "ClientProfile",
+            targetId: accountId,
+            outcome: "Success",
+            detail: {
+              role: "Client",
+              previousActiveRole: account.activeRole,
+              isSecondRole: account.freelancerProfile?.status === "Active",
+              creditsGranted: 0,
+            },
+          },
+          tx,
+        );
       }
 
       const refreshed = await tx.account.findUniqueOrThrow({
@@ -741,7 +817,7 @@ export async function completeOnboardingRole(
       };
     }
 
-    // Freelancer activation + idempotent +10 credits grant
+    // Freelancer activation + idempotent +10 credits grant (+2 when identity already Approved)
     if (!alreadyActive) {
       await tx.freelancerProfile.update({
         where: { accountId },
@@ -752,7 +828,7 @@ export async function completeOnboardingRole(
         },
       });
     }
-    if (!account.activeRole) {
+    if (account.activeRole !== "Freelancer") {
       await tx.account.update({
         where: { id: accountId },
         data: { activeRole: "Freelancer" },
@@ -784,6 +860,25 @@ export async function completeOnboardingRole(
       );
       totalCreditsGranted += verifiedBonus.amountGranted;
       finalBalance = verifiedBonus.balance;
+    }
+
+    if (!alreadyActive) {
+      await recordAuditEvent(
+        {
+          actorId: accountId,
+          action: AUDIT_ACTIONS.ROLE_ACTIVATED,
+          targetType: "FreelancerProfile",
+          targetId: accountId,
+          outcome: "Success",
+          detail: {
+            role: "Freelancer",
+            previousActiveRole: account.activeRole,
+            isSecondRole: account.clientProfile?.status === "Active",
+            creditsGranted: totalCreditsGranted,
+          },
+        },
+        tx,
+      );
     }
 
     const refreshed = await tx.account.findUniqueOrThrow({
@@ -987,6 +1082,19 @@ export async function getDashboardGateState(
     (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
   );
 
+  const activeRoles = getAvailableActiveRoles(
+    account,
+    account.clientProfile,
+    account.freelancerProfile,
+  );
+  const clientProfileStatus = account.clientProfile?.status ?? null;
+  const freelancerProfileStatus = account.freelancerProfile?.status ?? null;
+  const inactiveSecondRole = resolveInactiveSecondRole(
+    account,
+    account.clientProfile,
+    account.freelancerProfile,
+  );
+
   return {
     account: {
       id: account.id,
@@ -1004,6 +1112,10 @@ export async function getDashboardGateState(
       activeRole: account.activeRole,
     },
     activeMarketplaceRole,
+    activeRoles,
+    clientProfileStatus,
+    freelancerProfileStatus,
+    inactiveSecondRole,
     roleStatus,
     progress,
     creditBalance,

@@ -434,6 +434,15 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
           <VerifyEmailBanner email={state.account.email} />
         ) : null}
 
+        {state.isSecondRoleOnboarding && state.account.activeRole ? (
+          <div className="rounded-xl border border-[#D9D4FA] bg-[var(--color-accent-soft)] px-4 py-3 text-sm text-[var(--color-rail)]">
+            <span className="font-medium">Second-role activation:</span> your{" "}
+            <span className="font-medium">{state.account.activeRole}</span> role
+            stays active while you draft your {role} profile. Your active role
+            switches to {role} only when you activate on Step 4.
+          </div>
+        ) : null}
+
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-medium tracking-[0.12em] text-[var(--color-accent)] uppercase">
@@ -522,6 +531,14 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                 Go to dashboard
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              {role === "Freelancer" ? (
+                <Link
+                  href="/passport"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#D7D9E3] bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-rail)] hover:bg-[var(--color-canvas)]"
+                >
+                  View Reputation Passport
+                </Link>
+              ) : null}
             </div>
           </section>
         ) : null}

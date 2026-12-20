@@ -25,6 +25,7 @@ export const config = {
     "/onboarding/:path*",
     "/profile/:path*",
     "/verification/:path*",
+    "/passport",
     "/admin/:path*",
   ],
 };

@@ -210,67 +210,81 @@ export async function uploadAvatar(
 }
 
 /**
- * Authorizes an authenticated viewer and streams the target account's avatar from SeaweedFS S3.
- * Owners and Admins may view at any time; other Active users may view avatars of Active marketplace profiles.
+ * Authorizes a viewer and streams the target account's avatar from SeaweedFS S3.
+ * - Unauthenticated viewers may ONLY view avatars of Active non-admin Freelancers (public Passport holders).
+ * - Owners and Admins may view at any time; other Active users may view avatars of Active marketplace profiles.
  */
 export async function getAuthorizedAvatarStream(
   viewerAccountId: string | null | undefined,
   targetAccountId: string,
   opts?: { signal?: AbortSignal },
 ): Promise<AuthorizedAvatarStreamResult> {
-  if (!viewerAccountId) {
-    throw new AvatarServiceError(
-      "UNAUTHORIZED",
-      401,
-      "Authentication required to view avatars.",
-    );
-  }
+  const target = await db.account.findUnique({
+    where: { id: targetAccountId },
+    select: {
+      id: true,
+      status: true,
+      isAdmin: true,
+      avatarStorageKey: true,
+      clientProfile: { select: { status: true } },
+      freelancerProfile: { select: { status: true } },
+    },
+  });
 
-  const [viewer, target] = await Promise.all([
-    db.account.findUnique({
+  const isTargetPublicFreelancer = Boolean(
+    target &&
+      target.status === "Active" &&
+      !target.isAdmin &&
+      target.freelancerProfile?.status === "Active",
+  );
+
+  if (!viewerAccountId) {
+    if (!isTargetPublicFreelancer) {
+      throw new AvatarServiceError(
+        "UNAUTHORIZED",
+        401,
+        "Authentication required to view avatars.",
+      );
+    }
+    if (!target?.avatarStorageKey) {
+      throw new AvatarServiceError("NOT_FOUND", 404, "Avatar not found.");
+    }
+  } else {
+    const viewer = await db.account.findUnique({
       where: { id: viewerAccountId },
       select: { id: true, status: true, isAdmin: true },
-    }),
-    db.account.findUnique({
-      where: { id: targetAccountId },
-      select: {
-        id: true,
-        status: true,
-        isAdmin: true,
-        avatarStorageKey: true,
-        clientProfile: { select: { status: true } },
-        freelancerProfile: { select: { status: true } },
-      },
-    }),
-  ]);
+    });
 
-  if (!viewer || viewer.status !== "Active") {
-    throw new AvatarServiceError(
-      "UNAUTHORIZED",
-      401,
-      "An active authenticated session is required.",
-    );
+    if (!viewer || viewer.status !== "Active") {
+      throw new AvatarServiceError(
+        "UNAUTHORIZED",
+        401,
+        "An active authenticated session is required.",
+      );
+    }
+
+    if (!target || !target.avatarStorageKey) {
+      throw new AvatarServiceError("NOT_FOUND", 404, "Avatar not found.");
+    }
+
+    const isOwner = viewer.id === target.id;
+    const isAdmin = viewer.isAdmin;
+    const isTargetActiveParticipant =
+      target.status === "Active" &&
+      !target.isAdmin &&
+      (target.clientProfile?.status === "Active" ||
+        target.freelancerProfile?.status === "Active");
+
+    if (!isOwner && !isAdmin && !isTargetActiveParticipant) {
+      throw new AvatarServiceError(
+        "FORBIDDEN",
+        403,
+        "You are not authorized to view this avatar.",
+      );
+    }
   }
 
-  if (!target || !target.avatarStorageKey) {
-    throw new AvatarServiceError("NOT_FOUND", 404, "Avatar not found.");
-  }
-
-  const isOwner = viewer.id === target.id;
-  const isAdmin = viewer.isAdmin;
-  const isTargetActiveParticipant =
-    target.status === "Active" &&
-    !target.isAdmin &&
-    (target.clientProfile?.status === "Active" ||
-      target.freelancerProfile?.status === "Active");
-
-  if (!isOwner && !isAdmin && !isTargetActiveParticipant) {
-    throw new AvatarServiceError(
-      "FORBIDDEN",
-      403,
-      "You are not authorized to view this avatar.",
-    );
-  }
+  const avatarStorageKey = target!.avatarStorageKey!;
 
   const s3 = getS3Client();
   const bucket = getEnv().S3_BUCKET_AVATARS;
@@ -280,7 +294,7 @@ export async function getAuthorizedAvatarStream(
     obj = await s3.send(
       new GetObjectCommand({
         Bucket: bucket,
-        Key: target.avatarStorageKey,
+        Key: avatarStorageKey,
       }),
       opts?.signal ? { abortSignal: opts.signal } : undefined,
     );
@@ -301,7 +315,7 @@ export async function getAuthorizedAvatarStream(
 
   return {
     stream: obj.Body.transformToWebStream(),
-    mimeType: mimeFromStorageKey(target.avatarStorageKey),
+    mimeType: mimeFromStorageKey(avatarStorageKey),
     contentLength:
       typeof obj.ContentLength === "number" ? obj.ContentLength : null,
   };

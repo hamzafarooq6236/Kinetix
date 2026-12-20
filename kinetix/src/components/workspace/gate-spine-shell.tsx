@@ -45,7 +45,7 @@ const NAV_ITEMS: readonly {
 }[] = [
   { key: "home", href: "/dashboard", label: "Home", Icon: LayoutDashboard },
   { key: "onboarding", href: "/onboarding", label: "Setup", Icon: ClipboardCheck },
-  { key: "verify", href: "/verify-email", label: "Verify", Icon: ShieldCheck },
+  { key: "verify", href: "/verification", label: "Verify", Icon: ShieldCheck },
   { key: "health", href: "/health", label: "Health", Icon: Activity },
 ];
 

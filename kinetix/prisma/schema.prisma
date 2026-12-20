@@ -7,9 +7,160 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  Client
+  Freelancer
+  Admin
+}
+
+enum AccountStatus {
+  Active
+  Suspended
+}
+
+enum IdentityStatus {
+  None
+  Pending
+  Approved
+  Rejected
+}
+
+enum PurposeTokenKind {
+  ConfirmEmail
+  ResetPassword
+  ChangeEmail
+}
+
+enum RoleProfileStatus {
+  Incomplete
+  Active
+}
+
 model SystemCheck {
   id        String   @id @default(cuid())
   key       String   @unique
   value     String
   createdAt DateTime @default(now())
+}
+
+// Unified Kinetix Account mapped to Better Auth `user`
+model Account {
+  id               String         @id @default(cuid())
+  email            String         @unique
+  emailVerified    Boolean        @default(false)
+  emailConfirmedAt DateTime?
+  displayName      String
+  avatarUrl        String?
+  timezone         String         @default("Asia/Karachi")
+  status           AccountStatus  @default(Active)
+  identityStatus   IdentityStatus @default(None)
+  isAdmin          Boolean        @default(false)
+  activeRole       Role?
+  passwordSetAt    DateTime       @default(now())
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  // Relation names `credentials` and `sessions` match Better Auth Prisma adapter join expectations.
+  credentials       Credential[]
+  sessions          Session[]
+  purposeTokens     PurposeToken[]
+  clientProfile     ClientProfile?
+  freelancerProfile FreelancerProfile?
+}
+
+// Mapped to Better Auth `account` (`userId` -> `accountId`, `accountId` -> `providerAccountId`)
+model Credential {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerAccountId     String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
+  @@index([providerId, providerAccountId])
+}
+
+// Mapped to Better Auth `session` (`userId` -> `accountId`)
+model Session {
+  id        String   @id @default(cuid())
+  accountId String
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
+}
+
+// Mapped to Better Auth `verification`
+model AuthToken {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+// Kinetix-owned single-use SHA-256 hashed account action tokens (Q4)
+model PurposeToken {
+  id        String           @id @default(cuid())
+  tokenHash String           @unique
+  accountId String
+  purpose   PurposeTokenKind
+  newEmail  String?
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, purpose, createdAt])
+}
+
+// Role profiles (Q7 — clean seam for onboarding & second-role activation)
+model ClientProfile {
+  accountId   String            @id
+  status      RoleProfileStatus @default(Incomplete)
+  activatedAt DateTime?
+  companyName String?
+  industry    String?
+  bio         String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+}
+
+model FreelancerProfile {
+  accountId       String            @id
+  status          RoleProfileStatus @default(Incomplete)
+  activatedAt     DateTime?
+  headline        String?
+  bio             String?
+  primaryCategory String?
+  skills          String[]          @default([])
+  hourlyRatePaisa Int?
+  minBudgetPaisa  Int?
+  available       Boolean           @default(true)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
 }

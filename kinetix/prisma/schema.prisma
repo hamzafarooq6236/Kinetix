@@ -36,6 +36,12 @@ enum RoleProfileStatus {
   Active
 }
 
+enum Availability {
+  Available
+  Limited
+  Unavailable
+}
+
 model SystemCheck {
   id        String   @id @default(cuid())
   key       String   @unique
@@ -51,6 +57,7 @@ model Account {
   emailConfirmedAt DateTime?
   displayName      String
   avatarUrl        String?
+  avatarStorageKey String?
   timezone         String         @default("Asia/Karachi")
   status           AccountStatus  @default(Active)
   identityStatus   IdentityStatus @default(None)
@@ -66,6 +73,7 @@ model Account {
   purposeTokens     PurposeToken[]
   clientProfile     ClientProfile?
   freelancerProfile FreelancerProfile?
+  creditEvents      CreditEvent[]
 }
 
 // Mapped to Better Auth `account` (`userId` -> `accountId`, `accountId` -> `providerAccountId`)
@@ -136,31 +144,48 @@ model PurposeToken {
 
 // Role profiles (Q7 — clean seam for onboarding & second-role activation)
 model ClientProfile {
-  accountId   String            @id
-  status      RoleProfileStatus @default(Incomplete)
-  activatedAt DateTime?
-  companyName String?
-  industry    String?
-  bio         String?
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
+  accountId        String            @id
+  status           RoleProfileStatus @default(Incomplete)
+  activatedAt      DateTime?
+  classification   String            @default("Individual")
+  organizationName String?
+  contactName      String?
+  contactPhone     String?
+  organizationBio  String?
+  onboardingStep   Int               @default(1)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
 }
 
 model FreelancerProfile {
-  accountId       String            @id
-  status          RoleProfileStatus @default(Incomplete)
-  activatedAt     DateTime?
-  headline        String?
-  bio             String?
-  primaryCategory String?
-  skills          String[]          @default([])
-  hourlyRatePaisa Int?
-  minBudgetPaisa  Int?
-  available       Boolean           @default(true)
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
+  accountId      String            @id
+  status         RoleProfileStatus @default(Incomplete)
+  activatedAt    DateTime?
+  headline       String            @default("")
+  description    String            @default("")
+  skills         String[]          @default([])
+  categories     String[]          @default([])
+  availability   Availability      @default(Available)
+  minBudget      Decimal?          @db.Decimal(14, 2)
+  portfolioUrl   String?
+  onboardingStep Int               @default(1)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+}
+
+model CreditEvent {
+  id        String   @id @default(cuid())
+  accountId String
+  kind      String
+  amount    Int
+  eventKey  String   @unique
+  createdAt DateTime @default(now())
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
 }

@@ -1,17 +1,39 @@
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
-  Activity,
+  ArrowRight,
   CheckCircle2,
+  Coins,
   FolderKanban,
-  LayoutDashboard,
-  ShieldCheck,
+  Lock,
+  Sparkles,
 } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
+import { GateSpineShell } from "@/components/workspace/gate-spine-shell";
 import { getCurrentSession } from "@/server/auth-service";
+import { getDashboardGateState } from "@/server/onboarding-service";
 
 export const dynamic = "force-dynamic";
+
+function initialsFromName(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "KX";
+  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
+  return `${parts[0]![0] ?? ""}${parts[parts.length - 1]![0] ?? ""}`.toUpperCase();
+}
+
+function formatActivityDate(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-PK", {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
 
 export default async function DashboardPage() {
   const activeSession = await getCurrentSession();
@@ -19,263 +41,363 @@ export default async function DashboardPage() {
     redirect("/signin");
   }
 
-  const { account } = activeSession;
+  const gateState = await getDashboardGateState(activeSession.account.id);
+  const {
+    account,
+    activeMarketplaceRole,
+    roleStatus,
+    progress,
+    creditBalance,
+    prdGate,
+    matchingGate,
+    lockedReasons,
+    activity,
+  } = gateState;
+
   const activeRoleLabel = account.isAdmin
     ? "Admin"
-    : (account.activeRole ?? "Unassigned");
-  const activeProfileStatus =
-    account.activeRole === "Client"
-      ? account.clientProfileStatus
-      : account.activeRole === "Freelancer"
-        ? account.freelancerProfileStatus
-        : null;
+    : (activeMarketplaceRole ?? "Member");
 
-  const setupSteps = [
-    {
-      label: "Account registered",
-      detail: `${activeRoleLabel} workspace created`,
-      done: true,
-    },
-    {
-      label: "Email confirmation",
-      detail: account.emailVerified ? "Verified" : "Action required",
-      done: account.emailVerified,
-    },
-    {
-      label: "Role profile details",
-      detail:
-        activeProfileStatus === "Active"
-          ? "Active"
-          : "Pending setup",
-      done: activeProfileStatus === "Active",
-    },
-    {
-      label: "Identity verification",
-      detail:
-        account.identityStatus === "Approved"
-          ? "Approved"
-          : "Optional during setup",
-      done: account.identityStatus === "Approved",
-    },
-  ];
+  const progressPercent = Math.round(
+    (progress.completedSteps / progress.totalSteps) * 100,
+  );
+  const firstOpenIndex = progress.steps.findIndex((step) => !step.done);
+  const currentStepIndex =
+    firstOpenIndex === -1 ? progress.steps.length - 1 : firstOpenIndex;
 
-  const completedSteps = setupSteps.filter((step) => step.done).length;
-  const progressPercent = Math.round((completedSteps / setupSteps.length) * 100);
+  const isClient = activeMarketplaceRole === "Client";
+  const isFreelancer = activeMarketplaceRole === "Freelancer";
+
+  const spineChip = account.isAdmin
+    ? { label: "Admin access", tone: "accent" as const }
+    : isClient
+      ? prdGate.allowed
+        ? { label: "Ready to scope", tone: "ok" as const }
+        : { label: "Drafting locked", tone: "warn" as const }
+      : matchingGate.allowed
+        ? { label: "Matching active", tone: "ok" as const }
+        : { label: "Matching locked", tone: "warn" as const };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink)] md:flex-row">
-      {/* Left navigation rail (bottom bar on narrow screens) */}
-      <aside
-        aria-label="Primary navigation"
-        className="order-last flex shrink-0 items-center justify-around bg-[var(--color-rail)] px-3 py-2.5 text-[var(--color-rail-muted)] md:order-first md:w-[76px] md:flex-col md:justify-between md:px-2 md:py-5"
-      >
-        <div className="flex items-center gap-4 md:flex-col md:gap-5">
-          <Link
-            href="/"
-            aria-label="Kinetix home"
-            className="hidden h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-xs font-medium tracking-widest text-white md:flex"
-          >
-            KX
-          </Link>
+    <GateSpineShell
+      activeNav="home"
+      spineEyebrow={`${activeRoleLabel} · ${account.displayName}`}
+      spineTitle={
+        account.isAdmin
+          ? "Admin workspace"
+          : `Setup ${progress.completedSteps}/${progress.totalSteps}`
+      }
+      spineChip={spineChip}
+      steps={progress.steps.map((step) => ({
+        id: step.id,
+        label: `${step.stepNumber}. ${step.label}`,
+        detail: step.detail,
+        done: step.done,
+      }))}
+      currentStepIndex={currentStepIndex}
+      progressPercent={account.isAdmin ? 100 : progressPercent}
+      spineFooter={
+        !account.isAdmin ? (
+          <div className="space-y-3 border-t border-[var(--color-hairline)] pt-4">
+            <p className="text-xs leading-relaxed text-[var(--color-muted)]">
+              {isClient
+                ? prdGate.allowed
+                  ? "Client setup and email confirmation are complete. ScopeScribe PRD drafting is unlocked."
+                  : "PRD drafting stays locked until Client setup and email confirmation are complete. Everything else is open."
+                : matchingGate.allowed
+                  ? "Your Freelancer profile is active and eligible for 5-axis talent matching."
+                  : "Matching stays paused until Freelancer setup, email confirmation, and availability are ready."}
+            </p>
+            <Link
+              href="/onboarding"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
+            >
+              {roleStatus === "Active" ? "Update profile setup" : "Continue setup"}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        ) : null
+      }
+    >
+      <div className="space-y-6">
+        {!account.emailVerified ? (
+          <VerifyEmailBanner email={account.email} />
+        ) : (
+          <section className="flex items-center gap-3 rounded-xl border border-[#b9decb] bg-[var(--color-ok-surface)] px-4 py-3 text-sm text-[var(--color-ok)]">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              Email confirmed ({account.email}). Verification requirement is satisfied.
+            </span>
+          </section>
+        )}
 
-          <Link
-            href="/dashboard"
-            aria-current="page"
-            className="flex flex-col items-center gap-1 rounded-lg bg-white/14 px-2.5 py-2 text-[11px] font-medium text-white"
-          >
-            <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-            <span>Home</span>
-          </Link>
-
-          <Link
-            href="/verify-email"
-            className="flex flex-col items-center gap-1 rounded-lg px-2.5 py-2 text-[11px] transition-colors hover:bg-white/10 hover:text-white"
-          >
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            <span>Verify</span>
-          </Link>
-
-          <Link
-            href="/health"
-            className="flex flex-col items-center gap-1 rounded-lg px-2.5 py-2 text-[11px] transition-colors hover:bg-white/10 hover:text-white"
-          >
-            <Activity className="h-4 w-4" aria-hidden="true" />
-            <span>Health</span>
-          </Link>
-        </div>
-
-        <div className="hidden md:block">
-          <SignOutButton compact />
-        </div>
-      </aside>
-
-      {/* Setup readiness column */}
-      <aside
-        aria-label="Account setup progress"
-        className="w-full shrink-0 border-b border-[var(--color-hairline)] bg-[var(--color-surface)] p-5 md:w-[268px] md:border-r md:border-b-0 md:p-6"
-      >
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-sm font-medium text-[var(--color-rail)]">
-            Setup {completedSteps}/{setupSteps.length}
-          </h2>
-          <span className="text-xs text-[var(--color-muted)]">
-            {activeRoleLabel}
-          </span>
-        </div>
-
-        {/* Mobile horizontal progress meter */}
-        <div
-          aria-hidden="true"
-          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-track)] md:hidden"
-        >
-          <div
-            className="h-full rounded-full"
-            style={{
-              width: `${progressPercent}%`,
-              backgroundImage:
-                "linear-gradient(90deg, #7fd8d0 0%, #c9b8f0 55%, #5b4fd6 100%)",
-            }}
-          />
-        </div>
-
-        {/* Desktop vertical step list with continuous progress line */}
-        <ol className="relative mt-5 hidden space-y-3 md:block">
-          <span
-            aria-hidden="true"
-            className="absolute top-3 bottom-3 left-[7px] w-[3px] rounded-full bg-[var(--color-track)]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute top-3 left-[7px] w-[3px] rounded-full"
-            style={{
-              height: `calc(${progressPercent}% - 12px)`,
-              backgroundImage:
-                "linear-gradient(180deg, #7fd8d0 0%, #c9b8f0 55%, #5b4fd6 100%)",
-            }}
-          />
-          {setupSteps.map((step, index) => {
-            const isCurrent =
-              !step.done &&
-              setupSteps.slice(0, index).every((prev) => prev.done);
-            return (
-              <li
-                key={step.label}
-                className={`relative flex items-start gap-3 rounded-lg py-2 pr-2.5 pl-6 ${
-                  isCurrent ? "bg-[var(--color-accent-soft)]" : ""
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-3 left-[2px] h-3.5 w-3.5 rounded-full border-2 ${
-                    step.done
-                      ? "border-[var(--color-accent)] bg-[var(--color-accent)]"
-                      : "border-[#d7d9e3] bg-white"
-                  }`}
-                />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-[var(--color-ink)]">
-                    {step.label}
-                  </p>
-                  <p className="text-xs text-[var(--color-muted)]">
-                    {step.detail}
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </aside>
-
-      {/* Main work area */}
-      <main className="flex-1 px-5 py-6 sm:px-8 sm:py-8">
-        <div className="mx-auto max-w-4xl space-y-6">
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline)] pb-5">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline)] pb-5">
+          <div className="flex items-center gap-3.5">
+            {account.avatarUrl ? (
+              <Image
+                src={account.avatarUrl}
+                alt={`${account.displayName} avatar`}
+                width={44}
+                height={44}
+                unoptimized
+                className="h-11 w-11 rounded-full border border-[var(--color-hairline)] object-cover"
+              />
+            ) : (
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-sm font-medium text-[var(--color-accent)]">
+                {initialsFromName(account.displayName)}
+              </div>
+            )}
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] text-[var(--color-accent)] uppercase">
-                {activeRoleLabel} Workspace
+              <p className="text-xs font-medium tracking-[0.12em] text-[var(--color-accent)] uppercase">
+                {activeRoleLabel} workspace
               </p>
-              <h1 className="mt-1 text-2xl font-medium tracking-tight text-[var(--color-rail)]">
+              <h1 className="mt-0.5 text-2xl font-medium tracking-tight text-[var(--color-rail)]">
                 Welcome, {account.displayName}
               </h1>
             </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {isFreelancer ? (
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-rail)]">
+                <Coins
+                  className="h-3.5 w-3.5 text-[var(--color-accent)]"
+                  aria-hidden="true"
+                />
+                <span>{creditBalance} / 20 credits</span>
+              </div>
+            ) : null}
             <SignOutButton />
-          </header>
+          </div>
+        </header>
 
-          {!account.emailVerified ? (
-            <VerifyEmailBanner email={account.email} />
-          ) : (
-            <section className="flex items-center gap-3 rounded-xl border border-[#b9decb] bg-[var(--color-ok-surface)] px-4 py-3.5 text-sm text-[var(--color-ok)]">
-              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                Email confirmed ({account.email}). Your account is ready for
-                profile activation and marketplace workflows.
-              </span>
-            </section>
-          )}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
+          {/* Primary role action & soft-gate explanation card */}
+          <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
+            {isClient ? (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <FolderKanban
+                      className="h-4 w-4 text-[var(--color-accent)]"
+                      aria-hidden="true"
+                    />
+                    <h2 className="text-base font-medium text-[var(--color-rail)]">
+                      Projects
+                    </h2>
+                  </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
-              <h2 className="text-base font-medium text-[var(--color-rail)]">
-                Account status
-              </h2>
-              <dl className="mt-4 space-y-3 text-sm">
-                <div className="flex items-center justify-between border-b border-[var(--color-hairline)] pb-2.5">
-                  <dt className="text-[var(--color-muted)]">Email</dt>
-                  <dd className="font-medium text-[var(--color-ink)]">
-                    {account.email}
-                  </dd>
+                  {prdGate.allowed ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white">
+                      <Sparkles className="h-4 w-4" aria-hidden="true" />
+                      Draft PRD unlocked
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      title={prdGate.message}
+                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg bg-[var(--color-accent)]/55 px-3.5 py-2 text-sm font-medium text-white"
+                    >
+                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                      Draft PRD
+                    </button>
+                  )}
                 </div>
-                <div className="flex items-center justify-between border-b border-[var(--color-hairline)] pb-2.5">
-                  <dt className="text-[var(--color-muted)]">Email status</dt>
-                  <dd
-                    className={`font-medium ${
-                      account.emailVerified
-                        ? "text-[var(--color-ok)]"
-                        : "text-[var(--color-warn)]"
+
+                <div className="mt-4 rounded-xl border border-dashed border-[#D7D9E3] bg-[var(--color-canvas)]/60 p-5">
+                  {prdGate.allowed ? (
+                    <div className="space-y-2">
+                      <p className="text-sm font-medium text-[var(--color-ok)]">
+                        All Client setup gates satisfied ({progress.completedSteps}/{progress.totalSteps})
+                      </p>
+                      <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                        Your email is verified and your Client profile is active.
+                        ScopeScribe PRD authoring and publication checks are unlocked
+                        for your account.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <p className="text-sm font-medium text-[var(--color-rail)]">
+                        Draft PRD is currently locked
+                      </p>
+                      <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                        Complete the remaining gate requirement
+                        {lockedReasons.length > 1 ? "s" : ""} below to unlock
+                        project scoping and publication:
+                      </p>
+                      <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--color-ink)]">
+                        {lockedReasons.map((reason) => (
+                          <li key={reason.code}>{reason.message}</li>
+                        ))}
+                      </ul>
+                      <div className="flex flex-wrap gap-2.5 pt-2">
+                        <Link
+                          href="/onboarding"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                        >
+                          Continue setup
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                        {!account.emailVerified ? (
+                          <Link
+                            href="/verify-email"
+                            className="inline-flex items-center rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
+                          >
+                            Confirmation help
+                          </Link>
+                        ) : null}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : isFreelancer ? (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <Sparkles
+                      className="h-4 w-4 text-[var(--color-accent)]"
+                      aria-hidden="true"
+                    />
+                    <h2 className="text-base font-medium text-[var(--color-rail)]">
+                      Talent matching eligibility
+                    </h2>
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      matchingGate.allowed
+                        ? "bg-[var(--color-ok-surface)] text-[var(--color-ok)]"
+                        : "bg-[var(--color-warn-surface)] text-[var(--color-warn)]"
                     }`}
                   >
-                    {account.emailVerified ? "Confirmed" : "Unconfirmed"}
-                  </dd>
+                    {matchingGate.allowed ? "Eligible" : "Locked"}
+                  </span>
                 </div>
-                <div className="flex items-center justify-between border-b border-[var(--color-hairline)] pb-2.5">
-                  <dt className="text-[var(--color-muted)]">Active role</dt>
-                  <dd className="font-medium text-[var(--color-ink)]">
-                    {activeRoleLabel}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between">
-                  <dt className="text-[var(--color-muted)]">Profile setup</dt>
-                  <dd className="font-medium text-[var(--color-ink)]">
-                    {activeProfileStatus ?? "Not applicable"}
-                  </dd>
-                </div>
-              </dl>
-            </section>
 
-            <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
-              <div className="flex items-center gap-2 text-[var(--color-rail)]">
-                <FolderKanban className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
-                <h2 className="text-base font-medium">Next gate</h2>
+                <div className="mt-4 rounded-xl border border-dashed border-[#D7D9E3] bg-[var(--color-canvas)]/60 p-5">
+                  {matchingGate.allowed ? (
+                    <div className="space-y-2">
+                      <p className="text-sm font-medium text-[var(--color-ok)]">
+                        Active Freelancer profile · {creditBalance} / 20 credits
+                      </p>
+                      <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                        Your skills, categories, PKR minimum budget, and availability
+                        are active. You are eligible to appear in transparent 5-axis
+                        talent matching runs.
+                      </p>
+                      <div className="pt-2">
+                        <Link
+                          href="/onboarding"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
+                        >
+                          Update skills or availability
+                        </Link>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <p className="text-sm font-medium text-[var(--color-rail)]">
+                        Matching eligibility is currently locked
+                      </p>
+                      <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                        Finish the remaining requirement
+                        {lockedReasons.length > 1 ? "s" : ""} to appear in talent
+                        matching{roleStatus !== "Active" ? " and claim your +10 starting credits" : ""}:
+                      </p>
+                      <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--color-ink)]">
+                        {lockedReasons.map((reason) => (
+                          <li key={reason.code}>{reason.message}</li>
+                        ))}
+                      </ul>
+                      <div className="flex flex-wrap gap-2.5 pt-2">
+                        <Link
+                          href="/onboarding"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                        >
+                          {roleStatus === "Active" ? "Update availability" : "Continue setup"}
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="space-y-2">
+                <h2 className="text-base font-medium text-[var(--color-rail)]">
+                  Admin governance account
+                </h2>
+                <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                  Private Admin accounts do not hold Client or Freelancer marketplace
+                  roles and cannot draft PRDs or appear in talent matching.
+                </p>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
-                {!account.emailVerified
-                  ? "Confirm your email address first so Kinetix can unlock project publication, talent matching eligibility, and account recovery."
-                  : activeProfileStatus !== "Active"
-                    ? "Your email is confirmed. Complete your role profile setup next to activate full marketplace access."
-                    : "Your email and role profile are active and ready for projects and matching."}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  href="/verify-email"
-                  className="inline-flex items-center rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
+            )}
+          </section>
+
+          {/* Account summary & recent activity card */}
+          <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
+            <h2 className="text-base font-medium text-[var(--color-rail)]">
+              Account & activity
+            </h2>
+            <dl className="mt-3 divide-y divide-[var(--color-hairline)] text-sm">
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-[var(--color-muted)]">Email</dt>
+                <dd
+                  className={`font-medium ${
+                    account.emailVerified
+                      ? "text-[var(--color-ok)]"
+                      : "text-[var(--color-warn)]"
+                  }`}
                 >
-                  Email confirmation status
-                </Link>
+                  {account.emailVerified ? "Confirmed" : "Unconfirmed"}
+                </dd>
               </div>
-            </section>
-          </div>
+              <div className="flex items-center justify-between py-2">
+                <dt className="text-[var(--color-muted)]">Profile status</dt>
+                <dd
+                  className={`font-medium ${
+                    roleStatus === "Active"
+                      ? "text-[var(--color-ok)]"
+                      : "text-[var(--color-ink)]"
+                  }`}
+                >
+                  {roleStatus ?? "Admin"}
+                </dd>
+              </div>
+              {isFreelancer ? (
+                <div className="flex items-center justify-between py-2">
+                  <dt className="text-[var(--color-muted)]">Credits</dt>
+                  <dd className="font-medium text-[var(--color-rail)]">
+                    {creditBalance} / 20
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+
+            <div className="mt-4 border-t border-[var(--color-hairline)] pt-4">
+              <p className="text-xs font-medium text-[var(--color-muted)] uppercase">
+                Recent milestones
+              </p>
+              <ul className="mt-2.5 divide-y divide-[var(--color-hairline)]">
+                {activity.map((item) => (
+                  <li key={item.id} className="py-2 first:pt-0 last:pb-0">
+                    <p className="text-sm font-medium text-[var(--color-ink)]">
+                      {item.title}
+                    </p>
+                    <p className="text-xs text-[var(--color-muted)]">
+                      {item.detail} · {formatActivityDate(item.timestamp)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
         </div>
-      </main>
-    </div>
+      </div>
+    </GateSpineShell>
   );
 }

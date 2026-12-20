@@ -11,6 +11,9 @@ interface SignInFormProps {
 interface SignInResponse {
   account?: {
     isAdmin: boolean;
+    activeRole?: "Client" | "Freelancer" | "Admin" | null;
+    clientProfileStatus?: "Incomplete" | "Active" | null;
+    freelancerProfileStatus?: "Incomplete" | "Active" | null;
   };
   error?: {
     code?: string;
@@ -46,9 +49,17 @@ export function SignInForm({ nextPath }: SignInFormProps) {
         return;
       }
 
+      const activeProfileIncomplete =
+        (payload.account?.activeRole === "Client" &&
+          payload.account.clientProfileStatus !== "Active") ||
+        (payload.account?.activeRole === "Freelancer" &&
+          payload.account.freelancerProfileStatus !== "Active");
+
       const defaultDest = payload.account?.isAdmin
         ? "/admin/queue"
-        : "/dashboard";
+        : activeProfileIncomplete
+          ? "/onboarding"
+          : "/dashboard";
       const safeNext =
         nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")
           ? nextPath

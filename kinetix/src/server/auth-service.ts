@@ -48,6 +48,7 @@ export type AuthServiceErrorCode =
   | "RATE_LIMITED"
   | "ACCOUNT_NOT_FOUND"
   | "UNAUTHORIZED"
+  | "ADMIN_REQUIRED"
   | "INTERNAL_ERROR";
 
 export class AuthServiceError extends Error {

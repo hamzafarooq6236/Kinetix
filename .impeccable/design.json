@@ -1,410 +1,445 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-25T21:02:24.407996+00:00",
-  "title": "Design System: Kinetix Phase 3 mockups",
+  "generatedAt": "2026-12-20T19:31:49.176318+00:00",
+  "title": "Design System: Kinetix",
   "extensions": {
     "colorMeta": {
-      "canvas": {
+      "background": {
         "role": "neutral",
-        "displayName": "Cool Canvas",
+        "displayName": "Off-white Ground",
+        "canonical": "oklch(97.56% 0.0026 106.4)",
         "tonalRamp": [
-          "oklch(15.00% 0.00344 174.48)",
-          "oklch(26.43% 0.00344 174.48)",
-          "oklch(37.86% 0.00344 174.48)",
-          "oklch(49.29% 0.00344 174.48)",
-          "oklch(60.71% 0.00344 174.48)",
-          "oklch(72.14% 0.00344 174.48)",
-          "oklch(83.57% 0.00344 174.48)",
-          "oklch(95.00% 0.00344 174.48)"
+          "oklch(15.00% 0.0009 106.4)",
+          "oklch(26.43% 0.0014 106.4)",
+          "oklch(37.86% 0.0019 106.4)",
+          "oklch(49.29% 0.0024 106.4)",
+          "oklch(60.71% 0.0024 106.4)",
+          "oklch(72.14% 0.0019 106.4)",
+          "oklch(83.57% 0.0014 106.4)",
+          "oklch(95.00% 0.0009 106.4)"
         ]
       },
-      "surface": {
+      "background-dark": {
         "role": "neutral",
-        "displayName": "White Surface",
+        "displayName": "Off-white Ground (dark)",
+        "canonical": "oklch(15.93% 0.0111 268.0)",
         "tonalRamp": [
-          "oklch(15.00% 0.00000 0.00)",
-          "oklch(26.43% 0.00000 0.00)",
-          "oklch(37.86% 0.00000 0.00)",
-          "oklch(49.29% 0.00000 0.00)",
-          "oklch(60.71% 0.00000 0.00)",
-          "oklch(72.14% 0.00000 0.00)",
-          "oklch(83.57% 0.00000 0.00)",
-          "oklch(95.00% 0.00000 0.00)"
+          "oklch(15.00% 0.0037 268.0)",
+          "oklch(26.43% 0.0058 268.0)",
+          "oklch(37.86% 0.0080 268.0)",
+          "oklch(49.29% 0.0101 268.0)",
+          "oklch(60.71% 0.0101 268.0)",
+          "oklch(72.14% 0.0080 268.0)",
+          "oklch(83.57% 0.0058 268.0)",
+          "oklch(95.00% 0.0037 268.0)"
         ]
       },
-      "sidebar": {
+      "foreground": {
         "role": "neutral",
-        "displayName": "Quiet Sage Rail",
+        "displayName": "Ink",
+        "canonical": "oklch(15.93% 0.0111 268.0)",
         "tonalRamp": [
-          "oklch(15.00% 0.00593 170.45)",
-          "oklch(26.43% 0.00593 170.45)",
-          "oklch(37.86% 0.00593 170.45)",
-          "oklch(49.29% 0.00593 170.45)",
-          "oklch(60.71% 0.00593 170.45)",
-          "oklch(72.14% 0.00593 170.45)",
-          "oklch(83.57% 0.00593 170.45)",
-          "oklch(95.00% 0.00593 170.45)"
+          "oklch(15.00% 0.0037 268.0)",
+          "oklch(26.43% 0.0058 268.0)",
+          "oklch(37.86% 0.0080 268.0)",
+          "oklch(49.29% 0.0101 268.0)",
+          "oklch(60.71% 0.0101 268.0)",
+          "oklch(72.14% 0.0080 268.0)",
+          "oklch(83.57% 0.0058 268.0)",
+          "oklch(95.00% 0.0037 268.0)"
         ]
       },
-      "ink": {
+      "foreground-dark": {
         "role": "neutral",
-        "displayName": "Deep Ink",
+        "displayName": "Ink (dark)",
+        "canonical": "oklch(96.03% 0.0040 106.5)",
         "tonalRamp": [
-          "oklch(15.00% 0.03177 208.78)",
-          "oklch(26.43% 0.03177 208.78)",
-          "oklch(37.86% 0.03177 208.78)",
-          "oklch(49.29% 0.03177 208.78)",
-          "oklch(60.71% 0.03177 208.78)",
-          "oklch(72.14% 0.03177 208.78)",
-          "oklch(83.57% 0.03177 208.78)",
-          "oklch(95.00% 0.03177 208.78)"
+          "oklch(15.00% 0.0013 106.5)",
+          "oklch(26.43% 0.0021 106.5)",
+          "oklch(37.86% 0.0028 106.5)",
+          "oklch(49.29% 0.0036 106.5)",
+          "oklch(60.71% 0.0036 106.5)",
+          "oklch(72.14% 0.0028 106.5)",
+          "oklch(83.57% 0.0021 106.5)",
+          "oklch(95.00% 0.0013 106.5)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "oklch(100.00% 0.0000 89.9)",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.9)",
+          "oklch(26.43% 0.0000 89.9)",
+          "oklch(37.86% 0.0000 89.9)",
+          "oklch(49.29% 0.0000 89.9)",
+          "oklch(60.71% 0.0000 89.9)",
+          "oklch(72.14% 0.0000 89.9)",
+          "oklch(83.57% 0.0000 89.9)",
+          "oklch(95.00% 0.0000 89.9)"
+        ]
+      },
+      "card-dark": {
+        "role": "neutral",
+        "displayName": "Card White (dark)",
+        "canonical": "oklch(19.59% 0.0149 266.8)",
+        "tonalRamp": [
+          "oklch(15.00% 0.0050 266.8)",
+          "oklch(26.43% 0.0078 266.8)",
+          "oklch(37.86% 0.0107 266.8)",
+          "oklch(49.29% 0.0135 266.8)",
+          "oklch(60.71% 0.0135 266.8)",
+          "oklch(72.14% 0.0107 266.8)",
+          "oklch(83.57% 0.0078 266.8)",
+          "oklch(95.00% 0.0050 266.8)"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted Ink",
+        "displayName": "Quiet Fill",
+        "canonical": "oklch(95.13% 0.0040 106.5)",
         "tonalRamp": [
-          "oklch(15.00% 0.02423 200.14)",
-          "oklch(26.43% 0.02423 200.14)",
-          "oklch(37.86% 0.02423 200.14)",
-          "oklch(49.29% 0.02423 200.14)",
-          "oklch(60.71% 0.02423 200.14)",
-          "oklch(72.14% 0.02423 200.14)",
-          "oklch(83.57% 0.02423 200.14)",
-          "oklch(95.00% 0.02423 200.14)"
+          "oklch(15.00% 0.0013 106.5)",
+          "oklch(26.43% 0.0021 106.5)",
+          "oklch(37.86% 0.0028 106.5)",
+          "oklch(49.29% 0.0036 106.5)",
+          "oklch(60.71% 0.0036 106.5)",
+          "oklch(72.14% 0.0028 106.5)",
+          "oklch(83.57% 0.0021 106.5)",
+          "oklch(95.00% 0.0013 106.5)"
         ]
       },
-      "line": {
+      "muted-dark": {
         "role": "neutral",
-        "displayName": "Soft Boundary",
+        "displayName": "Quiet Fill (dark)",
+        "canonical": "oklch(23.51% 0.0184 266.2)",
         "tonalRamp": [
-          "oklch(15.00% 0.01359 179.42)",
-          "oklch(26.43% 0.01359 179.42)",
-          "oklch(37.86% 0.01359 179.42)",
-          "oklch(49.29% 0.01359 179.42)",
-          "oklch(60.71% 0.01359 179.42)",
-          "oklch(72.14% 0.01359 179.42)",
-          "oklch(83.57% 0.01359 179.42)",
-          "oklch(95.00% 0.01359 179.42)"
+          "oklch(15.00% 0.0061 266.2)",
+          "oklch(26.43% 0.0096 266.2)",
+          "oklch(37.86% 0.0131 266.2)",
+          "oklch(49.29% 0.0166 266.2)",
+          "oklch(60.71% 0.0166 266.2)",
+          "oklch(72.14% 0.0131 266.2)",
+          "oklch(83.57% 0.0096 266.2)",
+          "oklch(95.00% 0.0061 266.2)"
         ]
       },
-      "accent": {
-        "role": "primary",
-        "displayName": "Deep Teal",
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "oklch(47.48% 0.0169 268.3)",
         "tonalRamp": [
-          "oklch(15.00% 0.08155 185.73)",
-          "oklch(26.43% 0.08155 185.73)",
-          "oklch(37.86% 0.08155 185.73)",
-          "oklch(49.29% 0.08155 185.73)",
-          "oklch(60.71% 0.08155 185.73)",
-          "oklch(72.14% 0.08155 185.73)",
-          "oklch(83.57% 0.08155 185.73)",
-          "oklch(95.00% 0.08155 185.73)"
+          "oklch(15.00% 0.0056 268.3)",
+          "oklch(26.43% 0.0088 268.3)",
+          "oklch(37.86% 0.0120 268.3)",
+          "oklch(49.29% 0.0153 268.3)",
+          "oklch(60.71% 0.0153 268.3)",
+          "oklch(72.14% 0.0120 268.3)",
+          "oklch(83.57% 0.0088 268.3)",
+          "oklch(95.00% 0.0056 268.3)"
         ]
       },
-      "accent-hover": {
-        "role": "primary",
-        "displayName": "Deep Teal Hover",
+      "muted-foreground-dark": {
+        "role": "neutral",
+        "displayName": "Secondary Ink (dark)",
+        "canonical": "oklch(72.41% 0.0186 264.5)",
         "tonalRamp": [
-          "oklch(15.00% 0.07246 185.59)",
-          "oklch(26.43% 0.07246 185.59)",
-          "oklch(37.86% 0.07246 185.59)",
-          "oklch(49.29% 0.07246 185.59)",
-          "oklch(60.71% 0.07246 185.59)",
-          "oklch(72.14% 0.07246 185.59)",
-          "oklch(83.57% 0.07246 185.59)",
-          "oklch(95.00% 0.07246 185.59)"
+          "oklch(15.00% 0.0062 264.5)",
+          "oklch(26.43% 0.0098 264.5)",
+          "oklch(37.86% 0.0133 264.5)",
+          "oklch(49.29% 0.0169 264.5)",
+          "oklch(60.71% 0.0169 264.5)",
+          "oklch(72.14% 0.0133 264.5)",
+          "oklch(83.57% 0.0098 264.5)",
+          "oklch(95.00% 0.0062 264.5)"
         ]
       },
-      "selected": {
-        "role": "primary",
-        "displayName": "Pale Teal Selection",
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(91.17% 0.0054 106.5)",
         "tonalRamp": [
-          "oklch(15.00% 0.01929 167.92)",
-          "oklch(26.43% 0.01929 167.92)",
-          "oklch(37.86% 0.01929 167.92)",
-          "oklch(49.29% 0.01929 167.92)",
-          "oklch(60.71% 0.01929 167.92)",
-          "oklch(72.14% 0.01929 167.92)",
-          "oklch(83.57% 0.01929 167.92)",
-          "oklch(95.00% 0.01929 167.92)"
+          "oklch(15.00% 0.0018 106.5)",
+          "oklch(26.43% 0.0028 106.5)",
+          "oklch(37.86% 0.0038 106.5)",
+          "oklch(49.29% 0.0049 106.5)",
+          "oklch(60.71% 0.0049 106.5)",
+          "oklch(72.14% 0.0038 106.5)",
+          "oklch(83.57% 0.0028 106.5)",
+          "oklch(95.00% 0.0018 106.5)"
+        ]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "oklch(28.49% 0.0215 265.8)",
+        "tonalRamp": [
+          "oklch(15.00% 0.0072 265.8)",
+          "oklch(26.43% 0.0113 265.8)",
+          "oklch(37.86% 0.0153 265.8)",
+          "oklch(49.29% 0.0194 265.8)",
+          "oklch(60.71% 0.0194 265.8)",
+          "oklch(72.14% 0.0153 265.8)",
+          "oklch(83.57% 0.0113 265.8)",
+          "oklch(95.00% 0.0072 265.8)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "oklch(65.67% 0.0123 269.5)",
+        "tonalRamp": [
+          "oklch(15.00% 0.0041 269.5)",
+          "oklch(26.43% 0.0065 269.5)",
+          "oklch(37.86% 0.0088 269.5)",
+          "oklch(49.29% 0.0111 269.5)",
+          "oklch(60.71% 0.0111 269.5)",
+          "oklch(72.14% 0.0088 269.5)",
+          "oklch(83.57% 0.0065 269.5)",
+          "oklch(95.00% 0.0041 269.5)"
+        ]
+      },
+      "input-dark": {
+        "role": "neutral",
+        "displayName": "Field Edge (dark)",
+        "canonical": "oklch(49.91% 0.0220 265.8)",
+        "tonalRamp": [
+          "oklch(15.00% 0.0073 265.8)",
+          "oklch(26.43% 0.0115 265.8)",
+          "oklch(37.86% 0.0157 265.8)",
+          "oklch(49.29% 0.0199 265.8)",
+          "oklch(60.71% 0.0199 265.8)",
+          "oklch(72.14% 0.0157 265.8)",
+          "oklch(83.57% 0.0115 265.8)",
+          "oklch(95.00% 0.0073 265.8)"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Electric Lime",
+        "canonical": "oklch(90.33% 0.2085 122.9)",
+        "tonalRamp": [
+          "oklch(15.00% 0.0695 122.9)",
+          "oklch(26.43% 0.1092 122.9)",
+          "oklch(37.86% 0.1489 122.9)",
+          "oklch(49.29% 0.1886 122.9)",
+          "oklch(60.71% 0.1886 122.9)",
+          "oklch(72.14% 0.1489 122.9)",
+          "oklch(83.57% 0.1092 122.9)",
+          "oklch(95.00% 0.0695 122.9)"
+        ]
+      },
+      "lime-ink": {
+        "role": "primary",
+        "displayName": "Ink on Lime",
+        "canonical": "oklch(15.93% 0.0111 268.0)",
+        "tonalRamp": [
+          "oklch(15.00% 0.0037 268.0)",
+          "oklch(26.43% 0.0058 268.0)",
+          "oklch(37.86% 0.0080 268.0)",
+          "oklch(49.29% 0.0101 268.0)",
+          "oklch(60.71% 0.0101 268.0)",
+          "oklch(72.14% 0.0080 268.0)",
+          "oklch(83.57% 0.0058 268.0)",
+          "oklch(95.00% 0.0037 268.0)"
         ]
       },
       "success": {
-        "role": "secondary",
-        "displayName": "Forest Success",
+        "role": "semantic",
+        "displayName": "Done Green",
+        "canonical": "oklch(48.09% 0.1182 151.7)",
         "tonalRamp": [
-          "oklch(15.00% 0.08031 161.42)",
-          "oklch(26.43% 0.08031 161.42)",
-          "oklch(37.86% 0.08031 161.42)",
-          "oklch(49.29% 0.08031 161.42)",
-          "oklch(60.71% 0.08031 161.42)",
-          "oklch(72.14% 0.08031 161.42)",
-          "oklch(83.57% 0.08031 161.42)",
-          "oklch(95.00% 0.08031 161.42)"
+          "oklch(15.00% 0.0394 151.7)",
+          "oklch(26.43% 0.0619 151.7)",
+          "oklch(37.86% 0.0844 151.7)",
+          "oklch(49.29% 0.1070 151.7)",
+          "oklch(60.71% 0.1070 151.7)",
+          "oklch(72.14% 0.0844 151.7)",
+          "oklch(83.57% 0.0619 151.7)",
+          "oklch(95.00% 0.0394 151.7)"
         ]
       },
-      "success-surface": {
-        "role": "secondary",
-        "displayName": "Forest Success Surface",
+      "success-dark": {
+        "role": "semantic",
+        "displayName": "Done Green (dark)",
+        "canonical": "oklch(78.19% 0.1529 154.0)",
         "tonalRamp": [
-          "oklch(15.00% 0.01488 158.25)",
-          "oklch(26.43% 0.01488 158.25)",
-          "oklch(37.86% 0.01488 158.25)",
-          "oklch(49.29% 0.01488 158.25)",
-          "oklch(60.71% 0.01488 158.25)",
-          "oklch(72.14% 0.01488 158.25)",
-          "oklch(83.57% 0.01488 158.25)",
-          "oklch(95.00% 0.01488 158.25)"
+          "oklch(15.00% 0.0510 154.0)",
+          "oklch(26.43% 0.0801 154.0)",
+          "oklch(37.86% 0.1092 154.0)",
+          "oklch(49.29% 0.1383 154.0)",
+          "oklch(60.71% 0.1383 154.0)",
+          "oklch(72.14% 0.1092 154.0)",
+          "oklch(83.57% 0.0801 154.0)",
+          "oklch(95.00% 0.0510 154.0)"
         ]
       },
       "warning": {
-        "role": "secondary",
-        "displayName": "Amber Caution",
+        "role": "semantic",
+        "displayName": "Held Amber",
+        "canonical": "oklch(51.65% 0.1225 58.9)",
         "tonalRamp": [
-          "oklch(15.00% 0.09815 74.99)",
-          "oklch(26.43% 0.09815 74.99)",
-          "oklch(37.86% 0.09815 74.99)",
-          "oklch(49.29% 0.09815 74.99)",
-          "oklch(60.71% 0.09815 74.99)",
-          "oklch(72.14% 0.09815 74.99)",
-          "oklch(83.57% 0.09815 74.99)",
-          "oklch(95.00% 0.09815 74.99)"
+          "oklch(15.00% 0.0408 58.9)",
+          "oklch(26.43% 0.0642 58.9)",
+          "oklch(37.86% 0.0875 58.9)",
+          "oklch(49.29% 0.1108 58.9)",
+          "oklch(60.71% 0.1108 58.9)",
+          "oklch(72.14% 0.0875 58.9)",
+          "oklch(83.57% 0.0642 58.9)",
+          "oklch(95.00% 0.0408 58.9)"
         ]
       },
-      "warning-surface": {
-        "role": "secondary",
-        "displayName": "Amber Caution Surface",
+      "warning-dark": {
+        "role": "semantic",
+        "displayName": "Held Amber (dark)",
+        "canonical": "oklch(81.02% 0.1435 79.3)",
         "tonalRamp": [
-          "oklch(15.00% 0.04001 88.20)",
-          "oklch(26.43% 0.04001 88.20)",
-          "oklch(37.86% 0.04001 88.20)",
-          "oklch(49.29% 0.04001 88.20)",
-          "oklch(60.71% 0.04001 88.20)",
-          "oklch(72.14% 0.04001 88.20)",
-          "oklch(83.57% 0.04001 88.20)",
-          "oklch(95.00% 0.04001 88.20)"
+          "oklch(15.00% 0.0478 79.3)",
+          "oklch(26.43% 0.0752 79.3)",
+          "oklch(37.86% 0.1025 79.3)",
+          "oklch(49.29% 0.1298 79.3)",
+          "oklch(60.71% 0.1298 79.3)",
+          "oklch(72.14% 0.1025 79.3)",
+          "oklch(83.57% 0.0752 79.3)",
+          "oklch(95.00% 0.0478 79.3)"
         ]
       },
       "danger": {
-        "role": "secondary",
-        "displayName": "Berry Danger",
+        "role": "semantic",
+        "displayName": "Stop Red",
+        "canonical": "oklch(53.09% 0.1957 27.1)",
         "tonalRamp": [
-          "oklch(15.00% 0.15835 20.83)",
-          "oklch(26.43% 0.15835 20.83)",
-          "oklch(37.86% 0.15835 20.83)",
-          "oklch(49.29% 0.15835 20.83)",
-          "oklch(60.71% 0.15835 20.83)",
-          "oklch(72.14% 0.15835 20.83)",
-          "oklch(83.57% 0.15835 20.83)",
-          "oklch(95.00% 0.15835 20.83)"
+          "oklch(15.00% 0.0652 27.1)",
+          "oklch(26.43% 0.1025 27.1)",
+          "oklch(37.86% 0.1398 27.1)",
+          "oklch(49.29% 0.1770 27.1)",
+          "oklch(60.71% 0.1770 27.1)",
+          "oklch(72.14% 0.1398 27.1)",
+          "oklch(83.57% 0.1025 27.1)",
+          "oklch(95.00% 0.0652 27.1)"
         ]
       },
-      "danger-surface": {
-        "role": "secondary",
-        "displayName": "Berry Danger Surface",
+      "danger-dark": {
+        "role": "semantic",
+        "displayName": "Stop Red (dark)",
+        "canonical": "oklch(73.45% 0.1626 25.8)",
         "tonalRamp": [
-          "oklch(15.00% 0.01776 4.52)",
-          "oklch(26.43% 0.01776 4.52)",
-          "oklch(37.86% 0.01776 4.52)",
-          "oklch(49.29% 0.01776 4.52)",
-          "oklch(60.71% 0.01776 4.52)",
-          "oklch(72.14% 0.01776 4.52)",
-          "oklch(83.57% 0.01776 4.52)",
-          "oklch(95.00% 0.01776 4.52)"
+          "oklch(15.00% 0.0542 25.8)",
+          "oklch(26.43% 0.0852 25.8)",
+          "oklch(37.86% 0.1161 25.8)",
+          "oklch(49.29% 0.1471 25.8)",
+          "oklch(60.71% 0.1471 25.8)",
+          "oklch(72.14% 0.1161 25.8)",
+          "oklch(83.57% 0.0852 25.8)",
+          "oklch(95.00% 0.0542 25.8)"
         ]
       },
-      "information": {
-        "role": "secondary",
-        "displayName": "Slate Blue Information",
+      "info": {
+        "role": "semantic",
+        "displayName": "Note Blue",
+        "canonical": "oklch(51.51% 0.1882 260.8)",
         "tonalRamp": [
-          "oklch(15.00% 0.07606 237.19)",
-          "oklch(26.43% 0.07606 237.19)",
-          "oklch(37.86% 0.07606 237.19)",
-          "oklch(49.29% 0.07606 237.19)",
-          "oklch(60.71% 0.07606 237.19)",
-          "oklch(72.14% 0.07606 237.19)",
-          "oklch(83.57% 0.07606 237.19)",
-          "oklch(95.00% 0.07606 237.19)"
+          "oklch(15.00% 0.0627 260.8)",
+          "oklch(26.43% 0.0986 260.8)",
+          "oklch(37.86% 0.1344 260.8)",
+          "oklch(49.29% 0.1703 260.8)",
+          "oklch(60.71% 0.1703 260.8)",
+          "oklch(72.14% 0.1344 260.8)",
+          "oklch(83.57% 0.0986 260.8)",
+          "oklch(95.00% 0.0627 260.8)"
         ]
       },
-      "information-surface": {
-        "role": "secondary",
-        "displayName": "Slate Blue Information Surface",
+      "info-dark": {
+        "role": "semantic",
+        "displayName": "Note Blue (dark)",
+        "canonical": "oklch(75.48% 0.1261 259.6)",
         "tonalRamp": [
-          "oklch(15.00% 0.01176 239.91)",
-          "oklch(26.43% 0.01176 239.91)",
-          "oklch(37.86% 0.01176 239.91)",
-          "oklch(49.29% 0.01176 239.91)",
-          "oklch(60.71% 0.01176 239.91)",
-          "oklch(72.14% 0.01176 239.91)",
-          "oklch(83.57% 0.01176 239.91)",
-          "oklch(95.00% 0.01176 239.91)"
-        ]
-      },
-      "nav-active-surface": {
-        "role": "primary",
-        "displayName": "Sage Navigation Selection",
-        "tonalRamp": [
-          "oklch(15.00% 0.02194 167.44)",
-          "oklch(26.43% 0.02194 167.44)",
-          "oklch(37.86% 0.02194 167.44)",
-          "oklch(49.29% 0.02194 167.44)",
-          "oklch(60.71% 0.02194 167.44)",
-          "oklch(72.14% 0.02194 167.44)",
-          "oklch(83.57% 0.02194 167.44)",
-          "oklch(95.00% 0.02194 167.44)"
-        ]
-      },
-      "nav-active-ink": {
-        "role": "primary",
-        "displayName": "Sage Navigation Ink",
-        "tonalRamp": [
-          "oklch(15.00% 0.06143 179.00)",
-          "oklch(26.43% 0.06143 179.00)",
-          "oklch(37.86% 0.06143 179.00)",
-          "oklch(49.29% 0.06143 179.00)",
-          "oklch(60.71% 0.06143 179.00)",
-          "oklch(72.14% 0.06143 179.00)",
-          "oklch(83.57% 0.06143 179.00)",
-          "oklch(95.00% 0.06143 179.00)"
-        ]
-      },
-      "field-line": {
-        "role": "neutral",
-        "displayName": "Field Boundary",
-        "tonalRamp": [
-          "oklch(15.00% 0.03281 166.84)",
-          "oklch(26.43% 0.03281 166.84)",
-          "oklch(37.86% 0.03281 166.84)",
-          "oklch(49.29% 0.03281 166.84)",
-          "oklch(60.71% 0.03281 166.84)",
-          "oklch(72.14% 0.03281 166.84)",
-          "oklch(83.57% 0.03281 166.84)",
-          "oklch(95.00% 0.03281 166.84)"
-        ]
-      },
-      "neutral-tag-surface": {
-        "role": "neutral",
-        "displayName": "Neutral Tag Surface",
-        "tonalRamp": [
-          "oklch(15.00% 0.00593 170.45)",
-          "oklch(26.43% 0.00593 170.45)",
-          "oklch(37.86% 0.00593 170.45)",
-          "oklch(49.29% 0.00593 170.45)",
-          "oklch(60.71% 0.00593 170.45)",
-          "oklch(72.14% 0.00593 170.45)",
-          "oklch(83.57% 0.00593 170.45)",
-          "oklch(95.00% 0.00593 170.45)"
-        ]
-      },
-      "neutral-tag-ink": {
-        "role": "neutral",
-        "displayName": "Neutral Tag Ink",
-        "tonalRamp": [
-          "oklch(15.00% 0.03069 186.86)",
-          "oklch(26.43% 0.03069 186.86)",
-          "oklch(37.86% 0.03069 186.86)",
-          "oklch(49.29% 0.03069 186.86)",
-          "oklch(60.71% 0.03069 186.86)",
-          "oklch(72.14% 0.03069 186.86)",
-          "oklch(83.57% 0.03069 186.86)",
-          "oklch(95.00% 0.03069 186.86)"
-        ]
-      },
-      "row-line": {
-        "role": "neutral",
-        "displayName": "Row Divider",
-        "tonalRamp": [
-          "oklch(15.00% 0.01009 164.85)",
-          "oklch(26.43% 0.01009 164.85)",
-          "oklch(37.86% 0.01009 164.85)",
-          "oklch(49.29% 0.01009 164.85)",
-          "oklch(60.71% 0.01009 164.85)",
-          "oklch(72.14% 0.01009 164.85)",
-          "oklch(83.57% 0.01009 164.85)",
-          "oklch(95.00% 0.01009 164.85)"
-        ]
-      },
-      "table-heading-surface": {
-        "role": "neutral",
-        "displayName": "Table Heading Surface",
-        "tonalRamp": [
-          "oklch(15.00% 0.00661 160.08)",
-          "oklch(26.43% 0.00661 160.08)",
-          "oklch(37.86% 0.00661 160.08)",
-          "oklch(49.29% 0.00661 160.08)",
-          "oklch(60.71% 0.00661 160.08)",
-          "oklch(72.14% 0.00661 160.08)",
-          "oklch(83.57% 0.00661 160.08)",
-          "oklch(95.00% 0.00661 160.08)"
+          "oklch(15.00% 0.0420 259.6)",
+          "oklch(26.43% 0.0660 259.6)",
+          "oklch(37.86% 0.0900 259.6)",
+          "oklch(49.29% 0.1140 259.6)",
+          "oklch(60.71% 0.1140 259.6)",
+          "oklch(72.14% 0.0900 259.6)",
+          "oklch(83.57% 0.0660 259.6)",
+          "oklch(95.00% 0.0420 259.6)"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Public authentication side copy; hidden at 800px."
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Landing headline only."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Workspace page titles; 25px at 500px."
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "One per screen."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Panel headings; 16px at 500px."
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "Panel and section headings."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Common 14px interface descriptions; distinct from the 16px root base."
+        "purpose": "Reading text and descriptions."
       },
-      "prose": {
-        "displayName": "Prose",
-        "purpose": "Long project and criteria text."
+      "ui": {
+        "displayName": "Interface",
+        "purpose": "Buttons, navigation, labels."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Persistent form labels."
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Metadata, hints, timestamps."
       },
-      "button": {
-        "displayName": "Button",
-        "purpose": "Standard 14px action text; 13px at 500px."
-      },
-      "status": {
-        "displayName": "Status",
-        "purpose": "Compact noninteractive state labels."
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Agent names, logs, IDs and prices."
       }
     },
     "shadows": [
       {
-        "name": "dialog",
-        "value": "0 18px 60px #102f3024",
-        "purpose": "Modal confirmation dialog."
+        "name": "hero-board",
+        "value": "0 24px 60px -28px rgb(11 13 18 / 0.35)",
+        "purpose": "The landing sample board only."
       },
       {
-        "name": "toast",
-        "value": "0 6px 26px #19323620",
-        "purpose": "Transient feedback above the workspace."
-      },
-      {
-        "name": "mobile-navigation",
-        "value": "8px 0 28px #19323622",
-        "purpose": "Open navigation overlay at 800px."
+        "name": "floating-bar",
+        "value": "0 12px 32px -12px rgb(11 13 18 / 0.35)",
+        "purpose": "Sticky compare bar on Discover."
       }
     ],
-    "motion": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Every state transition."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Hover, colour and focus changes."
+      },
+      {
+        "name": "duration-move",
+        "value": "220ms",
+        "purpose": "Task cards moving between columns, log lines arriving."
+      }
+    ],
     "breakpoints": [
       {
-        "name": "compact-desktop",
-        "value": "1050px"
+        "name": "sm",
+        "value": "640px"
       },
       {
-        "name": "single-column",
-        "value": "800px"
+        "name": "md",
+        "value": "768px"
       },
       {
-        "name": "mobile",
-        "value": "500px"
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
       }
     ]
   },
@@ -413,117 +448,102 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Implemented primary button variant; standard 44px minimum height, with enabled hover, keyboard focus and disabled states.",
-      "html": "<button type=\"button\" class=\"ds-btn\">Save profile</button>",
-      "css": ".ds-btn{font-family:\"Noto Sans\",system-ui,sans-serif;font-size:14px;font-weight:650;line-height:1.35;min-height:44px;border:1px solid var(--line,#ccd8d5);padding:10px 15px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--surface,#fff);color:var(--ink,#193236);cursor:pointer;text-decoration:none;}.ds-btn{background:var(--accent,#086b63);border-color:var(--accent,#086b63);color:#fff}.ds-btn:hover:not(:disabled){background:var(--hover,#055a53)}.ds-btn:hover:not(:disabled){filter:brightness(.97)}.ds-btn:focus-visible{outline:3px solid var(--info,#245a79);outline-offset:3px;}.ds-btn:disabled{cursor:not-allowed;opacity:.58}@media(max-width:500px){.ds-btn{font-size:13px;padding:10px 12px}}"
+      "description": "Ink button for the main action on a working screen.",
+      "html": "<button type=\"button\" class=\"ds-btn\">Draft the plan</button>",
+      "css": ".ds-btn{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:500;height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;background:var(--primary,#0b0d12);color:var(--primary-foreground,#f7f7f5);cursor:pointer;transition:background-color .15s cubic-bezier(.22,1,.36,1)}.ds-btn:hover{background:color-mix(in oklab,var(--primary,#0b0d12) 85%,transparent)}.ds-btn:focus-visible{outline:2px solid var(--ring,#0b0d12);outline-offset:2px}"
     },
     {
-      "name": "Secondary Button",
+      "name": "Approve Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Implemented secondary button variant; standard 44px minimum height, with enabled hover, keyboard focus and disabled states.",
-      "html": "<button type=\"button\" class=\"ds-btn\">Back to candidates</button>",
-      "css": ".ds-btn{font-family:\"Noto Sans\",system-ui,sans-serif;font-size:14px;font-weight:650;line-height:1.35;min-height:44px;border:1px solid var(--line,#ccd8d5);padding:10px 15px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--surface,#fff);color:var(--ink,#193236);cursor:pointer;text-decoration:none;}.ds-btn:hover:not(:disabled){filter:brightness(.97)}.ds-btn:focus-visible{outline:3px solid var(--info,#245a79);outline-offset:3px;}.ds-btn:disabled{cursor:not-allowed;opacity:.58}@media(max-width:500px){.ds-btn{font-size:13px;padding:10px 12px}}"
+      "refersTo": "button-approve",
+      "description": "Lime button reserved for a person approving work, and the main public action.",
+      "html": "<button type=\"button\" class=\"ds-approve\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>Approve</button>",
+      "css": ".ds-approve{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;height:40px;padding:0 16px;border:0;border-radius:8px;background:#c6f432;color:#0b0d12;cursor:pointer;transition:background-color .15s}.ds-approve:hover{background:color-mix(in oklab,#c6f432,black 8%)}.ds-approve:focus-visible{outline:2px solid var(--ring,#0b0d12);outline-offset:2px}"
     },
     {
-      "name": "Danger Button",
+      "name": "Outline Button",
       "kind": "button",
-      "refersTo": "button-danger",
-      "description": "Implemented danger button variant; standard 44px minimum height, with enabled hover, keyboard focus and disabled states.",
-      "html": "<button type=\"button\" class=\"ds-btn\">Confirm final disposition</button>",
-      "css": ".ds-btn{font-family:\"Noto Sans\",system-ui,sans-serif;font-size:14px;font-weight:650;line-height:1.35;min-height:44px;border:1px solid var(--line,#ccd8d5);padding:10px 15px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--surface,#fff);color:var(--ink,#193236);cursor:pointer;text-decoration:none;}.ds-btn{background:var(--bad,#a12632);border-color:var(--bad,#a12632);color:#fff}.ds-btn:hover:not(:disabled){filter:brightness(.97)}.ds-btn:focus-visible{outline:3px solid var(--info,#245a79);outline-offset:3px;}.ds-btn:disabled{cursor:not-allowed;opacity:.58}@media(max-width:500px){.ds-btn{font-size:13px;padding:10px 12px}}"
+      "refersTo": "button-outline",
+      "description": "Secondary actions: request changes, view, filter.",
+      "html": "<button type=\"button\" class=\"ds-outline\">Request changes</button>",
+      "css": ".ds-outline{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:500;height:40px;padding:0 16px;border:1px solid var(--border,#e2e2de);border-radius:8px;background:var(--card,#fff);color:var(--foreground,#0b0d12);cursor:pointer;transition:background-color .15s,border-color .15s}.ds-outline:hover{background:var(--muted,#efefec);border-color:var(--input,#8e9199)}.ds-outline:focus-visible{outline:2px solid var(--ring,#0b0d12);outline-offset:2px}"
     },
     {
-      "name": "Quiet Button",
-      "kind": "button",
-      "refersTo": "button-quiet",
-      "description": "Implemented quiet button variant; standard 44px minimum height, with enabled hover, keyboard focus and disabled states.",
-      "html": "<button type=\"button\" class=\"ds-btn\">Open dashboard</button>",
-      "css": ".ds-btn{font-family:\"Noto Sans\",system-ui,sans-serif;font-size:14px;font-weight:650;line-height:1.35;min-height:44px;border:1px solid var(--line,#ccd8d5);padding:10px 15px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--surface,#fff);color:var(--ink,#193236);cursor:pointer;text-decoration:none;}.ds-btn{border-color:transparent;background:transparent;color:var(--accent,#086b63)}.ds-btn:hover:not(:disabled){filter:brightness(.97)}.ds-btn:focus-visible{outline:3px solid var(--info,#245a79);outline-offset:3px;}.ds-btn:disabled{cursor:not-allowed;opacity:.58}@media(max-width:500px){.ds-btn{font-size:13px;padding:10px 12px}}"
-    },
-    {
-      "name": "Labeled Text Field",
+      "name": "Text Field",
       "kind": "input",
       "refersTo": "field",
-      "description": "Persistent field label and helper text; invalid and read-only styling follow the prototype.",
-      "html": "<div class=\"ds-field\"><label for=\"ds-profile-name\">Your name <span class=\"ds-required\">Required</span></label><input id=\"ds-profile-name\" type=\"text\" value=\"Sana Iqbal\" required aria-describedby=\"ds-name-hint\"><p class=\"ds-hint\" id=\"ds-name-hint\">Synthetic example profile.</p></div>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:7px;min-width:0;font-family:\"Noto Sans\",system-ui,sans-serif;color:var(--ink,#193236)}.ds-field label{font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px}.ds-required{color:var(--muted,#4e6263);font-size:11px;font-weight:400}.ds-field input{background:var(--surface,#fff);border:1px solid #789186;border-radius:6px;min-height:44px;padding:10px 11px;color:var(--ink,#193236);font-family:\"Noto Sans\",system-ui,sans-serif;font-size:14px;line-height:1.45;caret-color:var(--accent,#086b63)}.ds-field input:focus-visible{outline:3px solid var(--info,#245a79);outline-offset:3px;}.ds-field input::placeholder{color:#536868;opacity:1}.ds-field input[readonly]{background:#f4f7f6;color:var(--muted,#4e6263)}.ds-field input[aria-invalid=\"true\"]{border:2px solid var(--bad,#a12632)}.ds-hint{font-size:12px;line-height:1.45;color:var(--muted,#4e6263);margin:0}.ds-error{font-size:12px;line-height:1.4;color:var(--bad,#a12632);margin:0}@media(max-width:500px){.ds-field input{font-size:16px}}"
+      "description": "Persistent label, 40px field, field edge at 3:1 against the card.",
+      "html": "<label class=\"ds-field\"><span>Project title</span><input placeholder=\"Campus Society Event Portal\"></label>",
+      "css": ".ds-field{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--foreground,#0b0d12)}.ds-field input{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;height:40px;padding:0 10px;font-size:14px;border:1px solid var(--input,#8e9199);border-radius:8px;background:var(--card,#fff);color:inherit}.ds-field input:focus-visible{outline:2px solid var(--ring,#0b0d12);outline-offset:1px}"
     },
     {
-      "name": "Workspace Navigation",
-      "kind": "nav",
-      "refersTo": "navigation",
-      "description": "Sidebar actions with an explicit current-page state; the full shell converts the rail to an overlay at 800px.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Your workspace\"><button type=\"button\" class=\"ds-navitem ds-active\" aria-current=\"page\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z\"/></svg>Dashboard</button><button type=\"button\" class=\"ds-navitem\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h18v16H3z M9 4v16 M15 4v16 M5 8h2 M11 8h2 M17 8h2\"/></svg>Workspace</button></nav>",
-      "css": ".ds-nav{background:var(--side,#eef3f1);padding:16px;font-family:\"Noto Sans\",system-ui,sans-serif}.ds-navitem{display:flex;align-items:center;gap:11px;width:100%;padding:12px 13px;border:0;border-radius:6px;color:var(--muted,#4e6263);background:none;text-align:left;min-height:46px;font-family:\"Noto Sans\",system-ui,sans-serif;font-size:14px;font-weight:600;margin:3px 0;cursor:pointer}.ds-navitem.ds-active{background:#d5e7df;color:#124d43}.ds-navitem:hover:not(:disabled){filter:brightness(.97)}.ds-navitem:focus-visible{outline:3px solid var(--info,#245a79);outline-offset:3px;}.ds-navitem:disabled{opacity:.58;cursor:not-allowed}.ds-icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(max-width:1050px){.ds-navitem{padding:11px 10px;font-size:12px}}"
-    },
-    {
-      "name": "Status Chips",
-      "kind": "chip",
-      "refersTo": "status-chip",
-      "description": "Noninteractive text labels with neutral, success, warning, danger and information state pairs.",
-      "html": "<div class=\"ds-chips\"><span class=\"ds-tag\">Project file</span><span class=\"ds-tag ds-ok\">Approved</span><span class=\"ds-tag ds-warn\">Pending</span><span class=\"ds-tag ds-bad\">Failed</span><span class=\"ds-tag ds-info\">Needs review</span></div>",
-      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap;font-family:\"Noto Sans\",system-ui,sans-serif}.ds-tag{font-size:11px;line-height:1.35;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#edf2f0;color:#3c5552;border-radius:4px;white-space:nowrap}.ds-tag.ds-ok{color:var(--ok,#226246);background:var(--okbg,#e8f3ec)}.ds-tag.ds-warn{color:var(--warn,#795000);background:var(--warnbg,#fff3d6)}.ds-tag.ds-bad{color:var(--bad,#a12632);background:var(--badbg,#fcecef)}.ds-tag.ds-info{color:var(--info,#245a79);background:var(--infobg,#eaf2f8)}"
-    },
-    {
-      "name": "Read-only Review Panel",
-      "kind": "card",
-      "refersTo": "panel",
-      "description": "Flat record panel with a structured header and aligned simulated financial values.",
-      "html": "<section class=\"ds-panel\" aria-label=\"Simulated milestone funding\"><div class=\"ds-phead\"><h2>Milestone funding</h2></div><div class=\"ds-pbody\"><div class=\"ds-readonly\"><span class=\"ds-label\">Milestone base</span><strong class=\"ds-money\">Rs 10,000.00</strong></div><div class=\"ds-readonly\"><span class=\"ds-label\">Client funding</span><strong class=\"ds-money\">Rs 10,800.00</strong></div></div></section>",
-      "css": ".ds-panel{background:var(--surface,#fff);color:var(--ink,#193236);border:1px solid var(--line,#ccd8d5);border-radius:10px;min-width:0;overflow:visible;font-family:\"Noto Sans\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-phead{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:18px 21px;border-bottom:1px solid var(--line,#ccd8d5)}.ds-phead h2{font-size:17px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.2px}.ds-pbody{padding:20px 21px}.ds-readonly{padding:12px 0;border-bottom:1px solid #e2e9e6;display:flex;justify-content:space-between;gap:16px;line-height:1.4;font-size:14px}.ds-readonly:last-child{border:0}.ds-label{color:var(--muted,#4e6263);max-width:60%}.ds-readonly strong{font-weight:700;text-align:right}.ds-money{white-space:nowrap;font-variant-numeric:tabular-nums}@media(max-width:500px){.ds-phead{padding:16px}.ds-phead h2{font-size:16px}.ds-pbody{padding:17px 16px}.ds-readonly{font-size:13px;gap:12px}.ds-label{max-width:63%}}"
-    },
-    {
-      "name": "Information Notice",
+      "name": "Worker",
       "kind": "custom",
-      "refersTo": "alert-information",
-      "description": "Semantic inline notice with a line icon, explicit heading and explanatory text.",
-      "html": "<div class=\"ds-alert\" role=\"status\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 8v5l3 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0\"/></svg><div><strong>Email confirmation required</strong>Confirmed email does not replace profile or mock-identity approval.</div></div>",
-      "css": ".ds-alert{display:flex;gap:12px;align-items:flex-start;border:1px solid #c9dbe6;background:var(--infobg,#eaf2f8);color:var(--info,#245a79);padding:14px 16px;border-radius:7px;font-family:\"Noto Sans\",system-ui,sans-serif;font-size:13px;line-height:1.55;margin:0 0 20px}.ds-alert strong{display:block;margin-bottom:2px}.ds-alert .ds-icon{margin-top:2px}.ds-icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}@media(max-width:500px){.ds-alert{font-size:12px;padding:12px;gap:9px;flex-wrap:wrap}}"
+      "refersTo": "agent-label",
+      "description": "Who does the work: a person is round, an agent is a rounded square with a glyph, a mono name and an AGENT tag.",
+      "html": "<div class=\"ds-workers\"><span class=\"ds-w\"><span class=\"ds-av\">SI</span>Sana Iqbal</span><span class=\"ds-w\"><span class=\"ds-av ds-ag\">SC<i></i></span><b>Scaffold-3</b><em>AGENT v3.2</em></span></div>",
+      "css": ".ds-workers{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;display:grid;gap:12px;font-size:14px;color:var(--foreground,#0b0d12)}.ds-w{display:flex;align-items:center;gap:10px}.ds-av{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--muted,#efefec);font-size:13px;font-weight:600}.ds-ag{border-radius:28%;background:var(--foreground,#0b0d12);color:var(--background,#f7f7f5);font-family:var(--font-geist-mono),ui-monospace,monospace;}.ds-ag i{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:30%;background:#c6f432;box-shadow:0 0 0 2px var(--card,#fff)}.ds-w b{font-family:var(--font-geist-mono),ui-monospace,monospace;font-weight:500}.ds-w em{font-family:var(--font-geist-mono),ui-monospace,monospace;font-style:normal;font-size:11px;letter-spacing:.04em;padding:1px 6px;border:1px solid var(--border,#e2e2de);border-radius:4px;color:var(--muted-foreground,#585c66)}"
     },
     {
-      "name": "Board Task Card",
+      "name": "Approval Gate",
       "kind": "card",
-      "refersTo": "task-card",
-      "description": "Compact task card from the milestone board; this example omits the small action rather than treating its 36px height as a target standard.",
-      "html": "<article class=\"ds-task\"><strong>Review delivery evidence</strong><span class=\"ds-tag\">In review</span><small>Milestone 1 · synthetic example</small></article>",
-      "css": ".ds-task{padding:14px;background:var(--surface,#fff);color:var(--ink,#193236);border:1px solid #cbdcd1;border-radius:6px;margin-bottom:12px;font-family:\"Noto Sans\",system-ui,sans-serif;font-size:13px;line-height:1.55}.ds-task strong{display:block;margin-bottom:9px}.ds-task small{display:block;color:var(--muted,#4e6263);font-size:11px;margin-top:8px}.ds-tag{font-size:11px;line-height:1.35;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;background:#edf2f0;color:#3c5552;border-radius:4px;white-space:nowrap}"
+      "refersTo": "card",
+      "description": "Agent output waiting for a person: label, version, quality signal, cost, preview and three decisions.",
+      "html": "<article class=\"ds-gate\"><header><b>KX-103 Registration with one seat per student</b><span>Waiting for you</span></header><p>AI output, Scaffold-3 v3.2 \u00b7 14 of 14 tests pass \u00b7 Rs 450</p><div><button class=\"ds-g1\">Approve</button><button class=\"ds-g2\">Request changes</button></div></article>",
+      "css": ".ds-gate{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;border:1px solid var(--border,#e2e2de);border-radius:12px;background:var(--card,#fff);color:var(--foreground,#0b0d12);font-size:14px;overflow:hidden}.ds-gate header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border,#e2e2de)}.ds-gate header span{font-size:12px;font-weight:500;background:#c6f432;color:#0b0d12;border-radius:6px;padding:2px 8px}.ds-gate p{margin:0;padding:12px 16px 0;font-size:12px;color:var(--muted-foreground,#585c66)}.ds-gate div{display:flex;gap:8px;padding:12px 16px 16px}.ds-gate button{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;height:36px;padding:0 12px;border-radius:8px;font-weight:500;cursor:pointer}.ds-g1{border:0;background:#c6f432;color:#0b0d12}.ds-g2{border:1px solid var(--border,#e2e2de);background:var(--card,#fff);color:inherit}"
+    },
+    {
+      "name": "Cost Meter",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Estimate before, running total during, actual after; the bar is spend against budget.",
+      "html": "<div class=\"ds-cost\"><span>Run cost</span><b>Rs 180 <small>so far of Rs 450</small></b><i><s></s></i><em>Estimate Rs 300 to Rs 450</em></div>",
+      "css": ".ds-cost{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;display:grid;gap:6px;font-size:14px;color:var(--foreground,#0b0d12)}.ds-cost span,.ds-cost small{color:var(--muted-foreground,#585c66);font-weight:400;font-size:13px}.ds-cost b{font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:24px;font-weight:600}.ds-cost i{height:6px;border-radius:9px;background:var(--muted,#efefec);overflow:hidden}.ds-cost s{display:block;height:100%;width:40%;background:var(--foreground,#0b0d12)}.ds-cost em{font-family:var(--font-geist-mono),ui-monospace,monospace;font-style:normal;font-size:12px;color:var(--muted-foreground,#585c66)}"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "State with words, on its semantic surface.",
+      "html": "<span class=\"ds-tags\"><span class=\"ds-ok\">Published</span><span class=\"ds-warn\">Held</span><span class=\"ds-bad\">Rejected</span></span>",
+      "css": ".ds-tags{font-family:var(--font-geist),ui-sans-serif,system-ui,sans-serif;display:flex;gap:8px;font-size:12px;font-weight:500}.ds-tags span{height:24px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px}.ds-ok{background:var(--success-surface,#e6f4ea);color:var(--success,#15703a)}.ds-warn{background:var(--warning-surface,#fdf1dc);color:var(--warning,#9a5300)}.ds-bad{background:var(--danger-surface,#fdeceb);color:var(--danger,#c42323)}"
     }
   ],
   "narrative": {
-    "northStar": "Operate",
-    "overview": "This is the selected visual recommendation for the Phase 3 requirements-review mockups, subject to Phase 3 review. It merges the provisional direction with the implemented offline prototype. It does not establish a previously approved brand identity or a production-wide product policy.\n\nThe interface uses a light, compact workspace: a stable navigation rail, clear forms, readable tables and restrained panels. Muted green surfaces support extended project review; teal marks primary actions and selected views. Dark text, explicit state labels and consistent numerical alignment keep contracts, delivery evidence and simulated amounts easy to compare. The wordmark pairs dark lettering with a simple teal line mark.",
+    "northStar": "The Accountable Workbench",
+    "overview": "Kinetix is a freelance marketplace where AI agents work beside human freelancers. Every screen shows who does the work, what it costs and where a person must approve. Neutrals carry about 90 percent of the interface; lime marks the main public action, anything waiting for a person, and the agent glyph.",
     "keyCharacteristics": [
-      "Light green-gray canvas with white work surfaces and a quieter navigation rail.",
-      "Compact sans-serif hierarchy with tabular numerals and visible field labels.",
-      "Flat panels, modest corners and tonal state indicators with readable text.",
-      "Responsive workspace columns and contained scrolling for wide records."
+      "Ink and off-white in light and dark, one lime accent always under ink text.",
+      "People are round, agents are rounded squares with a glyph, a mono name and an AGENT tag.",
+      "Approvals come before the board; nothing an agent produces counts until a person approves it.",
+      "Cost is shown before, during and after every agent run."
     ],
     "rules": [
       {
-        "name": "The State With Text Rule",
-        "body": "Pair semantic state color with a visible state name or explanatory message; color alone does not convey approval, pending status or failure.",
+        "name": "The Person Approves Rule",
+        "body": "Agent output is labelled with the agent's name and version and stays undelivered until a person approves it.",
         "section": "colors"
       },
       {
-        "name": "The Flat Surface Rule",
-        "body": "Keep ordinary panels flat; use the implemented overlay shadows for elements that sit above the workspace.",
-        "section": "elevation"
+        "name": "The Not By Colour Rule",
+        "body": "Human versus agent, and every state, is shown by shape and words as well as colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lime Under Ink Rule",
+        "body": "Lime is never paired with white text.",
+        "section": "colors"
       }
     ],
     "dos": [
-      "**Do** use the documented teal, neutral and semantic state roles consistently across the Phase 3 screens.",
-      "**Do** preserve persistent labels, visible keyboard focus and text alongside status color.",
-      "**Do** keep amounts aligned with tabular numerals and contain wide tables and board lanes within scrolling regions.",
-      "**Do** use the implemented responsive breakpoints and distinguish them from capture viewport sizes.",
-      "**Do** treat this visual system as a selected recommendation subject to Phase 3 review."
+      "Do label every AI output with the agent's name and version.",
+      "Do show the estimate before a run, the running cost during it and the actual cost after.",
+      "Do mark demonstration records with the Sample data badge."
     ],
     "donts": [
-      "**Don't** describe the root text size as the size of all interface copy or promote compact control exceptions into universal target guidance.",
-      "**Don't** add panel shadows to ordinary workspace containers; the implemented shadows belong to overlays.",
-      "**Don't** let filenames or wide records force the full page beyond the viewport.",
-      "**Don't** present synthetic avatars, demonstration data or simulated transaction states as real user evidence.",
-      "**Don't** turn this mockup's page compositions or provisional visual choices into durable product policies."
+      "Don't use gradients, glows, glass, sparkle icons or emoji.",
+      "Don't put white text on lime.",
+      "Don't rely on colour alone for any state or identity."
     ]
   }
 }

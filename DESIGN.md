@@ -2,40 +2,133 @@
 name: Kinetix product interface
 description: Ink, off-white and one lime accent. People decide, agents do the repetitive work, and the interface always shows who did what, what it cost and where a person must approve.
 colors:
-  background: { light: "#f7f7f5", dark: "#0b0d12" }
-  foreground: { light: "#0b0d12", dark: "#f2f2ef" }
-  card: { light: "#ffffff", dark: "#12151c" }
-  muted: { light: "#efefec", dark: "#1a1e27" }
-  muted-foreground: { light: "#585c66", dark: "#a0a6b2" }
-  border: { light: "#e2e2de", dark: "#252a35" }
-  input: { light: "#8e9199", dark: "#5d6370" }
-  ring: { light: "#0b0d12", dark: "#c6f432" }
-  primary: { light: "#0b0d12", dark: "#f2f2ef" }
+  background: "#f7f7f5"
+  background-dark: "#0b0d12"
+  foreground: "#0b0d12"
+  foreground-dark: "#f2f2ef"
+  card: "#ffffff"
+  card-dark: "#12151c"
+  muted: "#efefec"
+  muted-dark: "#1a1e27"
+  muted-foreground: "#585c66"
+  muted-foreground-dark: "#a0a6b2"
+  border: "#e2e2de"
+  border-dark: "#252a35"
+  input: "#8e9199"
+  input-dark: "#5d6370"
   lime: "#c6f432"
   lime-ink: "#0b0d12"
-  success: { light: "#15703a", dark: "#5ad48a" }
-  warning: { light: "#9a5300", dark: "#f2b544" }
-  danger: { light: "#c42323", dark: "#ff7b72" }
-  info: { light: "#1d5fd1", dark: "#7fb0ff" }
+  success: "#15703a"
+  success-dark: "#5ad48a"
+  warning: "#9a5300"
+  warning-dark: "#f2b544"
+  danger: "#c42323"
+  danger-dark: "#ff7b72"
+  info: "#1d5fd1"
+  info-dark: "#7fb0ff"
 typography:
-  sans: "Geist, ui-sans-serif, system-ui"
-  mono: "Geist Mono, ui-monospace"
-  scale: { xs: "12px/16px", sm: "14px/20px", base: "15px/24px", title: "15px semibold", h2: "20px", page: "28px", landing-section: "30px", landing-hero: "40px to 56px" }
-  numbers: tabular figures for money, counts, IDs and times
-spacing: 4px grid (Tailwind default)
-rounded: { sm: "6px", md: "8px", lg: "10px", xl: "12px", 2xl: "16px", person: "50%", agent: "28%" }
-motion: { duration: "150ms to 250ms", ease: "cubic-bezier(0.22, 1, 0.36, 1)", reduced: "respected everywhere" }
+  hero:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "56px"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
+  page-title:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.015em"
+  section-title:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    lineHeight: 1.5
+  body:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.6
+  ui:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+    lineHeight: 1.43
+  caption:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.33
+  mono:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.5
+rounded:
+  tag: "6px"
+  control: "8px"
+  card: "12px"
+  sheet: "16px"
+  person: "50%"
+  agent: "28%"
+spacing:
+  unit: "4px"
+  control-x: "16px"
+  card: "20px"
+  section: "32px"
+  page-x: "32px"
+components:
+  button-primary:
+    backgroundColor: "{colors.foreground}"
+    textColor: "{colors.background}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.control}"
+    padding: "0 16px"
+    height: "40px"
+  button-approve:
+    backgroundColor: "{colors.lime}"
+    textColor: "{colors.lime-ink}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.control}"
+    padding: "0 16px"
+    height: "40px"
+  button-outline:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.control}"
+    padding: "0 16px"
+    height: "40px"
+  card:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card}"
+  tag:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag}"
+    padding: "0 8px"
+  agent-label:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.mono}"
+    rounded: "4px"
+    padding: "0 6px"
 ---
 
 # Design System: Kinetix
 
 ## Overview
 
+**Creative North Star: "The Accountable Workbench"**
+
 Kinetix is a freelance marketplace where AI agents work beside human freelancers. Its one promise: **describe it, see the plan, approve, watch it get built, accept**, and at every step see **who** does the work, **what it costs** and **where a person must approve**.
 
 The personality is precise, fast and trustworthy. Neutrals carry about 90 percent of every screen. Lime is the only accent and has three jobs: the main action on public pages, anything **waiting for a person**, and the agent glyph. Lime always sits under ink-coloured text, never white.
 
-Light and dark are both first-class. Every colour is one `light-dark()` token in `kinetix/src/app/globals.css`; with no saved choice the app follows the system, and the header's theme switch stores a cookie so the server renders the chosen theme without a flash.
+Light and dark are both first-class. Every colour is one `light-dark()` token (the `-dark` entries above are the dark values) in `kinetix/src/app/globals.css`; with no saved choice the app follows the system, and the header's theme switch stores a cookie so the server renders the chosen theme without a flash.
 
 The previous Phase 3 mockup system is kept unchanged in `phase3/DESIGN.md`.
 

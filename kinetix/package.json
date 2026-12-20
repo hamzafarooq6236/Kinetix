@@ -23,7 +23,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:test-init": "docker exec kinetix-db sh -c \"psql -U kinetix -d postgres -tc \\\"SELECT 1 FROM pg_database WHERE datname = 'kinetix_test'\\\" | grep -q 1 || createdb -U kinetix kinetix_test\"",
-    "admin:create": "tsx --env-file=.env prisma/create-admin.ts"
+    "admin:create": "tsx --conditions=react-server --env-file=.env prisma/create-admin.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "4.0.146",

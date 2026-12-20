@@ -18,6 +18,9 @@ export default async function DashboardPage() {
   if (!activeSession) {
     redirect("/signin");
   }
+  if (activeSession.account.isAdmin) {
+    redirect("/admin/queue");
+  }
 
   const { account } = activeSession;
   const activeRoleLabel = account.isAdmin

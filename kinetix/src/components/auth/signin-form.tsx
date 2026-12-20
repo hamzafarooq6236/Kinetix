@@ -12,6 +12,7 @@ interface SignInResponse {
   account?: {
     isAdmin: boolean;
   };
+  redirectTo?: string;
   error?: {
     code?: string;
     message?: string;
@@ -46,15 +47,21 @@ export function SignInForm({ nextPath }: SignInFormProps) {
         return;
       }
 
-      const defaultDest = payload.account?.isAdmin
-        ? "/admin/queue"
-        : "/dashboard";
-      const safeNext =
-        nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")
-          ? nextPath
-          : defaultDest;
+      const isAdmin = Boolean(payload.account?.isAdmin);
+      const defaultDest =
+        payload.redirectTo ?? (isAdmin ? "/admin/queue" : "/dashboard");
+      const hasSafeNext =
+        Boolean(nextPath) &&
+        nextPath!.startsWith("/") &&
+        !nextPath!.startsWith("//");
+      const allowedNext =
+        hasSafeNext &&
+        (isAdmin
+          ? nextPath!.startsWith("/admin")
+          : !nextPath!.startsWith("/admin"));
+      const destination = allowedNext ? nextPath! : defaultDest;
 
-      router.push(safeNext);
+      router.push(destination);
       router.refresh();
     } catch {
       setErrorMessage("Network error while signing in. Please try again.");

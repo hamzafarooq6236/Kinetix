@@ -18,7 +18,7 @@ export default async function OnboardingPage({
   }
 
   if (activeSession.account.isAdmin) {
-    redirect("/dashboard");
+    redirect("/admin/queue");
   }
 
   const resolvedParams = await searchParams;

@@ -40,6 +40,9 @@ export default async function DashboardPage() {
   if (!activeSession) {
     redirect("/signin");
   }
+  if (activeSession.account.isAdmin) {
+    redirect("/admin/queue");
+  }
 
   const gateState = await getDashboardGateState(activeSession.account.id);
   const {

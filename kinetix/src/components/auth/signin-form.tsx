@@ -15,6 +15,7 @@ interface SignInResponse {
     clientProfileStatus?: "Incomplete" | "Active" | null;
     freelancerProfileStatus?: "Incomplete" | "Active" | null;
   };
+  redirectTo?: string;
   error?: {
     code?: string;
     message?: string;
@@ -49,23 +50,31 @@ export function SignInForm({ nextPath }: SignInFormProps) {
         return;
       }
 
+      const isAdmin = Boolean(payload.account?.isAdmin);
       const activeProfileIncomplete =
-        (payload.account?.activeRole === "Client" &&
+        !isAdmin &&
+        ((payload.account?.activeRole === "Client" &&
           payload.account.clientProfileStatus !== "Active") ||
-        (payload.account?.activeRole === "Freelancer" &&
-          payload.account.freelancerProfileStatus !== "Active");
+          (payload.account?.activeRole === "Freelancer" &&
+            payload.account.freelancerProfileStatus !== "Active"));
 
-      const defaultDest = payload.account?.isAdmin
-        ? "/admin/queue"
+      const defaultDest = isAdmin
+        ? (payload.redirectTo ?? "/admin/queue")
         : activeProfileIncomplete
           ? "/onboarding"
-          : "/dashboard";
-      const safeNext =
-        nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")
-          ? nextPath
-          : defaultDest;
+          : (payload.redirectTo ?? "/dashboard");
+      const hasSafeNext =
+        Boolean(nextPath) &&
+        nextPath!.startsWith("/") &&
+        !nextPath!.startsWith("//");
+      const allowedNext =
+        hasSafeNext &&
+        (isAdmin
+          ? nextPath!.startsWith("/admin")
+          : !nextPath!.startsWith("/admin"));
+      const destination = allowedNext ? nextPath! : defaultDest;
 
-      router.push(safeNext);
+      router.push(destination);
       router.refresh();
     } catch {
       setErrorMessage("Network error while signing in. Please try again.");

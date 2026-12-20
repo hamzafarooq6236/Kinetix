@@ -38,9 +38,11 @@ export async function POST(request: Request) {
 
   try {
     const result = await signInAccount(parsed.data, request.headers);
+    const redirectTo = result.account.isAdmin ? "/admin/queue" : "/dashboard";
     return authJsonResponse(
       {
         account: result.account,
+        redirectTo,
       },
       { status: 200, setCookies: result.setCookies },
     );

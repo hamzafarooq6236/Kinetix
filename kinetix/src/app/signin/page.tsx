@@ -13,7 +13,7 @@ interface SignInPageProps {
 export default async function SignInPage({ searchParams }: SignInPageProps) {
   const session = await getCurrentSession();
   if (session) {
-    redirect("/dashboard");
+    redirect(session.account.isAdmin ? "/admin/queue" : "/dashboard");
   }
 
   const resolvedParams = await searchParams;

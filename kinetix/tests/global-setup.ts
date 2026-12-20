@@ -14,7 +14,7 @@ export default async function globalSetup() {
 
   const parsed = new URL(testDatabaseUrl);
   const dbName = parsed.pathname.replace(/^\//, "");
-  if (!dbName.endsWith("_test")) {
+  if (!/_test(?:_[a-z0-9-]+)?$/i.test(dbName)) {
     throw new Error(
       `Refusing to run test migrations against non-test database "${dbName}".`,
     );

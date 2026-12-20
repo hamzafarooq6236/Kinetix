@@ -6,6 +6,7 @@ import {
   FolderKanban,
   LayoutDashboard,
   ShieldCheck,
+  UserCog,
 } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
@@ -85,6 +86,14 @@ export default async function DashboardPage() {
           >
             <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
             <span>Home</span>
+          </Link>
+
+          <Link
+            href="/profile"
+            className="flex flex-col items-center gap-1 rounded-lg px-2.5 py-2 text-[11px] transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <UserCog className="h-4 w-4" aria-hidden="true" />
+            <span>Profile</span>
           </Link>
 
           <Link
@@ -265,6 +274,12 @@ export default async function DashboardPage() {
                     : "Your email and role profile are active and ready for projects and matching."}
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href="/profile"
+                  className="inline-flex items-center rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                >
+                  Profile &amp; active sessions
+                </Link>
                 <Link
                   href="/verify-email"
                   className="inline-flex items-center rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"

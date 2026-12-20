@@ -66,6 +66,7 @@ model Account {
   purposeTokens     PurposeToken[]
   clientProfile     ClientProfile?
   freelancerProfile FreelancerProfile?
+  loginAttempts     LoginAttempt[]
 }
 
 // Mapped to Better Auth `account` (`userId` -> `accountId`, `accountId` -> `providerAccountId`)
@@ -163,4 +164,19 @@ model FreelancerProfile {
   updatedAt       DateTime          @updatedAt
 
   account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+}
+
+// Login attempt ledger for rolling 15-minute lockout protection (R02 / Q5)
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  accountId String?
+  success   Boolean
+  ipAddress String?
+  at        DateTime @default(now())
+
+  account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull)
+
+  @@index([email, at])
+  @@index([accountId, at])
 }

@@ -1,0 +1,20 @@
+{
+  "identities": [
+    {
+      "name": "kinetix-local",
+      "credentials": [
+        {
+          "accessKey": "kinetix-local-access",
+          "secretKey": "kinetix-local-secret"
+        }
+      ],
+      "actions": [
+        "Admin",
+        "Read",
+        "List",
+        "Tagging",
+        "Write"
+      ]
+    }
+  ]
+}

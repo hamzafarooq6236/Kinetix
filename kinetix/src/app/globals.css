@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Albert Sans";
+  src: url("/fonts/albert-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Albert Sans";
+  src: url("/fonts/albert-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: "Albert Sans", system-ui, -apple-system, sans-serif;
+  --color-canvas: #f7f7fa;
+  --color-surface: #ffffff;
+  --color-rail: #1b1547;
+  --color-ink: #181728;
+  --color-muted: #5a5c72;
+  --color-hairline: #e6e7ee;
+  --color-accent: #6b5ce7;
+  --color-accent-soft: #efedfd;
+  --color-ok: #1b6b4b;
+  --color-ok-surface: #e9f6ef;
+  --color-fail: #a62639;
+  --color-fail-surface: #fdecef;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}

@@ -1,6 +1,10 @@
 import "server-only";
 import { render } from "@react-email/render";
 import { ConfirmEmailTemplate } from "./templates/confirm-email";
+import { ConfirmEmailChangeTemplate } from "./templates/confirm-email-change";
+import { EmailChangeAlertTemplate } from "./templates/email-change-alert";
+import { PasswordResetNoticeTemplate } from "./templates/password-reset-notice";
+import { ResetPasswordTemplate } from "./templates/reset-password";
 import {
   type VerificationDecisionOutcome,
   VerificationDecisionTemplate,
@@ -41,6 +45,144 @@ export async function sendConfirmEmail(
     idempotencyKey: `confirm-email-${input.tokenId}`,
     headers: {
       "X-Kinetix-Purpose": "ConfirmEmail",
+    },
+  });
+}
+
+export interface SendResetPasswordEmailInput {
+  to: string;
+  displayName: string;
+  resetUrl: string;
+  tokenId: string;
+}
+
+export async function sendResetPasswordEmail(
+  input: SendResetPasswordEmailInput,
+  transport: EmailTransport = getEmailTransport(),
+): Promise<EmailSendResult> {
+  const element = ResetPasswordTemplate({
+    displayName: input.displayName,
+    resetUrl: input.resetUrl,
+    expiresMinutes: 30,
+  });
+
+  const [html, text] = await Promise.all([
+    render(element),
+    render(element, { plainText: true }),
+  ]);
+
+  return transport.send({
+    to: input.to,
+    subject: "Reset your Kinetix passphrase",
+    html,
+    text,
+    idempotencyKey: `reset-password-${input.tokenId}`,
+    headers: {
+      "X-Kinetix-Purpose": "ResetPassword",
+    },
+  });
+}
+
+export interface SendPasswordResetNoticeInput {
+  to: string;
+  displayName: string;
+  signInUrl: string;
+  tokenId: string;
+}
+
+export async function sendPasswordResetNotice(
+  input: SendPasswordResetNoticeInput,
+  transport: EmailTransport = getEmailTransport(),
+): Promise<EmailSendResult> {
+  const element = PasswordResetNoticeTemplate({
+    displayName: input.displayName,
+    signInUrl: input.signInUrl,
+  });
+
+  const [html, text] = await Promise.all([
+    render(element),
+    render(element, { plainText: true }),
+  ]);
+
+  return transport.send({
+    to: input.to,
+    subject: "Your Kinetix passphrase was reset",
+    html,
+    text,
+    idempotencyKey: `reset-password-notice-${input.tokenId}`,
+    headers: {
+      "X-Kinetix-Purpose": "ResetPasswordNotice",
+    },
+  });
+}
+
+export interface SendConfirmEmailChangeInput {
+  to: string;
+  displayName: string;
+  confirmUrl: string;
+  tokenId: string;
+}
+
+export async function sendConfirmEmailChangeEmail(
+  input: SendConfirmEmailChangeInput,
+  transport: EmailTransport = getEmailTransport(),
+): Promise<EmailSendResult> {
+  const element = ConfirmEmailChangeTemplate({
+    displayName: input.displayName,
+    newEmail: input.to,
+    confirmUrl: input.confirmUrl,
+    expiresHours: 24,
+  });
+
+  const [html, text] = await Promise.all([
+    render(element),
+    render(element, { plainText: true }),
+  ]);
+
+  return transport.send({
+    to: input.to,
+    subject: "Confirm your new Kinetix email address",
+    html,
+    text,
+    idempotencyKey: `change-email-confirm-${input.tokenId}`,
+    headers: {
+      "X-Kinetix-Purpose": "ChangeEmailConfirm",
+    },
+  });
+}
+
+export interface SendEmailChangeAlertInput {
+  to: string;
+  displayName: string;
+  requestedNewEmail: string;
+  recoverUrl: string;
+  tokenId: string;
+}
+
+export async function sendEmailChangeAlert(
+  input: SendEmailChangeAlertInput,
+  transport: EmailTransport = getEmailTransport(),
+): Promise<EmailSendResult> {
+  const element = EmailChangeAlertTemplate({
+    displayName: input.displayName,
+    previousEmail: input.to,
+    requestedNewEmail: input.requestedNewEmail,
+    recoverUrl: input.recoverUrl,
+  });
+
+  const [html, text] = await Promise.all([
+    render(element),
+    render(element, { plainText: true }),
+  ]);
+
+  return transport.send({
+    to: input.to,
+    subject: "Security alert: email address change requested on Kinetix",
+    html,
+    text,
+    idempotencyKey: `change-email-alert-${input.tokenId}`,
+    headers: {
+      "X-Kinetix-Purpose": "ChangeEmailAlert",
     },
   });
 }

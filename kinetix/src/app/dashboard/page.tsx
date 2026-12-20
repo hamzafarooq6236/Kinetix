@@ -8,6 +8,7 @@ import {
   FolderKanban,
   Lock,
   Sparkles,
+  UserCog,
 } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
@@ -343,9 +344,18 @@ export default async function DashboardPage() {
 
           {/* Account summary & recent activity card */}
           <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
-            <h2 className="text-base font-medium text-[var(--color-rail)]">
-              Account & activity
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base font-medium text-[var(--color-rail)]">
+                Account &amp; activity
+              </h2>
+              <Link
+                href="/profile"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-accent)] hover:underline"
+              >
+                <UserCog className="h-3.5 w-3.5" aria-hidden="true" />
+                Profile &amp; sessions
+              </Link>
+            </div>
             <dl className="mt-3 divide-y divide-[var(--color-hairline)] text-sm">
               <div className="flex items-center justify-between py-2">
                 <dt className="text-[var(--color-muted)]">Email</dt>

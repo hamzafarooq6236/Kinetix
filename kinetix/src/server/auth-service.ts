@@ -8,7 +8,7 @@ import type {
   RoleProfileStatus,
 } from "@/generated/prisma/client";
 import {
-  SESSION_ABSOLUTE_MAX_SECONDS,
+  ACCOUNT_LOCKED_MESSAGE,
   auth,
 } from "@/server/auth/better-auth";
 import { db } from "@/server/infra/db";
@@ -31,6 +31,7 @@ import {
   validatePasswordLength,
   validatePublicStartingRole,
 } from "@/server/rules/auth";
+import { isSessionWithinAbsoluteCap } from "@/server/rules/session";
 
 export type AuthServiceErrorCode =
   | "INVALID_EMAIL"
@@ -40,13 +41,16 @@ export type AuthServiceErrorCode =
   | "PASSWORD_COMPROMISED"
   | "INVALID_STARTING_ROLE"
   | "EMAIL_ALREADY_EXISTS"
+  | "EMAIL_UNCHANGED"
   | "INVALID_CREDENTIALS"
+  | "ACCOUNT_LOCKED"
   | "ACCOUNT_SUSPENDED"
   | "INVALID_TOKEN"
   | "TOKEN_EXPIRED"
   | "TOKEN_ALREADY_USED"
   | "RATE_LIMITED"
   | "ACCOUNT_NOT_FOUND"
+  | "SESSION_NOT_FOUND"
   | "UNAUTHORIZED"
   | "ADMIN_REQUIRED"
   | "INTERNAL_ERROR";
@@ -570,6 +574,20 @@ export async function signInAccount(
     });
   } catch (error) {
     if (error instanceof APIError) {
+      if (error.body?.code === "ACCOUNT_LOCKED" || error.statusCode === 429) {
+        const retryHeader = error.headers
+          ? new Headers(error.headers).get("retry-after")
+          : null;
+        const retrySeconds = retryHeader ? Number(retryHeader) : NaN;
+        throw new AuthServiceError(
+          "ACCOUNT_LOCKED",
+          429,
+          error.body?.message ?? ACCOUNT_LOCKED_MESSAGE,
+          Number.isFinite(retrySeconds) && retrySeconds > 0
+            ? { retryAfterMs: retrySeconds * 1000 }
+            : undefined,
+        );
+      }
       throw new AuthServiceError(
         "INVALID_CREDENTIALS",
         401,
@@ -580,6 +598,18 @@ export async function signInAccount(
   }
 
   if (!response.ok) {
+    if (response.status === 429) {
+      const retryHeader = response.headers.get("retry-after");
+      const retrySeconds = retryHeader ? Number(retryHeader) : NaN;
+      throw new AuthServiceError(
+        "ACCOUNT_LOCKED",
+        429,
+        ACCOUNT_LOCKED_MESSAGE,
+        Number.isFinite(retrySeconds) && retrySeconds > 0
+          ? { retryAfterMs: retrySeconds * 1000 }
+          : undefined,
+      );
+    }
     throw new AuthServiceError(
       "INVALID_CREDENTIALS",
       401,
@@ -651,11 +681,8 @@ export async function getCurrentSession(
 
   const createdAt = new Date(sessionResult.session.createdAt);
   const expiresAt = new Date(sessionResult.session.expiresAt);
-  const nowMs = Date.now();
-  const absoluteCutoffMs =
-    createdAt.getTime() + SESSION_ABSOLUTE_MAX_SECONDS * 1000;
 
-  if (nowMs >= absoluteCutoffMs) {
+  if (!isSessionWithinAbsoluteCap(createdAt, new Date())) {
     await db.session.deleteMany({
       where: { token: sessionResult.session.token },
     });

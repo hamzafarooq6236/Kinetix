@@ -108,3 +108,13 @@ None of these deviations changes the behaviour required by `R01`–`R24`.
 | D6 | SDS "current increment": no Redis, outbox table, synchronous AI | Live Redis/BullMQ, real email, async jobs | Purpose of the rebuild |
 | D7 | SRS `CON-04`: Socket.IO | SSE for AI job progress (Socket.IO kept for Increment-2 chat) | Progress only flows one way |
 | D8 | SRS `CON-03` / `CON-04` version lines (Next 15, Prisma 6, Node 22, BullMQ 5) | Latest stable lines | Current, supported releases |
+
+## Part 4 — Amendments from the stack research spike (21 Dec 2026)
+
+| # | Area | Amendment |
+| :---: | --- | --- |
+| A1 | Object storage (Decision 9) | MinIO images are gone from Docker Hub and upstream is archived. Local Compose runs **SeaweedFS** in S3 mode (version-pinned). The bucket is created from Node at startup. The app still talks plain S3, so AWS S3 or R2 works through env vars. |
+| A2 | Gemini models (Decision 19) | `gemini-2.5-flash` was shut down on 2026-12-01, and `gemini-2.5-flash-lite` needs prior 2.5 usage. Defaults become **`gemini-3.8-flash`** (AG-01) and **`gemini-3.5-flash-lite`** (CAP-01/02/03/07), with `thinkingLevel` instead of `thinkingBudget`. These are configuration only, through `AiConfigVersion` v1. `gemini-embedding-001` stays. |
+| A3 | Versions (Q28) | Prisma pinned to **7.10.1** (npm `latest` is the 8 RC, which Better Auth does not support). TypeScript 7 conflicts with typescript-eslint (<6.1), so the Phase B spike applies the Q28 fallback, using Next's documented alias approach if viable. pgvector image pinned to `0.8.7-pg18`. Node 24 LTS. |
+| A4 | AI SDK 7 | `generateObject` is deprecated; structured output uses `generateText`/`streamText` with `Output.object` and Zod. |
+| A5 | Operate direction | Owner chose **Option B — Gate spine** (#22). The contract is in `.impeccable/surfaces/`. |

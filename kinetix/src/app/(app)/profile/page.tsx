@@ -45,7 +45,7 @@ function FreelancerPanel({ a }: { a: CurrentAccount }) {
           <Area label="Description" name="description" defaultValue={f?.description} maxLength={2000} required />
           <Field label="Skills" name="skills" defaultValue={f?.skills.join(", ")} hint="Separate skills with commas." required wide />
           <fieldset className="sm:col-span-2">
-            <legend className="text-[13px] font-bold">Work categories</legend>
+            <legend className="text-sm font-semibold">Work categories</legend>
             <div className="grid sm:grid-cols-2">{CATEGORIES.map((c) => <Check key={c} name="categories" value={c} defaultChecked={f?.categories.includes(c)}>{c}</Check>)}</div>
           </fieldset>
           <Choice label="Availability" name="availability" defaultValue={f?.availability} options={["Available", "Limited", "Unavailable"]} required />

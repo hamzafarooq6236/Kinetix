@@ -2,8 +2,9 @@ import { Bell, LogOut } from "lucide-react";
 import Link from "next/link";
 import { signOut, switchRole } from "@/app/actions";
 import { MobileNav, Sidebar, type NavRole } from "@/components/nav";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { initials } from "@/lib/format";
+import { Avatar } from "@/components/system";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
 import { requireAccount } from "@/lib/session";
 import { db } from "@/server/infra/db";
 
@@ -15,33 +16,34 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const unread = await db.notification.count({ where: { accountId: a.id, readAt: null } });
   const person = (
     <>
-      <div className="flex min-w-0 items-center gap-2.5">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#cfe2d9] text-[13px] font-bold text-[#214f42]" aria-hidden="true">{initials(a.displayName)}</span>
+      <div className="flex min-w-0 items-center gap-2.5 px-3">
+        <Avatar name={a.displayName} size={32} />
         <span className="min-w-0">
-          <strong className="block truncate text-sm">{a.displayName}</strong>
-          <small className="block text-xs text-muted-foreground">{a.isAdmin ? "Administrator" : a.emailConfirmedAt ? "Email confirmed" : "Email not confirmed"}</small>
+          <strong className="block truncate text-sm font-medium">{a.displayName}</strong>
+          <small className="block text-xs text-muted-foreground">{a.isAdmin ? "Administrator" : a.emailConfirmedAt ? `${role}, email confirmed` : "Email not confirmed"}</small>
         </span>
       </div>
-      <form action={signOut}><Button type="submit" variant="ghost" className="mt-2 w-full justify-start px-2 text-muted-foreground"><LogOut className="size-4" />Sign out</Button></form>
+      <form action={signOut}><Button type="submit" variant="ghost" className="mt-2 w-full justify-start px-3 text-muted-foreground"><LogOut className="size-4" />Sign out</Button></form>
     </>
   );
   return (
     <div className="flex min-h-dvh">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-card focus:p-3">Skip to content</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-card focus:p-3">Skip to content</a>
       <Sidebar role={role}>{person}</Sidebar>
       <div className="min-w-0 flex-1">
-        <header className="flex h-[68px] items-center gap-3 border-b bg-card px-4 sm:px-7">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/95 px-3 sm:px-6">
           <MobileNav role={role}>{person}</MobileNav>
-          <span className="hidden text-sm font-semibold sm:block">{role} workspace</span>
-          <div className="ml-auto flex items-center gap-2">
-            {canSwitch && <form action={switchRole}><input type="hidden" name="role" value={other} /><Button type="submit" variant="outline">Switch to {other}</Button></form>}
-            <Link href="/notifications" aria-label={`Notifications, ${unread} unread`} className={`${buttonVariants({ variant: "outline", size: "icon" })} relative`}>
-              <Bell className="size-5" />
-              {unread > 0 && <span className="absolute -top-1.5 -right-1.5 grid min-w-5 place-items-center rounded-full bg-primary px-1 text-[11px] font-bold text-white">{unread > 99 ? "99+" : unread}</span>}
+          <span className="text-sm text-muted-foreground"><span className="hidden sm:inline">{role} workspace</span></span>
+          <div className="ml-auto flex items-center gap-1">
+            {canSwitch && <form action={switchRole}><input type="hidden" name="role" value={other} /><Button type="submit" variant="outline" size="sm">Switch to {other}</Button></form>}
+            <ThemeToggle />
+            <Link href="/notifications" aria-label={`Notifications, ${unread} unread`} className="relative grid size-10 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground">
+              <Bell className="size-[18px]" aria-hidden="true" />
+              {unread > 0 && <span className="absolute top-1 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-lime px-1 font-mono text-[10px] font-semibold text-lime-ink">{unread > 99 ? "99+" : unread}</span>}
             </Link>
           </div>
         </header>
-        <main id="main" className="mx-auto max-w-[1280px] px-4 py-6 sm:px-7">{children}</main>
+        <main id="main" className="mx-auto max-w-[1320px] px-4 py-7 sm:px-8">{children}</main>
       </div>
     </div>
   );

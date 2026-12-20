@@ -46,13 +46,13 @@ export default async function TalentPage({ params }: { params: Promise<{ id: str
             const f = r.account.freelancerProfile, isInvited = invited.has(r.accountId);
             return <li key={r.id} className="grid gap-4 px-5 py-5">
               <div className="flex flex-wrap items-start gap-4">
-                <div className="min-w-0 flex-1"><h3 className="text-[15px] font-bold break-words">{r.position}. {r.account.displayName}</h3><p className="text-[13px] text-muted-foreground">{f?.headline}</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">{f?.skills.map((s) => <span key={s} className="rounded border px-2 py-0.5 text-[11px]">{s}</span>)}</div></div>
-                <div className="text-right"><strong className="block text-xl">{r.total}</strong><span className="text-xs text-muted-foreground">of 100</span></div>
+                <div className="min-w-0 flex-1"><h3 className="text-[0.9375rem] font-semibold break-words">{r.position}. {r.account.displayName}</h3><p className="text-sm text-muted-foreground">{f?.headline}</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">{f?.skills.map((s) => <span key={s} className="rounded border px-2 py-0.5 text-xs">{s}</span>)}</div></div>
+                <div className="text-right"><strong className="block font-mono text-2xl font-semibold">{r.total}</strong><span className="text-xs text-muted-foreground">of 100</span></div>
               </div>
               <div className="flex flex-wrap gap-2">{r.position <= MAX_INVITATIONS && <Tag tone="info">Top {MAX_INVITATIONS}</Tag>}{isInvited && <Tag tone="ok">Invited</Tag>}{r.decision !== "None" && r.decision !== "Invited" && <Status value={r.decision} />}{f && <Status value={f.availability} />}</div>
               <p className="text-sm leading-relaxed">{r.explanation ?? (r.position <= MAX_INVITATIONS ? "An explanation is unavailable. The score below is complete." : "Explanations are written for the first five candidates.")}</p>
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-md bg-muted p-3 text-xs sm:grid-cols-5">{PARTS.map(([key, label, weight]) => <div key={key}><dt className="text-muted-foreground">{label}, {weight}</dt><dd className="text-sm font-bold">{r[key]}</dd></div>)}</dl>
+              <dl className="grid gap-2.5 rounded-lg bg-muted p-3 sm:grid-cols-5 sm:gap-4">{PARTS.map(([key, label, weight]) => { const share = Number(weight.replace("%", "")), earned = Math.round(r[key] * share) / 100; return <div key={key} className="grid grid-cols-[1fr_auto] items-baseline gap-x-2 gap-y-1.5 sm:grid-cols-1"><dt className="text-xs text-muted-foreground">{label}, {weight}</dt><dd className="font-mono text-sm font-medium sm:order-3">{earned}<span className="text-xs font-normal text-muted-foreground"> of {share}</span></dd><dd className="col-span-2 h-1.5 overflow-hidden rounded-full bg-card sm:col-span-1" aria-hidden="true"><span className="block h-full rounded-full bg-foreground" style={{ width: `${r[key]}%` }} /></dd></div>; })}</dl>
               <ActionForm action={decideCandidate} hidden={{ projectId: id, resultId: r.id }} className="grid gap-3" footer={<div className="flex flex-wrap gap-2">
                 <Link href={`/passport/${r.accountId}`} className={buttonVariants({ variant: "outline", size: "sm" })}>View Passport<span className="sr-only"> of {r.account.displayName}</span></Link>
                 {r.decision !== "Shortlisted" && <Button type="submit" name="decision" value="Shortlisted" variant="outline" size="sm">Shortlist</Button>}

@@ -1,6 +1,9 @@
-export const Brand = () => (
-  <span className="flex items-center gap-2.5 text-[25px] font-bold tracking-tight">
-    <svg viewBox="0 0 29 33" className="h-8 w-7" fill="none" stroke="var(--primary)" strokeWidth="4" aria-hidden="true"><path d="M6 3v27M25 3 10 16.5 25 30" /></svg>
-    Kinetix
+export const Brand = ({ size = "md", compact }: { size?: "md" | "lg"; compact?: boolean }) => (
+  <span className={`flex items-center gap-2 font-semibold tracking-tight ${size === "lg" ? "text-2xl" : "text-lg"}`}>
+    <svg viewBox="0 0 24 24" className={size === "lg" ? "size-8" : "size-7"} aria-hidden="true">
+      <rect width="24" height="24" rx="6" fill="#0b0d12" className="dark:stroke-[#3a4150]" strokeWidth="1" />
+      <path d="M8 6v12M17 6l-6.2 6L17 18" fill="none" stroke="#c6f432" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <span className={compact ? "max-sm:sr-only" : undefined}>Kinetix</span>
   </span>
 );

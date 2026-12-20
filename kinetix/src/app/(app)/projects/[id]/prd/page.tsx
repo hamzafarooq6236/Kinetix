@@ -19,7 +19,7 @@ const FIELDS: Record<Narrative["suggestions"][number]["field"], string> = {
   references: "Reference assets", dependencies: "Dependencies", risks: "Risks and assumptions", communication: "Communication", startWindow: "Start window",
 };
 
-const Part = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="border-b py-4 first:pt-0 last:border-0 last:pb-0"><h3 className="mb-1.5 text-[15px] font-bold">{title}</h3><div className="text-sm leading-relaxed break-words whitespace-pre-line">{children}</div></section>;
+const Part = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="border-b py-4 first:pt-0 last:border-0 last:pb-0"><h3 className="mb-1.5 text-[0.9375rem] font-semibold">{title}</h3><div className="text-sm leading-relaxed break-words whitespace-pre-line">{children}</div></section>;
 const List = ({ items }: { items: string[] }) => <ul className="ml-5 list-disc whitespace-normal">{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
 
 function Scope({ b, n }: { b: Brief; n: Narrative }) {
@@ -72,7 +72,7 @@ export default async function PrdPage({ params, searchParams }: { params: Promis
         {n.questions.length > 0 && <Panel title="Questions to settle"><List items={n.questions} /></Panel>}
         {n.gaps.length > 0 && <Panel title="Make criteria observable"><List items={n.gaps} /></Panel>}
         {isLatest && n.suggestions.length > 0 && <Panel title="Suggested wording" flush>
-          <p className="border-b px-5 py-3 text-[13px] text-muted-foreground">A suggestion counts only after you add it to your brief and create a new version.</p>
+          <p className="border-b px-5 py-3 text-sm text-muted-foreground">A suggestion counts only after you add it to your brief and create a new version.</p>
           <ul className="divide-y">{n.suggestions.map((s) => <li key={s.field} className="flex flex-wrap items-center gap-3 px-5 py-4 text-sm"><div className="min-w-0 flex-1"><strong>{FIELDS[s.field]}</strong><p className="break-words text-muted-foreground">{s.text}</p></div>
             {current[s.field] ? <Tag tone="ok">In your brief</Tag> : <ActionForm action={applySuggestion} hidden={{ projectId: id, field: s.field, value: s.text }} submit="Use" variant="outline" size="sm" />}</li>)}</ul>
         </Panel>}
@@ -83,14 +83,14 @@ export default async function PrdPage({ params, searchParams }: { params: Promis
           {changed && <ActionForm action={regenerate} hidden={{ projectId: id }} submit={`Create version ${latest.version + 1}`} pending="Creating version..." variant="outline" full />}
         </Panel>}
         {canApprove && <Panel title="Your approval">
-          {v.creepFlags.length > 0 || v.lowConfidence ? <p className="mb-2 text-[13px] text-warning">Approving accepts the uncertainty shown on this page.</p> : null}
+          {v.creepFlags.length > 0 || v.lowConfidence ? <p className="mb-2 text-sm text-warning">Approving accepts the uncertainty shown on this page.</p> : null}
           <ActionForm action={approvePrd} hidden={{ projectId: id, versionId: v.id }} submit={v.status === "Draft" ? "Approve and run posting checks" : "Run posting checks again"} pending="Running checks..." full>
             <Check name="acknowledged">I reviewed version {v.version}, including its acceptance criteria, exclusions and indicators.</Check>
           </ActionForm>
           {!g.passed && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">This version cannot be approved yet. Complete the open checklist items in your brief.</p>}
         </Panel>}
         <Panel title="Checklist" aside={<Tag tone={g.passed ? "ok" : "warn"}>{g.completed} of 20</Tag>}>
-          <ul className="grid gap-2.5 text-[13px]">{g.items.map((i) => <li key={i.no} className="flex gap-2">{i.done ? <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label="Complete" /> : <CircleDashed className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-label="Open" />}<span>{i.label}{i.core && <span className="text-muted-foreground">, required</span>}{i.problem && <span className={`block text-xs ${i.core ? "text-danger" : "text-muted-foreground"}`}>{i.problem}</span>}</span></li>)}</ul>
+          <ul className="grid gap-2.5 text-sm">{g.items.map((i) => <li key={i.no} className="flex gap-2">{i.done ? <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label="Complete" /> : <CircleDashed className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-label="Open" />}<span>{i.label}{i.core && <span className="text-muted-foreground">, required</span>}{i.problem && <span className={`block text-xs ${i.core ? "text-danger" : "text-muted-foreground"}`}>{i.problem}</span>}</span></li>)}</ul>
         </Panel>
         <Panel title="Scope indicators">
           <Row label="Checklist coverage">{v.coverage}%</Row>
@@ -103,7 +103,7 @@ export default async function PrdPage({ params, searchParams }: { params: Promis
         </Panel>
         <Panel title="Terms"><Row label="Category">{b.category || "Not set"}</Row><Row label="Skills">{splitList(b.skills).join(", ") || "Not set"}</Row><Row label="Deadline">{day(b.deadline)}</Row><Row label="Revisions per milestone">{b.revisions ?? "Not set"}</Row></Panel>
         {screening && <Panel title="Posting screening" aside={<Status value={screening.status} />}><Row label="Checked">{when(screening.createdAt, a.timezone)}</Row>{screening.reasons.length > 0 && <Row label="Reasons">{screening.reasons.join(", ")}</Row>}{screening.reviewReason && <Row label="Administrator">{screening.reviewReason}</Row>}</Panel>}
-        <Panel title="Version history" flush><ul className="divide-y">{project.versions.map((x) => <li key={x.id} className="flex items-center justify-between gap-3 px-5 py-2 text-sm"><Link href={`/projects/${id}/prd?v=${x.version}`} aria-current={x.id === v.id ? "page" : undefined} className={`flex min-h-11 items-center ${x.id === v.id ? "font-bold" : "text-primary underline"}`}>Version {x.version}</Link><Status value={x.status} /></li>)}</ul></Panel>
+        <Panel title="Version history" flush><ul className="divide-y">{project.versions.map((x) => <li key={x.id} className="flex items-center justify-between gap-3 px-5 py-2 text-sm"><Link href={`/projects/${id}/prd?v=${x.version}`} aria-current={x.id === v.id ? "page" : undefined} className={`flex min-h-11 items-center ${x.id === v.id ? "font-semibold" : "underline"}`}>Version {x.version}</Link><Status value={x.status} /></li>)}</ul></Panel>
       </Stack>
     </Columns>
   </>;

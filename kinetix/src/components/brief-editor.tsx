@@ -50,7 +50,7 @@ export function BriefEditor({ projectId, initial }: { projectId: string; initial
           <Panel title="Milestones and acceptance">
             <ol className="grid gap-5">{brief.milestones.map((m, i) => (
               <li key={i} className="grid gap-4 border-b pb-5 sm:grid-cols-2">
-                <div className="flex items-center justify-between gap-3 sm:col-span-2"><h3 className="text-sm font-bold">Milestone {i + 1}</h3>
+                <div className="flex items-center justify-between gap-3 sm:col-span-2"><h3 className="text-sm font-semibold">Milestone {i + 1}</h3>
                   <Button type="button" variant="ghost" size="sm" onClick={() => set({ milestones: brief.milestones.filter((_, x) => x !== i) })}><Trash2 aria-hidden="true" />Remove<span className="sr-only"> milestone {i + 1}</span></Button></div>
                 <Field id={`m${i}-title`} name={`m${i}-title`} label="Title" maxLength={120} wide required value={m.title} onChange={(e) => setMilestone(i, { title: e.target.value })} />
                 <Field id={`m${i}-amount`} name={`m${i}-amount`} label="Amount (PKR)" type="number" min="0" step="0.01" inputMode="decimal" required value={m.amount || ""} onChange={(e) => setMilestone(i, { amount: number(e.target.value) ?? 0 })} />

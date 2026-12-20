@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Columns, Panel, Row, Stack, Status, Tag } from "@/components/kit";
-import { day, initials } from "@/lib/format";
+import { Avatar } from "@/components/system";
+import { day } from "@/lib/format";
 import type { passport } from "@/server/verification-service";
 
 export function PassportView({ p, children }: { p: Awaited<ReturnType<typeof passport>>; children?: ReactNode }) {
@@ -10,9 +11,9 @@ export function PassportView({ p, children }: { p: Awaited<ReturnType<typeof pas
       <Stack>
         <Panel title="Professional profile">
           <div className="mb-4 flex items-center gap-4">
-            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#cfe2d9] text-xl font-bold text-[#214f42]" aria-hidden="true">{initials(p.displayName)}</span>
+            <Avatar name={p.displayName} size={64} />
             <div className="min-w-0">
-              <h3 className="text-xl font-bold break-words">{p.displayName}</h3>
+              <h3 className="text-xl font-semibold break-words">{p.displayName}</h3>
               <p className="text-sm break-words text-muted-foreground">{p.headline}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Tag tone={p.identityStatus === "Approved" ? "ok" : "warn"}>Mock identity {p.identityStatus === "None" ? "not requested" : p.identityStatus.toLowerCase()}</Tag>
@@ -22,7 +23,7 @@ export function PassportView({ p, children }: { p: Awaited<ReturnType<typeof pas
             </div>
           </div>
           <Row label="Skills">{p.skills.join(", ")}</Row>
-          {p.portfolioUrl && <Row label="Portfolio"><a href={p.portfolioUrl} rel="noreferrer nofollow" target="_blank" className="break-all text-primary underline">{p.portfolioUrl}</a></Row>}
+          {p.portfolioUrl && <Row label="Portfolio"><a href={p.portfolioUrl} rel="noreferrer nofollow" target="_blank" className="break-all underline">{p.portfolioUrl}</a></Row>}
           <Row label="Completed projects">{p.completed}</Row>
           <Row label="Competency points">{p.points}</Row>
           <Row label="Reputation">{p.reputation} / 100{!p.completed && ", no work history yet"}</Row>

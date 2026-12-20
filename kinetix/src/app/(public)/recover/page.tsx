@@ -15,7 +15,7 @@ export default function Recover() {
       <ActionForm action={requestReset} submit="Send reset link" full>
         <Field id="reset-email" label="Email address" name="email" type="email" autoComplete="email" required />
       </ActionForm>
-      <h2 className="mt-9 mb-4 border-t pt-7 text-[17px] font-bold">Confirm your email</h2>
+      <h2 className="mt-9 mb-4 border-t pt-7 text-[0.9375rem] font-semibold">Confirm your email</h2>
       <ActionForm action={requestConfirmation} submit="Send a new confirmation link" variant="outline" full>
         <Field id="confirm-email" label="Email address" name="email" type="email" autoComplete="email" required />
       </ActionForm>

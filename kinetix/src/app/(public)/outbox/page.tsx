@@ -16,13 +16,13 @@ export default async function Outbox() {
     <>
       <h1 className={heading}>Local outbox</h1>
       <p className="mt-2 mb-5 text-sm text-muted-foreground">Emails queued by this demonstration. None were sent.</p>
-      <ul className="divide-y rounded-[10px] border">
+      <ul className="divide-y rounded-xl border">
         {messages.map((m) => (
-          <li key={m.id} className="p-4 text-[13px]">
+          <li key={m.id} className="p-4 text-sm">
             <strong className="block text-sm">{m.subject}</strong>
             <span className="block break-all text-muted-foreground">To {m.recipient}</span>
             <span className="block text-muted-foreground">{when(m.createdAt, "Asia/Karachi")}</span>
-            {m.link && <Link href={m.link} prefetch={false} className="mt-1 inline-flex min-h-11 items-center text-primary underline">Open link</Link>}
+            {m.link && <Link href={m.link} prefetch={false} className="mt-1 inline-flex min-h-11 items-center underline">Open link</Link>}
           </li>
         ))}
         {!messages.length && <li className="p-6 text-sm text-muted-foreground">No emails yet.</li>}

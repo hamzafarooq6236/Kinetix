@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Noto_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import { cookies } from "next/headers";
 import "./globals.css";
 
-const noto = Noto_Sans({ subsets: ["latin"], variable: "--font-noto" });
-export const metadata: Metadata = { title: { default: "Kinetix", template: "%s | Kinetix" }, description: "Verified freelance work, from a clear brief to an agreed outcome." };
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+export const metadata: Metadata = { title: { default: "Kinetix", template: "%s | Kinetix" }, description: "Freelancers and AI agents build your project. A person approves every delivery." };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={noto.variable}><body>{children}</body></html>;
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = (await cookies()).get("theme")?.value;
+  return <html lang="en" className={`${sans.variable} ${mono.variable} ${theme === "dark" || theme === "light" ? theme : ""}`}><body>{children}</body></html>;
 }

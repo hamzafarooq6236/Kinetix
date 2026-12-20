@@ -17,11 +17,12 @@ export default function Register() {
         <Field label="Email address" name="email" type="email" autoComplete="email" required />
         <Field label="Password" name="password" type="password" autoComplete="new-password" minLength={15} maxLength={128} hint="15 to 128 characters. A short sentence works well." required />
         <fieldset>
-          <legend className="mb-1.5 text-[13px] font-bold">Starting role</legend>
-          <div className="grid grid-cols-2 gap-2.5">
-            {["Client", "Freelancer"].map((role, i) => (
-              <label key={role} className="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-md border border-input/60 px-3 text-sm has-checked:border-primary has-checked:bg-secondary">
-                <input type="radio" name="role" value={role} defaultChecked={i === 0} className="size-[17px] accent-primary" />{role}
+          <legend className="mb-2 text-[0.8125rem] font-medium">I am here to</legend>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {([["Client", "Get a project built", "Post a brief, approve the plan and every delivery."], ["Freelancer", "Sell my work", "Offer services, with or without the agents you use."]] as const).map(([role, title, text], i) => (
+              <label key={role} className="relative grid cursor-pointer gap-1 rounded-xl border bg-card p-4 transition-colors duration-150 hover:border-input has-checked:border-foreground has-checked:ring-1 has-checked:ring-foreground">
+                <input type="radio" name="role" value={role} defaultChecked={i === 0} aria-label={role} className="absolute top-4 right-4 size-4 accent-foreground" />
+                <span className="text-sm font-semibold">{title}</span><span className="text-xs leading-relaxed text-muted-foreground">{text}</span>
               </label>
             ))}
           </div>

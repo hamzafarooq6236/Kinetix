@@ -17,10 +17,10 @@ const Item = ({ p }: { p: Opportunity }) => (
     <details>
       <summary className="flex cursor-pointer flex-wrap items-start gap-3">
         <div className="min-w-0 flex-1 basis-56">
-          <h3 className="text-[15px] font-bold break-words">{p.title}</h3>
-          <p className="mt-1 text-[13px] text-muted-foreground">{p.category}. {rupees(p.budget)}. Due {day(p.deadline)}.</p>
-          <div className="mt-2 flex flex-wrap gap-1.5">{p.skills.map((s) => <span key={s} className="rounded border px-2 py-0.5 text-[11px]">{s}</span>)}</div>
-          <span className="mt-2 block text-[13px] text-primary underline">Project details</span>
+          <h3 className="text-[0.9375rem] font-semibold break-words">{p.title}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">{p.category}. {rupees(p.budget)}. Due {day(p.deadline)}.</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">{p.skills.map((s) => <span key={s} className="rounded border px-2 py-0.5 text-xs">{s}</span>)}</div>
+          <span className="mt-2 block text-sm underline">Project details</span>
         </div>
         <div className="grid gap-1.5 sm:justify-items-end">
           <Tag tone={p.invited ? "ok" : "info"}>{p.invited ? "Invitation" : "Matched"}</Tag>

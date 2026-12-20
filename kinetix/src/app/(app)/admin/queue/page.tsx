@@ -31,7 +31,7 @@ async function Evidence({ zone }: { zone: string }) {
   return <Stack>{items.map((e) => <Panel key={e.id} title={e.title} aside={<Status value={e.status} />}>
     <Row label="Freelancer">{e.account.displayName}</Row><Row label="Issuer">{e.issuer}</Row><Row label="Skills">{e.skills.join(", ")}</Row><Row label="Issued">{day(e.issueDate)}</Row><Row label="Expires">{e.expiryDate ? day(e.expiryDate) : "No expiry stated"}</Row>
     <Row label="Issuer score">{e.issuerScore ?? "Not assessed"}</Row>{e.reference && <Row label="Credential reference">{e.reference}</Row>}<Row label="Submitted">{when(e.createdAt, zone)}</Row>{e.reason && <Row label="Earlier reason">{e.reason}</Row>}
-    <Row label="File"><a href={`/evidence/${e.id}`} className="text-primary underline">{e.fileName}</a></Row>
+    <Row label="File"><a href={`/evidence/${e.id}`} className="underline">{e.fileName}</a></Row>
     <p className="mt-2 text-xs text-muted-foreground">Opening the file is recorded in the audit history.</p>
     <ActionForm action={decideEvidence} hidden={{ id: e.id }} className="mt-4 grid gap-3" footer={e.status === "Pending" ? <Decide approve="Approved" reject="Rejected" /> : <Button type="submit" name="decision" value="Revoked" variant="destructive" className="w-fit">Revoke approval</Button>}><Reason id={e.id} /></ActionForm>
   </Panel>)}</Stack>;
@@ -50,7 +50,7 @@ async function Submissions({ zone }: { zone: string }) {
       return <Panel key={s.id} title={b.title} aside={<Status value={s.status} />}>
         <Row label="Client">{s.prdVersion.project.owner.displayName}</Row><Row label="PRD version">{s.prdVersion.version}</Row><Row label="Risk">{s.risk} / 100</Row><Row label="Confidence">{s.confidence.toFixed(2)}</Row>
         <Row label="Reasons">{s.reasons.join(", ") || "Low confidence"}</Row><Row label="Checked by">{providers.get(s.aiCallId) === "offline-rules" ? "Offline rules, no AI model" : "AI model and rules"}</Row><Row label="Submitted">{when(s.createdAt, zone)}</Row>
-        <details className="mt-3 rounded-md bg-muted p-4 text-sm" open><summary className="cursor-pointer font-bold">Submitted content</summary>
+        <details className="mt-3 rounded-md bg-muted p-4 text-sm" open><summary className="cursor-pointer font-semibold">Submitted content</summary>
           <dl className="mt-3 grid gap-3 leading-relaxed break-words whitespace-pre-line">{([["Goals", b.goals], ["Budget", b.budget === null ? "" : rupees(b.budget)], ["Deliverables", b.deliverables], ["Milestones", b.milestones.map((m) => `${m.title}: ${m.criteria}`).join("\n")], ["Constraints", b.constraints], ["Out of scope", b.exclusions], ["Target users", b.targetUsers], ["Success criteria", b.successCriteria], ["Technical preferences", b.technical], ["References", b.references], ["Dependencies", b.dependencies], ["Risks", b.risks], ["Communication", b.communication], ["Start window", b.startWindow]] as const).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt className="text-xs text-muted-foreground">{label}</dt><dd>{value}</dd></div>)}</dl></details>
         <ActionForm action={reviewHeld} hidden={{ id: s.id }} className="mt-4 grid gap-3" footer={<Decide approve="approve" reject="reject" yes="Accept and publish" />}><Reason id={s.id} /></ActionForm>
         <p className="mt-3 text-xs text-muted-foreground">A flag is evidence for review, not proof of fraud. This decision does not change the account.</p>

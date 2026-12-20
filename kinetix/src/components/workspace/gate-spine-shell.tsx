@@ -4,13 +4,19 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   Activity,
+  BadgeCheck,
   ClipboardCheck,
   LayoutDashboard,
   ShieldCheck,
 } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
-export type WorkspaceNavKey = "home" | "onboarding" | "verify" | "health";
+export type WorkspaceNavKey =
+  | "home"
+  | "onboarding"
+  | "verify"
+  | "passport"
+  | "health";
 
 export interface GateSpineStep {
   id: string;
@@ -46,6 +52,7 @@ const NAV_ITEMS: readonly {
   { key: "home", href: "/dashboard", label: "Home", Icon: LayoutDashboard },
   { key: "onboarding", href: "/onboarding", label: "Setup", Icon: ClipboardCheck },
   { key: "verify", href: "/verification", label: "Verify", Icon: ShieldCheck },
+  { key: "passport", href: "/passport", label: "Passport", Icon: BadgeCheck },
   { key: "health", href: "/health", label: "Health", Icon: Activity },
 ];
 

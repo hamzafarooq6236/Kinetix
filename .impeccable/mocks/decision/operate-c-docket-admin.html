@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Status docket</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet"><style>
+:root{--ground:#F7F7FA;--surface:#FFFFFF;--ink:#1B1547;--slate:#4B5165;--muted:#5F6478;--violet:#6B5CE7;--violet-h:#5A4BD6;--violet-soft:#EFEDFD;--line:#E6E7EE;--line-2:#D7D9E3;
+--silk:linear-gradient(90deg,#7FD8D0 0%,#C9B8F0 52%,#5B4FD6 100%);--silk-v:linear-gradient(180deg,#7FD8D0 0%,#C9B8F0 52%,#5B4FD6 100%);
+--ok:#17694D;--ok-s:#E4F4EC;--warn:#875400;--warn-s:#FFF3D9;--bad:#A8261B;--bad-s:#FDECEA;--info:#4A3FC0;--info-s:#EFEDFD}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Albert Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.5;color:var(--ink);background:var(--ground);overflow:hidden;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+b,strong,h1,h2,h3,h4,.m{font-weight:500}
+h1{font-size:24px;line-height:1.25;letter-spacing:-.02em}
+h2{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+h3{font-size:14px;line-height:1.35}
+.muted{color:var(--muted)}.slate{color:var(--slate)}.small{font-size:12.5px}.xs{font-size:12px}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.s{width:15px;height:15px}
+.row{display:flex;align-items:center;gap:8px}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}.col{display:flex;flex-direction:column}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:500 13.5px/1 "Albert Sans",sans-serif;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);white-space:nowrap}
+.btn.p{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.g{border-color:transparent;background:transparent;color:var(--violet)}
+.btn.o{border-color:var(--violet);color:var(--violet)}
+.btn.d{opacity:.55}
+.btn.sm{height:30px;padding:0 10px;font-size:12.5px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:#F0F1F5;color:var(--slate)}
+.chip i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.chip.ok{background:var(--ok-s);color:var(--ok)}.chip.warn{background:var(--warn-s);color:var(--warn)}.chip.bad{background:var(--bad-s);color:var(--bad)}.chip.v{background:var(--violet-soft);color:var(--info)}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid var(--line-2);border-radius:999px;font-size:12.5px;background:#fff}
+.tag.on{border-color:var(--violet);background:var(--violet-soft);color:var(--info)}
+.code{font-size:11.5px;letter-spacing:.02em;color:var(--muted);font-weight:500}
+.field{border:1px solid var(--line-2);border-radius:8px;background:#fff;padding:8px 10px;font-size:13.5px;min-height:36px}
+.lbl{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.hr{height:1px;background:var(--line)}
+.silk{height:6px;border-radius:999px;background:#ECEDF3;overflow:hidden;position:relative}
+.silk>s{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--silk);text-decoration:none}
+.ticks{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.ticks>i{height:8px;border-radius:2px;background:var(--silk);background-size:2000% 100%}
+.ticks>i.n{background:#E3E4EC}.ticks>i.a{background:var(--warn-s);outline:1px solid #E9C67A}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line)}
+.tabs>span{padding:9px 12px;font-size:13px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs>span.on{color:var(--ink);border-color:var(--violet)}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:500;color:var(--info);background:var(--violet-soft);flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:500;font-size:17px;letter-spacing:-.01em}
+.logo svg{width:22px;height:22px}
+.banner{border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.banner.bad{background:var(--bad-s);border:1px solid #F3C7C1}.banner.warn{background:var(--warn-s);border:1px solid #F0D9A6}.banner.v{background:var(--violet-soft);border:1px solid #D9D4FA}
+.bars .b{display:grid;grid-template-columns:118px 1fr 44px;gap:10px;align-items:center;font-size:12.5px}
+.bars .b+.b{margin-top:7px}
+.dflt{font-size:11.5px;color:var(--warn);font-weight:500}
+table{border-collapse:collapse;width:100%}
+th{font-size:11.5px;text-align:left;color:var(--muted);font-weight:500;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+td.n,th.n{text-align:right}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.pane-scroll{overflow:hidden}
+.sel{background:var(--violet-soft)}
+.mob{display:none}
+@media (max-width:600px){.desk{display:none!important}.mob{display:flex}table.cands th:nth-child(n+3):nth-child(-n+7),table.cands td:nth-child(n+3):nth-child(-n+7){display:none}}
+
+.app{display:grid;grid-template-columns:224px 1fr;height:100vh}
+.side{background:#F1EFFC;border-right:1px solid #E1DDF8;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.side .logo{padding:0 8px 18px}
+.side span.n{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--slate);font-weight:500;font-size:13.5px}
+.side span.n.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(27,21,71,.06)}
+.side .grp{font-size:11.5px;color:var(--muted);padding:14px 10px 4px;font-weight:500}
+.main{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.docket{background:#fff;border-bottom:1px solid var(--line);padding:16px 28px 14px}
+.stats{display:flex;gap:0;margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stats>div{flex:1;padding:10px 14px;border-left:1px solid var(--line);min-width:0}
+.stats>div:first-child{border-left:0;flex:2.2}
+.stats .k{font-size:11.5px;color:var(--muted);font-weight:500}.stats .v{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.split{display:grid;overflow:hidden}
+.pane{padding:20px 28px;overflow:hidden}
+.pane+.pane{border-left:1px solid var(--line);background:#fff}
+.mtop{display:none}
+@media (max-width:600px){.app{grid-template-columns:1fr;grid-template-rows:56px 1fr}.side{display:none}.mtop{display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#F1EFFC;border-bottom:1px solid #E1DDF8}
+.docket{padding:14px 16px}.stats{flex-wrap:wrap}.stats>div{flex:1 1 50%!important;border-top:1px solid var(--line)}.stats>div:first-child{flex:1 1 100%!important;border-top:0}.stats>div:nth-child(2){border-left:0}.split{grid-template-columns:1fr!important}.pane{padding:14px 16px}.pane+.pane{display:none}}
+@media (max-width:600px){.split>.pane:first-child{display:none}.split>.pane:nth-child(2){display:flex}}</style></head><body><div class="app"><aside class="side"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 3h5v8l8-8h6L12 13l10 8h-7l-7-6v6H3z" fill="#1B1547"/></svg>Kinetix</div><div class="grp">Review</div><span class="n on"><svg class="ico " viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>Queue</span><span class="n "><svg class="ico " viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Held postings</span><div class="grp">AI service</div><span class="n "><svg class="ico " viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>Registry</span><span class="n "><svg class="ico " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jobs</span><span class="n "><svg class="ico " viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Audit log</span><div style="flex:1"></div><div class="row" style="padding:8px"><div class="av">A</div><span class="small">admin.qa</span></div></aside><div class="mtop"><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 3h5v8l8-8h6L12 13l10 8h-7l-7-6v6H3z" fill="#1B1547"/></svg>Kinetix</div><svg class="ico " viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div><div class="main"><section class="docket"><div class="row sp wrap" style="gap:10px"><div class="col" style="gap:2px"><div class="xs muted">Admin · Control tower</div><h1>Review queue</h1></div><div class="row desk" style="gap:8px"><span class="btn sm">Purpose-gated audit log</span></div></div><div class="stats"><div><div class="k">Open items</div><div class="v">6</div><div class="silk" style="margin-top:8px"><s style="width:40%"></s></div></div><div><div class="k">Evidence</div><div class="v">3</div></div><div><div class="k">Identity</div><div class="v">2</div></div><div><div class="k">Held postings</div><div class="v">1</div><div class="xs" style="color:var(--bad)">Risk 72</div></div></div></section><div class="split" style="grid-template-columns:320px 1fr 300px"><div class="pane" style="padding:0;background:#fff;border-right:1px solid var(--line)"><div class="sel" style="padding:11px 14px;border-bottom:1px solid var(--line)"><div class="row sp"><span class="chip v">Evidence</span><span class="xs muted">2h ago</span></div>
+<div style="margin-top:5px"><b>Sana Tariq</b></div><div class="small slate">AWS Certified Developer · PDF 1.2 MB</div></div><div class="" style="padding:11px 14px;border-bottom:1px solid var(--line)"><div class="row sp"><span class="chip bad">Held posting</span><span class="xs muted">3h ago</span></div>
+<div style="margin-top:5px"><b>Shifa Pharmacies</b></div><div class="small slate">POS & inventory sync · v2 · risk 72</div></div><div class="" style="padding:11px 14px;border-bottom:1px solid var(--line)"><div class="row sp"><span class="chip ">Identity</span><span class="xs muted">5h ago</span></div>
+<div style="margin-top:5px"><b>Mehwish Raza</b></div><div class="small slate">MOCK-PK-7731-QA</div></div><div class="" style="padding:11px 14px;border-bottom:1px solid var(--line)"><div class="row sp"><span class="chip v">Evidence</span><span class="xs muted">1d ago</span></div>
+<div style="margin-top:5px"><b>Usman Ghani</b></div><div class="small slate">PostgreSQL Professional · PNG</div></div><div class="" style="padding:11px 14px;border-bottom:1px solid var(--line)"><div class="row sp"><span class="chip ">Identity</span><span class="xs muted">1d ago</span></div>
+<div style="margin-top:5px"><b>Hira Saeed</b></div><div class="small slate">MOCK-PK-2208-LHR</div></div><div class="" style="padding:11px 14px;border-bottom:1px solid var(--line)"><div class="row sp"><span class="chip v">Evidence</span><span class="xs muted">2d ago</span></div>
+<div style="margin-top:5px"><b>Fatima Noor</b></div><div class="small slate">HL7 FHIR Fundamentals · JPEG</div></div></div><div class="pane col" style="gap:12px"><div class="banner v small" style="padding:8px 12px;align-items:center"><svg class="ico s" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Audited view.</b> EVIDENCE_VIEWED recorded 14:02 by admin.qa · stream opened from private storage</span></div><div style="background:#fff;border:1px solid var(--line-2);border-radius:4px;aspect-ratio:1.414/1;width:100%;max-width:560px;margin:0 auto;padding:34px 40px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(27,21,71,.08)">
+<div class="row sp"><div class="xs muted" style="letter-spacing:.08em">CERTIFICATE OF COMPLETION</div><div class="xs muted">Credential ID AWS-DVA-55821</div></div>
+<div><div class="small slate">This certifies that</div><div style="font-size:26px;font-weight:500;letter-spacing:-.02em;margin:4px 0">Sana Tariq</div><div class="small slate">has passed the examination for</div><div style="font-size:17px;font-weight:500;margin-top:4px">AWS Certified Developer – Associate</div></div>
+<div class="row sp xs muted"><span>Issued 14 Aug 2025</span><span>Valid until 14 Aug 2028</span></div></div></div><div class="pane"><div class="col" style="gap:10px">
+<div class="row sp"><h2>Decision</h2><span class="chip">Pending</span></div>
+<div class="col small" style="gap:6px"><div class="row sp"><span class="muted">File type</span><span>PDF · magic bytes verified</span></div><div class="row sp"><span class="muted">Issuer</span><span>Amazon Web Services</span></div><div class="row sp"><span class="muted">Expiry</span><span>14 Aug 2028</span></div><div class="row sp"><span class="muted">Points if approved</span><span>+5 (1 of 4)</span></div></div>
+<div><div class="lbl">Reason (required)</div><div class="field muted" style="min-height:64px">Credential ID matches issuer format…</div></div>
+<div class="row" style="gap:8px"><span class="btn p">Approve</span><span class="btn">Reject</span></div></div></div></div></div></div></body></html>

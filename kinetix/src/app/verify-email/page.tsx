@@ -7,11 +7,15 @@ import {
   confirmEmail,
   getCurrentSession,
 } from "@/server/auth-service";
+import { confirmEmailChange } from "@/server/session-service";
 
 export const dynamic = "force-dynamic";
 
 interface VerifyEmailPageProps {
-  searchParams: Promise<{ token?: string | string[] }>;
+  searchParams: Promise<{
+    token?: string | string[];
+    type?: string | string[];
+  }>;
 }
 
 export default async function VerifyEmailPage({
@@ -21,23 +25,36 @@ export default async function VerifyEmailPage({
   const rawToken = Array.isArray(resolvedParams.token)
     ? resolvedParams.token[0]
     : resolvedParams.token;
+  const rawType = Array.isArray(resolvedParams.type)
+    ? resolvedParams.type[0]
+    : resolvedParams.type;
+  const isEmailChange = rawType === "email-change";
 
   let outcome:
-    | { kind: "confirmed"; email: string }
-    | { kind: "error"; message: string }
+    | { kind: "confirmed"; email: string; isEmailChange: boolean }
+    | { kind: "error"; message: string; isEmailChange: boolean }
     | { kind: "idle" } = { kind: "idle" };
 
   if (rawToken && rawToken.trim().length > 0) {
     try {
-      const confirmed = await confirmEmail(rawToken);
-      outcome = { kind: "confirmed", email: confirmed.email };
+      const confirmed = isEmailChange
+        ? await confirmEmailChange(rawToken)
+        : await confirmEmail(rawToken);
+      outcome = {
+        kind: "confirmed",
+        email: confirmed.email,
+        isEmailChange,
+      };
     } catch (error) {
       if (error instanceof AuthServiceError) {
-        outcome = { kind: "error", message: error.message };
+        outcome = { kind: "error", message: error.message, isEmailChange };
       } else {
         outcome = {
           kind: "error",
-          message: "Unable to verify this confirmation link right now.",
+          message: isEmailChange
+            ? "Unable to confirm this email address change right now."
+            : "Unable to verify this confirmation link right now.",
+          isEmailChange,
         };
       }
     }
@@ -75,20 +92,36 @@ export default async function VerifyEmailPage({
           >
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <div className="text-sm leading-relaxed">
-              <p className="font-medium">Email confirmed</p>
+              <p className="font-medium">
+                {outcome.isEmailChange
+                  ? "Email address updated"
+                  : "Email confirmed"}
+              </p>
               <p className="mt-1 text-[var(--color-ink)]">
                 <span className="font-medium">{outcome.email}</span> is now
-                verified. You can continue directly to your Kinetix workspace.
+                {outcome.isEmailChange
+                  ? " your verified primary account email."
+                  : " verified. You can continue directly to your Kinetix workspace."}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-3">
             <Link
-              href={session ? "/dashboard" : "/signin"}
+              href={
+                session
+                  ? outcome.isEmailChange
+                    ? "/profile"
+                    : "/dashboard"
+                  : "/signin"
+              }
               className="inline-flex items-center justify-center rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
-              {session ? "Open dashboard" : "Sign in to continue"}
+              {session
+                ? outcome.isEmailChange
+                  ? "Return to profile"
+                  : "Open dashboard"
+                : "Sign in to continue"}
             </Link>
           </div>
         </div>

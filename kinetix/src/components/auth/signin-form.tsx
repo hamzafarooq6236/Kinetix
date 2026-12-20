@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
@@ -106,12 +107,20 @@ export function SignInForm({ nextPath }: SignInFormProps) {
       </div>
 
       <div className="space-y-1.5">
-        <label
-          htmlFor="signin-password"
-          className="block text-sm font-medium text-[var(--color-ink)]"
-        >
-          Passphrase
-        </label>
+        <div className="flex items-center justify-between gap-2">
+          <label
+            htmlFor="signin-password"
+            className="block text-sm font-medium text-[var(--color-ink)]"
+          >
+            Passphrase
+          </label>
+          <Link
+            href="/recover"
+            className="text-xs font-medium text-[var(--color-accent)] hover:underline"
+          >
+            Forgot passphrase?
+          </Link>
+        </div>
         <div className="relative">
           <input
             id="signin-password"

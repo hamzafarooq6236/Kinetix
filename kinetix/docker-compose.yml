@@ -42,6 +42,8 @@ services:
       - -s3
       - -s3.port=8333
       - -s3.config=/etc/seaweedfs/s3.json
+      - -master.volumeSizeLimitMB=256
+      - -volume.max=64
     ports:
       - "127.0.0.1:9000:8333"
     volumes:

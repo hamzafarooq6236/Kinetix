@@ -7,7 +7,9 @@ import {
   getQueueConnection,
   getRedisPrefix,
 } from "../server/infra/redis";
+import { resolveAiProvider } from "../server/infra/ai-provider";
 import { ensureBuckets } from "../server/infra/storage";
+import { createAiWorker } from "./ai-runtime";
 import {
   MAINTENANCE_QUEUE_NAME,
   processHousekeepingJob,
@@ -56,8 +58,25 @@ async function main() {
 
   await maintenanceWorker.waitUntilReady();
 
+  const aiConnection = createWorkerConnection();
+  const aiPublisher = createWorkerConnection();
+  const aiWorker = createAiWorker({
+    connection: aiConnection,
+    publisher: aiPublisher,
+    prefix,
+  });
+  aiWorker.on("error", (err) => {
+    console.error("[kinetix-worker] ai worker error:", err);
+  });
+  await aiWorker.waitUntilReady();
+  if (!resolveAiProvider()) {
+    console.warn(
+      "[kinetix-worker] GEMINI_API_KEY is not set: AI jobs will fail with AI_UNAVAILABLE (no offline fallback).",
+    );
+  }
+
   console.log(
-    `[kinetix-worker] ready (prefix=${prefix}, buckets=${buckets.join(",")}, schedulers=credential-expiry,tmp-upload-cleanup)`,
+    `[kinetix-worker] ready (prefix=${prefix}, buckets=${buckets.join(",")}, schedulers=credential-expiry,tmp-upload-cleanup, ai-concurrency=2)`,
   );
 
   let shuttingDown = false;
@@ -66,6 +85,9 @@ async function main() {
     shuttingDown = true;
     console.log(`[kinetix-worker] received ${signal}, draining gracefully...`);
     try {
+      await aiWorker.close();
+      await aiConnection.quit();
+      await aiPublisher.quit();
       await maintenanceWorker.close();
       await maintenanceQueue.close();
       await workerConnection.quit();

@@ -308,3 +308,88 @@ model TempUpload {
 
   @@index([status, createdAt])
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Ticket #10 — AI job runtime (Module 10). Additive block; no edits to models above.
+// `AiJob.accountId` is intentionally an indexed column without a Prisma relation so
+// this block never touches `Account` (eases merging with parallel tickets).
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum AiJobStatus {
+  Queued
+  Running
+  Retrying
+  Completed
+  Failed
+  BudgetExhausted
+}
+
+// Versioned per-function AI configuration. `.env` seeds v1 only when the table is empty (Q15).
+model AiConfigVersion {
+  id           String   @id @default(cuid())
+  functionId   String
+  version      Int
+  model        String
+  instructions String
+  threshold    Float
+  settings     Json?
+  reason       String
+  source       String   @default("admin")
+  createdById  String?
+  createdAt    DateTime @default(now())
+
+  jobs AiJob[]
+
+  @@unique([functionId, version])
+  @@index([functionId, createdAt])
+}
+
+model AiJob {
+  id               String      @id
+  accountId        String
+  functionId       String
+  status           AiJobStatus @default(Queued)
+  idempotencyKey   String
+  input            Json
+  configVersionId  String
+  provider         String?
+  model            String?
+  attempts         Int         @default(0)
+  schemaFailures   Int         @default(0)
+  result           Json?
+  confidence       Float?
+  needsHumanReview Boolean     @default(false)
+  errorCode        String?
+  errorMessage     String?
+  deadlineAt       DateTime
+  startedAt        DateTime?
+  finishedAt       DateTime?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  configVersion AiConfigVersion @relation(fields: [configVersionId], references: [id], onDelete: Restrict)
+  usage         AiTokenUsage[]
+
+  @@index([accountId, createdAt])
+  @@index([accountId, functionId, idempotencyKey])
+  @@index([status, createdAt])
+}
+
+// Per-attempt token usage from provider responses; drives the global monthly budget (Q14).
+model AiTokenUsage {
+  id           String   @id @default(cuid())
+  jobId        String
+  periodMonth  String
+  provider     String
+  model        String
+  attempt      Int
+  inputTokens  Int
+  outputTokens Int
+  totalTokens  Int
+  createdAt    DateTime @default(now())
+
+  job AiJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([periodMonth])
+  @@index([jobId])
+}

@@ -1,7 +1,9 @@
 import { notFound, redirect } from "next/navigation";
+import { ScopeScribeRail } from "@/components/scopescribe/scopescribe-rail";
 import { ScopeScribeStudio } from "@/components/scopescribe/scopescribe-studio";
 import { getCurrentSession } from "@/server/auth-service";
 import { verifyCanCreateOrPublishPrd } from "@/server/onboarding-service";
+import { getScopeScribeConversation } from "@/server/scopescribe-chat-service";
 import { ScopingServiceError, getProjectStudio } from "@/server/scoping-service";
 
 export const dynamic = "force-dynamic";
@@ -34,13 +36,23 @@ export default async function ProjectPrdPage({
     }
     throw error;
   }
-  const gate = await verifyCanCreateOrPublishPrd(accountId);
+  const [gate, conversation] = await Promise.all([
+    verifyCanCreateOrPublishPrd(accountId),
+    getScopeScribeConversation(accountId, studio.project.id),
+  ]);
 
   return (
     <ScopeScribeStudio
       initialStudio={studio}
       canEdit={gate.allowed}
       lockedReason={gate.allowed ? null : gate.message}
+      rail={
+        <ScopeScribeRail
+          projectId={studio.project.id}
+          initialConversation={conversation}
+          canEdit={gate.allowed}
+        />
+      }
     />
   );
 }

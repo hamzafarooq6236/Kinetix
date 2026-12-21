@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -49,6 +51,22 @@ export interface ScopeScribeStudioSlots {
   indicators?: ReactNode;
   /** 360px right column: AG-01 interview rail and checklist inspector (#13, #14). */
   rail?: ReactNode;
+}
+
+export interface ScopeScribeStudioBridge {
+  draftRevision: number;
+  dirty: boolean;
+  canEdit: boolean;
+  /** Persists unsaved canvas edits if dirty and returns the latest revision, or null on failure. */
+  ensureDraftSaved: () => Promise<number | null>;
+  /** Applies a server-returned studio snapshot (e.g. after Adopt into Draft) into the canvas. */
+  applyAdoptedStudio: (next: ProjectStudioDto, adoptedSection?: PrdTextSectionKey) => void;
+}
+
+const ScopeScribeStudioContext = createContext<ScopeScribeStudioBridge | null>(null);
+
+export function useScopeScribeStudio(): ScopeScribeStudioBridge | null {
+  return useContext(ScopeScribeStudioContext);
 }
 
 interface ScopeScribeStudioProps extends ScopeScribeStudioSlots {
@@ -308,6 +326,52 @@ export function ScopeScribeStudio({
     }
   };
 
+  const ensureDraftSaved = useCallback(async (): Promise<number | null> => {
+    if (!dirty) return studio.draftRevision;
+    if (!canEdit || busy) return null;
+    if (budgetError) {
+      setSaveState({ kind: "error", message: `Budget: ${budgetError}` });
+      return null;
+    }
+    setSaveState({ kind: "saving", label: "Saving draft…" });
+    try {
+      const next = await persistDraft();
+      if (!next) return null;
+      setSaveState({ kind: "saved", message: "Draft saved." });
+      return next.draftRevision;
+    } catch {
+      setSaveState({
+        kind: "error",
+        message: "The draft could not be saved. Check your connection.",
+      });
+      return null;
+    }
+  }, [budgetError, busy, canEdit, dirty, persistDraft, studio.draftRevision]);
+
+  const applyAdoptedStudio = useCallback(
+    (next: ProjectStudioDto, adoptedSection?: PrdTextSectionKey) => {
+      applyServerStudio(next);
+      setSaveState({
+        kind: "saved",
+        message: adoptedSection
+          ? `Adopted suggestion into ${PRD_FIELD_LABELS[adoptedSection]}.`
+          : "Adopted suggestion into the draft.",
+      });
+    },
+    [applyServerStudio],
+  );
+
+  const studioBridge = useMemo<ScopeScribeStudioBridge>(
+    () => ({
+      draftRevision: studio.draftRevision,
+      dirty,
+      canEdit,
+      ensureDraftSaved,
+      applyAdoptedStudio,
+    }),
+    [applyAdoptedStudio, canEdit, dirty, ensureDraftSaved, studio.draftRevision],
+  );
+
   const reloadFromServer = async () => {
     setSaveState({ kind: "saving", label: "Reloading…" });
     try {
@@ -369,7 +433,8 @@ export function ScopeScribeStudio({
           : `Draft saved${latestVersion ? ` · latest version v${latestVersion}` : ""}.`;
 
   return (
-    <GateSpineShell
+    <ScopeScribeStudioContext.Provider value={studioBridge}>
+      <GateSpineShell
       activeNav="projects"
       wide
       spineEyebrow={`PRD draft · ${latestVersion ? `v${latestVersion} saved` : "no versions yet"}`}
@@ -737,5 +802,6 @@ export function ScopeScribeStudio({
         {rail ? <aside aria-label="ScopeScribe assistant" className="min-w-0">{rail}</aside> : null}
       </div>
     </GateSpineShell>
+    </ScopeScribeStudioContext.Provider>
   );
 }

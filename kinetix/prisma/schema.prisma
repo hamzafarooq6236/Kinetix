@@ -529,24 +529,27 @@ enum ScopeScribeTurnStatus {
 }
 
 enum ScopeScribeSuggestionStatus {
-  Provisional
+  Pending
   Adopted
   Dismissed
 }
 
 model ScopeScribeTurn {
-  id           String                @id @default(cuid())
-  projectId    String
-  accountId    String
-  message      String
-  status       ScopeScribeTurnStatus @default(Pending)
-  aiJobId      String?
-  reply        String?
-  questions    Json                  @default("[]")
-  errorCode    String?
-  errorMessage String?
-  createdAt    DateTime              @default(now())
-  updatedAt    DateTime              @updatedAt
+  id               String                @id @default(cuid())
+  projectId        String
+  accountId        String
+  message          String
+  status           ScopeScribeTurnStatus @default(Pending)
+  aiJobId          String?
+  configVersionId  String?
+  reply            String?
+  questions        Json                  @default("[]")
+  confidence       Float?
+  needsHumanReview Boolean               @default(false)
+  errorCode        String?
+  errorMessage     String?
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
 
   suggestions ScopeScribeSuggestion[]
 
@@ -562,7 +565,7 @@ model ScopeScribeSuggestion {
   section         String
   text            String
   rationale       String
-  status          ScopeScribeSuggestionStatus @default(Provisional)
+  status          ScopeScribeSuggestionStatus @default(Pending)
   adoptedAt       DateTime?
   adoptedRevision Int?
   createdAt       DateTime                    @default(now())

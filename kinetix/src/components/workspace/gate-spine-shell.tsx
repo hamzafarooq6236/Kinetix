@@ -3,11 +3,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  Activity,
   BadgeCheck,
   ClipboardCheck,
   LayoutDashboard,
+  ScrollText,
   ShieldCheck,
+  UserCog,
 } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
@@ -16,6 +17,7 @@ export type WorkspaceNavKey =
   | "onboarding"
   | "verify"
   | "passport"
+  | "profile"
   | "health";
 
 export interface GateSpineStep {
@@ -23,6 +25,7 @@ export interface GateSpineStep {
   label: string;
   detail?: string;
   done: boolean;
+  href?: string;
 }
 
 export interface GateSpineChip {
@@ -32,6 +35,7 @@ export interface GateSpineChip {
 
 export interface GateSpineShellProps {
   activeNav: WorkspaceNavKey;
+  isAdmin?: boolean;
   spineEyebrow: string;
   spineTitle: string;
   spineChip?: GateSpineChip;
@@ -43,29 +47,38 @@ export interface GateSpineShellProps {
   children: ReactNode;
 }
 
-const NAV_ITEMS: readonly {
+interface NavItemConfig {
   key: WorkspaceNavKey;
   href: string;
   label: string;
   Icon: typeof LayoutDashboard;
-}[] = [
+}
+
+const MARKETPLACE_NAV_ITEMS: readonly NavItemConfig[] = [
   { key: "home", href: "/dashboard", label: "Home", Icon: LayoutDashboard },
   { key: "onboarding", href: "/onboarding", label: "Setup", Icon: ClipboardCheck },
   { key: "verify", href: "/verification", label: "Verify", Icon: ShieldCheck },
   { key: "passport", href: "/passport", label: "Passport", Icon: BadgeCheck },
-  { key: "health", href: "/health", label: "Health", Icon: Activity },
+  { key: "profile", href: "/profile", label: "Profile", Icon: UserCog },
+];
+
+const ADMIN_NAV_ITEMS: readonly NavItemConfig[] = [
+  { key: "home", href: "/admin/queue", label: "Queue", Icon: ClipboardCheck },
+  { key: "verify", href: "/admin/audit", label: "Audit", Icon: ScrollText },
+  { key: "profile", href: "/profile", label: "Profile", Icon: UserCog },
 ];
 
 const CHIP_TONE_CLASSES: Record<GateSpineChip["tone"], string> = {
-  neutral: "bg-[#F0F1F5] text-[#4B5165]",
+  neutral: "bg-[#F0F1F5] text-[var(--color-slate)]",
   ok: "bg-[var(--color-ok-surface)] text-[var(--color-ok)]",
   warn: "bg-[var(--color-warn-surface)] text-[var(--color-warn)]",
   fail: "bg-[var(--color-fail-surface)] text-[var(--color-fail)]",
-  accent: "bg-[var(--color-accent-soft)] text-[var(--color-accent)]",
+  accent: "bg-[var(--color-accent-soft)] text-[var(--color-accent-ink)]",
 };
 
 export function GateSpineShell({
   activeNav,
+  isAdmin = false,
   spineEyebrow,
   spineTitle,
   spineChip,
@@ -77,25 +90,31 @@ export function GateSpineShell({
   children,
 }: GateSpineShellProps) {
   const clampedPercent = Math.max(0, Math.min(100, Math.round(progressPercent)));
+  const navItems = isAdmin ? ADMIN_NAV_ITEMS : MARKETPLACE_NAV_ITEMS;
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink)] md:flex-row">
-      {/* Midnight-indigo icon rail (collapses to bottom tab bar on mobile) */}
+      <a href="#workspace-main" className="skip-link">
+        Skip to main content
+      </a>
+
+      {/* Midnight-indigo icon rail (bottom tab bar on phones) */}
       <nav
-        aria-label="Primary navigation"
-        className="sticky bottom-0 z-30 order-last flex h-[62px] shrink-0 items-center justify-around border-t border-white/10 bg-[var(--color-rail)] px-2 text-[var(--color-rail-muted)] md:top-0 md:order-first md:h-screen md:w-[76px] md:flex-col md:justify-between md:border-t-0 md:px-2 md:py-5"
+        aria-label={isAdmin ? "Admin workspace" : "Workspace"}
+        data-surface="rail"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[var(--color-rail)] px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom,0px))] text-[var(--color-rail-muted)] md:sticky md:top-0 md:inset-auto md:flex md:h-screen md:w-[76px] md:shrink-0 md:flex-col md:justify-between md:border-t-0 md:px-2 md:py-5"
       >
-        <div className="flex w-full items-center justify-around md:w-auto md:flex-col md:gap-2">
+        <div
+          className={`grid w-full items-center gap-0.5 md:flex md:w-auto md:flex-col md:gap-2 ${
+            isAdmin ? "grid-cols-3" : "grid-cols-5"
+          }`}
+        >
           <Link
-            href="/"
-            aria-label="Kinetix home"
-            className="mb-3 hidden h-9 w-9 items-center justify-center rounded-[10px] bg-white/10 transition-colors hover:bg-white/15 md:flex"
+            href={isAdmin ? "/admin/queue" : "/"}
+            aria-label={isAdmin ? "Kinetix Admin queue" : "Kinetix home"}
+            className="mb-3 hidden h-10 w-10 items-center justify-center rounded-[10px] bg-white/10 transition-colors hover:bg-white/15 md:flex"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
               <path
                 d="M3 3h5v8l8-8h6L12 13l10 8h-7l-7-6v6H3z"
                 fill="#FFFFFF"
@@ -103,41 +122,41 @@ export function GateSpineShell({
             </svg>
           </Link>
 
-          {NAV_ITEMS.map(({ key, href, label, Icon }) => {
+          {navItems.map(({ key, href, label, Icon }) => {
             const isActive = activeNav === key;
             return (
               <Link
                 key={key}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 rounded-[10px] px-3 py-1.5 text-[11px] font-medium transition-colors md:w-[58px] md:px-0 md:py-2 ${
+                className={`flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-1 rounded-[10px] px-0.5 py-1.5 text-[10.5px] leading-tight font-medium transition-colors md:w-[58px] md:px-0 md:py-2 ${
                   isActive
-                    ? "bg-white/12 text-white"
-                    : "text-[var(--color-rail-muted)] hover:bg-white/8 hover:text-white"
+                    ? "bg-white/14 text-white"
+                    : "text-[var(--color-rail-muted)] hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                <span>{label}</span>
+                <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                <span className="max-w-full truncate">{label}</span>
               </Link>
             );
           })}
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex md:justify-center">
           <SignOutButton compact />
         </div>
       </nav>
 
-      {/* White progress spine (collapses to 1-line progress header on mobile) */}
+      {/* White gate spine (compact 1-line progress header on phones) */}
       <aside
         aria-label={spineTitle}
-        className="w-full shrink-0 border-b border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-3 md:sticky md:top-0 md:flex md:h-screen md:w-[268px] md:flex-col md:overflow-y-auto md:border-r md:border-b-0 md:py-5 md:pr-0 md:pl-5"
+        className="w-full shrink-0 border-b border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-3 md:sticky md:top-0 md:flex md:h-screen md:w-[268px] md:flex-col md:overflow-y-auto md:border-r md:border-b-0 md:py-5 md:pr-0 md:pl-3"
       >
-        {/* Mobile compact progress strip */}
+        {/* Mobile 1-line progress header */}
         <div className="md:hidden">
-          <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <p className="truncate text-[13.5px] font-medium text-[var(--color-rail)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13.5px] font-medium text-[var(--color-ink)] tabular-nums">
                 {spineTitle}
               </p>
             </div>
@@ -152,17 +171,21 @@ export function GateSpineShell({
                 {spineChip.label}
               </span>
             ) : (
-              <span className="shrink-0 text-xs text-[var(--color-muted)]">
+              <span className="shrink-0 text-xs text-[var(--color-muted)] tabular-nums">
                 {clampedPercent}%
               </span>
             )}
           </div>
           <div
-            aria-hidden="true"
+            role="progressbar"
+            aria-label={spineTitle}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={clampedPercent}
             className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-track)]"
           >
             <div
-              className="h-full rounded-full transition-all duration-300"
+              className="h-full rounded-full transition-[width] duration-300"
               style={{
                 width: `${clampedPercent}%`,
                 backgroundImage:
@@ -172,19 +195,17 @@ export function GateSpineShell({
           </div>
         </div>
 
-        {/* Desktop header */}
-        <div className="hidden pr-4 pb-4 md:block">
-          <p className="truncate text-xs text-[var(--color-muted)]">
+        {/* Desktop spine header */}
+        <div className="hidden pr-4 pb-4 pl-2 md:block">
+          <h2 className="text-[15px] font-medium text-[var(--color-ink)] tabular-nums">
+            {spineTitle}
+          </h2>
+          <p className="mt-0.5 truncate text-xs text-[var(--color-muted)]">
             {spineEyebrow}
           </p>
-          <div className="mt-1 flex items-center justify-between gap-2">
-            <h2 className="text-[15px] font-medium text-[var(--color-rail)]">
-              {spineTitle}
-            </h2>
-          </div>
           {spineChip ? (
             <span
-              className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${CHIP_TONE_CLASSES[spineChip.tone]}`}
+              className={`mt-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${CHIP_TONE_CLASSES[spineChip.tone]}`}
             >
               <span
                 aria-hidden="true"
@@ -195,24 +216,21 @@ export function GateSpineShell({
           ) : null}
         </div>
 
-        {/* Desktop vertical step list with 3px silk gradient meter */}
+        {/* Desktop vertical step list with 3px silk gradient thread */}
         <ol className="relative hidden space-y-1 md:block">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-3 bottom-3 left-[6.5px] w-[3px] rounded-full bg-[var(--color-track)]"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-3 left-[6.5px] w-[3px] rounded-full transition-all duration-300"
-            style={{
-              height:
-                clampedPercent > 0
-                  ? `calc(${clampedPercent}% - 12px)`
-                  : "0px",
-              backgroundImage:
-                "linear-gradient(180deg, #7FD8D0 0%, #C9B8F0 52%, #5B4FD6 100%)",
-            }}
-          />
+            className="pointer-events-none absolute top-3.5 bottom-3.5 left-[14.5px] w-[3px] overflow-hidden rounded-full bg-[var(--color-track)]"
+          >
+            <span
+              className="block w-full rounded-full transition-[height] duration-300"
+              style={{
+                height: `${clampedPercent}%`,
+                backgroundImage:
+                  "linear-gradient(180deg, #7FD8D0 0%, #C9B8F0 52%, #5B4FD6 100%)",
+              }}
+            />
+          </span>
 
           {steps.map((step, index) => {
             const isCurrent = index === currentStepIndex;
@@ -223,14 +241,14 @@ export function GateSpineShell({
                   className={`relative z-10 mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-white ${
                     step.done
                       ? "bg-[var(--color-accent)] ring-1 ring-[var(--color-accent)]"
-                      : "bg-white ring-1 ring-[#D7D9E3]"
+                      : "bg-white ring-1 ring-[var(--color-line-strong)]"
                   }`}
                 />
                 <span className="min-w-0 flex-1 text-left">
                   <span
                     className={`block text-[13px] leading-snug ${
                       isCurrent
-                        ? "font-medium text-[var(--color-rail)]"
+                        ? "font-medium text-[var(--color-ink)]"
                         : step.done
                           ? "font-normal text-[var(--color-ink)]"
                           : "font-normal text-[var(--color-muted)]"
@@ -259,14 +277,32 @@ export function GateSpineShell({
                     type="button"
                     onClick={() => onStepClick(index)}
                     aria-current={isCurrent ? "step" : undefined}
-                    className="flex w-full items-start gap-2.5 py-2 pr-3.5 pl-0 text-left hover:bg-[var(--color-canvas)]/70 focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+                    className="flex min-h-[38px] w-full items-start gap-2.5 rounded-l-lg py-2 pr-3.5 pl-2 text-left transition-colors hover:bg-[var(--color-canvas)]/70"
                   >
                     {content}
                   </button>
+                ) : step.href ? (
+                  step.href.startsWith("#") ? (
+                    <a
+                      href={step.href}
+                      aria-current={isCurrent ? "step" : undefined}
+                      className="flex min-h-[38px] w-full items-start gap-2.5 rounded-l-lg py-2 pr-3.5 pl-2 text-left transition-colors hover:bg-[var(--color-canvas)]/70"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <Link
+                      href={step.href}
+                      aria-current={isCurrent ? "step" : undefined}
+                      className="flex min-h-[38px] w-full items-start gap-2.5 rounded-l-lg py-2 pr-3.5 pl-2 text-left transition-colors hover:bg-[var(--color-canvas)]/70"
+                    >
+                      {content}
+                    </Link>
+                  )
                 ) : (
                   <div
                     aria-current={isCurrent ? "step" : undefined}
-                    className="flex items-start gap-2.5 py-2 pr-3.5 pl-0"
+                    className="flex items-start gap-2.5 py-2 pr-3.5 pl-2"
                   >
                     {content}
                   </div>
@@ -277,12 +313,16 @@ export function GateSpineShell({
         </ol>
 
         {spineFooter ? (
-          <div className="mt-4 hidden pr-4 md:block">{spineFooter}</div>
+          <div className="mt-4 hidden pr-4 pl-2 md:block">{spineFooter}</div>
         ) : null}
       </aside>
 
       {/* Main work area */}
-      <main className="flex-1 px-4 py-5 sm:px-7 sm:py-7">
+      <main
+        id="workspace-main"
+        tabIndex={-1}
+        className="min-w-0 flex-1 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom,0px))] sm:px-7 sm:pt-7 md:pb-8"
+      >
         <div className="mx-auto max-w-4xl">{children}</div>
       </main>
     </div>

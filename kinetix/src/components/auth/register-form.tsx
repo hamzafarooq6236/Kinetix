@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { Briefcase, CheckCircle2, Eye, EyeOff, UserCheck } from "lucide-react";
+import {
+  AlertCircle,
+  Briefcase,
+  Check,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  UserCheck,
+} from "lucide-react";
 
 type PublicRole = "Client" | "Freelancer";
 
@@ -49,14 +57,17 @@ export function RegisterForm() {
 
       if (!response.ok) {
         setErrorMessage(
-          payload.error?.message ?? "Unable to create account. Check your details and try again.",
+          payload.error?.message ??
+            "Unable to create account. Check your details and try again.",
         );
         return;
       }
 
       setRegisteredEmail(payload.account?.email ?? email.trim().toLowerCase());
     } catch {
-      setErrorMessage("Network error while creating your account. Please try again.");
+      setErrorMessage(
+        "Network error while creating your account. Please try again.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -64,23 +75,21 @@ export function RegisterForm() {
 
   if (registeredEmail) {
     return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="space-y-5"
-      >
-        <div className="flex items-start gap-3 rounded-lg bg-[var(--color-ok-surface)] p-4 text-[var(--color-ok)]">
+      <div role="status" aria-live="polite" className="space-y-5">
+        <div className="flex items-start gap-3 rounded-lg border border-[#B9DECB] bg-[var(--color-ok-surface)] p-4 text-[var(--color-ok)]">
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-          <div className="text-sm leading-relaxed">
-            <p className="font-medium">Account created — confirmation email sent</p>
+          <div className="min-w-0 text-sm leading-relaxed">
+            <p className="font-medium">
+              Account created — confirmation email sent
+            </p>
             <p className="mt-1 text-[var(--color-ink)]">
               We sent a single-use confirmation link (valid for 24 hours) to{" "}
-              <span className="font-medium">{registeredEmail}</span>.
+              <span className="break-words font-medium">{registeredEmail}</span>.
             </p>
           </div>
         </div>
 
-        <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+        <p className="text-sm leading-relaxed text-[var(--color-slate)]">
           You can sign in right away to preview your dashboard and complete
           profile setup. Confirming your email unlocks project publication and
           matching eligibility.
@@ -89,13 +98,13 @@ export function RegisterForm() {
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link
             href="/signin"
-            className="inline-flex items-center justify-center rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
           >
             Continue to sign in
           </Link>
           <Link
             href="/verify-email"
-            className="inline-flex items-center justify-center rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--color-accent)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
           >
             Confirmation help
           </Link>
@@ -103,6 +112,8 @@ export function RegisterForm() {
       </div>
     );
   }
+
+  const hasError = Boolean(errorMessage);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -116,13 +127,15 @@ export function RegisterForm() {
               {
                 value: "Client" as const,
                 title: "Client",
-                description: "Scope structured PRDs and match with verified talent.",
+                description:
+                  "Scope structured PRDs and match with verified talent.",
                 Icon: Briefcase,
               },
               {
                 value: "Freelancer" as const,
                 title: "Freelancer",
-                description: "Build a verified passport and receive transparent matches.",
+                description:
+                  "Build a verified passport and receive transparent matches.",
                 Icon: UserCheck,
               },
             ] as const
@@ -131,10 +144,10 @@ export function RegisterForm() {
             return (
               <label
                 key={value}
-                className={`flex cursor-pointer flex-col gap-1.5 rounded-xl border p-4 transition-colors ${
+                className={`flex min-h-[44px] cursor-pointer flex-col gap-1.5 rounded-lg border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-accent)] ${
                   selected
                     ? "border-[var(--color-accent)] bg-[var(--color-accent-soft)]"
-                    : "border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-canvas)]"
+                    : "border-[var(--color-line-strong)] bg-[var(--color-surface)] hover:bg-[var(--color-canvas)]"
                 }`}
               >
                 <input
@@ -145,21 +158,26 @@ export function RegisterForm() {
                   onChange={() => setRole(value)}
                   className="sr-only"
                 />
-                <span className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-rail)]">
-                    <Icon className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
+                <span className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-ink)]">
+                    <Icon
+                      className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+                      aria-hidden="true"
+                    />
                     {title}
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`h-3.5 w-3.5 rounded-full border ${
+                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                       selected
-                        ? "border-[var(--color-accent)] bg-[var(--color-accent)]"
-                        : "border-[#d7d9e3] bg-white"
+                        ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-white"
+                        : "border-[var(--color-field-border)] bg-white"
                     }`}
-                  />
+                  >
+                    {selected ? <Check className="h-2.5 w-2.5" /> : null}
+                  </span>
                 </span>
-                <span className="text-xs leading-relaxed text-[var(--color-muted)]">
+                <span className="text-xs leading-relaxed text-[var(--color-slate)]">
                   {description}
                 </span>
               </label>
@@ -181,10 +199,15 @@ export function RegisterForm() {
           type="text"
           autoComplete="name"
           required
+          aria-invalid={hasError || undefined}
+          aria-describedby={hasError ? "register-error" : undefined}
           value={displayName}
-          onChange={(e) => setDisplayName(e.target.value)}
+          onChange={(e) => {
+            setDisplayName(e.target.value);
+            if (errorMessage) setErrorMessage(null);
+          }}
           placeholder="Amina Tariq"
-          className="w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+          className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
         />
       </div>
 
@@ -200,16 +223,24 @@ export function RegisterForm() {
           name="email"
           type="email"
           autoComplete="email"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
           required
+          aria-invalid={hasError || undefined}
+          aria-describedby={hasError ? "register-error" : undefined}
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (errorMessage) setErrorMessage(null);
+          }}
           placeholder="amina@studio.pk"
-          className="w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+          className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
         />
       </div>
 
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <label
             htmlFor="register-password"
             className="block text-sm font-medium text-[var(--color-ink)]"
@@ -217,7 +248,8 @@ export function RegisterForm() {
             Passphrase
           </label>
           <span
-            className={`text-xs ${
+            aria-live="off"
+            className={`text-xs font-medium tabular-nums ${
               charCount === 0
                 ? "text-[var(--color-muted)]"
                 : lengthValid
@@ -225,7 +257,8 @@ export function RegisterForm() {
                   : "text-[var(--color-warn)]"
             }`}
           >
-            {charCount} / 15–128 characters
+            {charCount} / 15–128 chars
+            {charCount > 0 ? (lengthValid ? " · Ready" : " · Too short") : ""}
           </span>
         </div>
         <div className="relative">
@@ -238,16 +271,25 @@ export function RegisterForm() {
             minLength={15}
             maxLength={128}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (errorMessage) setErrorMessage(null);
+            }}
             placeholder="Use a memorable 15+ character passphrase"
-            aria-describedby="register-password-hint"
-            className="w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] py-2.5 pr-11 pl-3.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+            aria-invalid={hasError || undefined}
+            aria-describedby={
+              hasError
+                ? "register-password-hint register-error"
+                : "register-password-hint"
+            }
+            className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] py-2.5 pr-12 pl-3.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
           />
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
+            aria-pressed={showPassword}
             aria-label={showPassword ? "Hide passphrase" : "Show passphrase"}
-            className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+            className="absolute inset-y-0 right-0 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-r-lg text-[var(--color-muted)] transition-colors hover:text-[var(--color-ink)]"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -267,18 +309,20 @@ export function RegisterForm() {
 
       {errorMessage ? (
         <div
+          id="register-error"
           role="alert"
           aria-live="polite"
-          className="rounded-lg bg-[var(--color-fail-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fail)]"
+          className="flex items-start gap-2.5 rounded-lg border border-[#F3C7C1] bg-[var(--color-fail-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fail)]"
         >
-          {errorMessage}
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{errorMessage}</span>
         </div>
       ) : null}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-[44px] w-full rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "Creating account…" : `Create ${role} account`}
       </button>

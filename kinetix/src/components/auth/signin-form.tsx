@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { AlertCircle, Eye, EyeOff } from "lucide-react";
 
 interface SignInFormProps {
   nextPath?: string;
@@ -84,6 +84,8 @@ export function SignInForm({ nextPath }: SignInFormProps) {
     }
   }
 
+  const hasError = Boolean(errorMessage);
+
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       <div className="space-y-1.5">
@@ -98,16 +100,24 @@ export function SignInForm({ nextPath }: SignInFormProps) {
           name="email"
           type="email"
           autoComplete="email"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
           required
+          aria-invalid={hasError || undefined}
+          aria-describedby={hasError ? "signin-error" : undefined}
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (errorMessage) setErrorMessage(null);
+          }}
           placeholder="amina@studio.pk"
-          className="w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+          className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
         />
       </div>
 
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <label
             htmlFor="signin-password"
             className="block text-sm font-medium text-[var(--color-ink)]"
@@ -116,7 +126,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
           </label>
           <Link
             href="/recover"
-            className="text-xs font-medium text-[var(--color-accent)] hover:underline"
+            className="inline-flex min-h-[28px] items-center text-xs font-medium text-[var(--color-accent-ink)] hover:underline"
           >
             Forgot passphrase?
           </Link>
@@ -128,16 +138,22 @@ export function SignInForm({ nextPath }: SignInFormProps) {
             type={showPassword ? "text" : "password"}
             autoComplete="current-password"
             required
+            aria-invalid={hasError || undefined}
+            aria-describedby={hasError ? "signin-error" : undefined}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (errorMessage) setErrorMessage(null);
+            }}
             placeholder="Enter your passphrase"
-            className="w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] py-2.5 pr-11 pl-3.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] py-2.5 pr-12 pl-3.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
           />
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
+            aria-pressed={showPassword}
             aria-label={showPassword ? "Hide passphrase" : "Show passphrase"}
-            className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+            className="absolute inset-y-0 right-0 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-r-lg text-[var(--color-muted)] transition-colors hover:text-[var(--color-ink)]"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -150,18 +166,20 @@ export function SignInForm({ nextPath }: SignInFormProps) {
 
       {errorMessage ? (
         <div
+          id="signin-error"
           role="alert"
           aria-live="polite"
-          className="rounded-lg bg-[var(--color-fail-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fail)]"
+          className="flex items-start gap-2.5 rounded-lg border border-[#F3C7C1] bg-[var(--color-fail-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fail)]"
         >
-          {errorMessage}
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{errorMessage}</span>
         </div>
       ) : null}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-[44px] w-full rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "Signing in…" : "Sign in"}
       </button>

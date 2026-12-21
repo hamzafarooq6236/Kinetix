@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
@@ -5,6 +6,10 @@ import { SignInForm } from "@/components/auth/signin-form";
 import { getCurrentSession } from "@/server/auth-service";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Sign in · Kinetix",
+};
 
 interface SignInPageProps {
   searchParams: Promise<{ next?: string | string[] }>;
@@ -27,6 +32,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
 
   return (
     <AuthShell
+      activeRoute="signin"
       title="Sign in to Kinetix"
       subtitle="Enter your account email and passphrase to continue to your workspace."
       footer={
@@ -34,7 +40,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           New to Kinetix?{" "}
           <Link
             href="/register"
-            className="font-medium text-[var(--color-accent)] hover:underline"
+            className="font-medium text-[var(--color-accent-ink)] hover:underline"
           >
             Create an account
           </Link>

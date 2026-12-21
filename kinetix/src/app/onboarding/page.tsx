@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard";
 import { getCurrentSession } from "@/server/auth-service";
 import { getOnboardingState } from "@/server/onboarding-service";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Onboarding · Kinetix",
+};
 
 interface OnboardingPageProps {
   searchParams: Promise<{ role?: string }>;

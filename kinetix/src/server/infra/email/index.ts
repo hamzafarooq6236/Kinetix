@@ -7,6 +7,10 @@ import { EmailChangeAlertTemplate } from "./templates/email-change-alert";
 import { PasswordResetNoticeTemplate } from "./templates/password-reset-notice";
 import { ResetPasswordTemplate } from "./templates/reset-password";
 import {
+  type ScreeningDecisionEmailOutcome,
+  ScreeningDecisionTemplate,
+} from "./templates/screening-decision";
+import {
   type VerificationDecisionOutcome,
   VerificationDecisionTemplate,
 } from "./templates/verification-decision";
@@ -274,6 +278,52 @@ export async function sendAiBudgetAlertEmail(
     idempotencyKey: `ai-budget-alert-${input.alertKey}-${input.accountId}`,
     headers: {
       "X-Kinetix-Purpose": "AiBudgetAlert",
+    },
+  });
+}
+
+export interface SendScreeningDecisionEmailInput {
+  to: string;
+  displayName: string;
+  screeningId: string;
+  projectTitle: string;
+  prdVersionNumber: number;
+  decision: ScreeningDecisionEmailOutcome;
+  reason: string;
+  actionUrl: string;
+}
+
+export async function sendScreeningDecisionEmail(
+  input: SendScreeningDecisionEmailInput,
+  transport: EmailTransport = getEmailTransport(),
+): Promise<EmailSendResult> {
+  const element = ScreeningDecisionTemplate({
+    displayName: input.displayName,
+    projectTitle: input.projectTitle,
+    prdVersionNumber: input.prdVersionNumber,
+    decision: input.decision,
+    reason: input.reason,
+    actionUrl: input.actionUrl,
+  });
+
+  const [html, text] = await Promise.all([
+    render(element),
+    render(element, { plainText: true }),
+  ]);
+
+  const subject =
+    input.decision === "Clear"
+      ? `Kinetix PRD v${input.prdVersionNumber} cleared and published`
+      : `Kinetix PRD v${input.prdVersionNumber} kept held after review`;
+
+  return transport.send({
+    to: input.to,
+    subject,
+    html,
+    text,
+    idempotencyKey: `screening-decision-${input.screeningId}-${input.decision.toLowerCase()}`,
+    headers: {
+      "X-Kinetix-Purpose": "ScreeningDecision",
     },
   });
 }

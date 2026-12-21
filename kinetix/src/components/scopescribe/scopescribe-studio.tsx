@@ -330,6 +330,9 @@ export function ScopeScribeStudio({
       const latest = (await response.json()) as PrdReadinessDto;
       setReadiness(latest);
       setActiveClarityJobId(latest.status === "Pending" ? latest.aiJobId : null);
+      window.dispatchEvent(
+        new CustomEvent("kinetix:prd-publication-refresh", { detail: { projectId } }),
+      );
     } catch {
       // Keep current state if polling refresh fails transiently.
     }

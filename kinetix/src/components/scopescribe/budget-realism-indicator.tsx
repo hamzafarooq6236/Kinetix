@@ -109,6 +109,9 @@ export function BudgetRealismIndicator({
       } else {
         setActiveJobId(null);
       }
+      window.dispatchEvent(
+        new CustomEvent("kinetix:prd-publication-refresh", { detail: { projectId } }),
+      );
     } catch {
       // Ignore transient refresh failures; user can manually retry.
     }
@@ -134,6 +137,9 @@ export function BudgetRealismIndicator({
         if (!next || controller.signal.aborted) return;
         setAssessment(next);
         setActiveJobId(next.status === "Pending" && next.aiJobId ? next.aiJobId : null);
+        window.dispatchEvent(
+          new CustomEvent("kinetix:prd-publication-refresh", { detail: { projectId } }),
+        );
       })
       .catch(() => {
         // Ignore aborted or transient refresh errors.
@@ -195,6 +201,11 @@ export function BudgetRealismIndicator({
       const result = body as RequestBudgetRealismResult;
       setAssessment(result.assessment);
       setActiveJobId(result.status === "Pending" ? result.aiJobId : null);
+      if (result.status !== "Pending") {
+        window.dispatchEvent(
+          new CustomEvent("kinetix:prd-publication-refresh", { detail: { projectId } }),
+        );
+      }
     } catch {
       setActionError("Network error starting the budget realism check. Try again.");
     } finally {

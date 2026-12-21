@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
+  AlertTriangle,
   CheckCircle2,
   ClipboardList,
   ExternalLink,
   Eye,
   FileCheck2,
+  FileWarning,
   RefreshCw,
   ScrollText,
   ShieldAlert,
@@ -16,12 +18,22 @@ import {
   XCircle,
 } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import type { AdminQueueHeldScreeningItem } from "@/server/publication-service";
+import { formatPkr } from "@/server/rules/scoping";
+import { formatScreeningReasonCategory } from "@/server/rules/screening";
 import { DECISION_REASON_MIN_LENGTH } from "@/server/rules/verification";
 import type {
   AdminQueueEvidenceItem,
   AdminQueueIdentityItem,
   AdminVerificationQueueResult,
 } from "@/server/verification-service";
+
+export interface AdminQueueData extends AdminVerificationQueueResult {
+  heldScreenings?: AdminQueueHeldScreeningItem[];
+  counts: AdminVerificationQueueResult["counts"] & {
+    heldScreenings?: number;
+  };
+}
 
 type QueueEntry =
   | {
@@ -35,10 +47,16 @@ type QueueEntry =
       kind: "evidence";
       createdAt: string;
       item: AdminQueueEvidenceItem;
+    }
+  | {
+      key: string;
+      kind: "screening";
+      createdAt: string;
+      item: AdminQueueHeldScreeningItem;
     };
 
 interface AdminQueueWorkbenchProps {
-  initialQueue: AdminVerificationQueueResult;
+  initialQueue: AdminQueueData;
   adminName: string;
   adminEmail: string;
 }
@@ -97,14 +115,25 @@ export function AdminQueueWorkbench({
   adminName,
   adminEmail,
 }: AdminQueueWorkbenchProps) {
-  const [queue, setQueue] = useState<AdminVerificationQueueResult>(initialQueue);
-  const [sectionTab, setSectionTab] = useState<"pending" | "approved">("pending");
+  const [queue, setQueue] = useState<AdminQueueData>(initialQueue);
+  const [sectionTab, setSectionTab] = useState<"pending" | "held" | "approved">("pending");
   const [decidedCountInSession, setDecidedCountInSession] = useState(0);
   const [reason, setReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  const heldEntries = useMemo<QueueEntry[]>(
+    () =>
+      (queue.heldScreenings ?? []).map((item) => ({
+        key: `screening:${item.id}`,
+        kind: "screening" as const,
+        createdAt: item.createdAt,
+        item,
+      })),
+    [queue.heldScreenings],
+  );
 
   const pendingEntries = useMemo<QueueEntry[]>(() => {
     const combined: QueueEntry[] = [
@@ -120,13 +149,14 @@ export function AdminQueueWorkbench({
         createdAt: item.createdAt,
         item,
       })),
+      ...heldEntries,
     ];
     combined.sort(
       (a, b) =>
         new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
     );
     return combined;
-  }, [queue]);
+  }, [heldEntries, queue.competenceEvidences, queue.identityRequests]);
 
   const approvedEntries = useMemo<QueueEntry[]>(
     () =>
@@ -140,7 +170,11 @@ export function AdminQueueWorkbench({
   );
 
   const visibleEntries =
-    sectionTab === "pending" ? pendingEntries : approvedEntries;
+    sectionTab === "pending"
+      ? pendingEntries
+      : sectionTab === "held"
+        ? heldEntries
+        : approvedEntries;
 
   const [selectedKey, setSelectedKey] = useState<string | null>(
     pendingEntries[0]?.key ?? null,
@@ -171,7 +205,7 @@ export function AdminQueueWorkbench({
         method: "GET",
         cache: "no-store",
       });
-      const payload = (await response.json()) as AdminVerificationQueueResult &
+      const payload = (await response.json()) as AdminQueueData &
         ApiErrorPayload;
       if (!response.ok) {
         setErrorMessage(
@@ -299,6 +333,59 @@ export function AdminQueueWorkbench({
     }
   }
 
+  async function handleScreeningDecision(decision: "Clear" | "KeepHeld") {
+    if (!selectedEntry || selectedEntry.kind !== "screening") return;
+    setErrorMessage(null);
+    setStatusMessage(null);
+
+    if (!hasValidReason) {
+      setErrorMessage(
+        `Enter a decision reason of at least ${DECISION_REASON_MIN_LENGTH} characters.`,
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(
+        `/api/admin/queue/screenings/${encodeURIComponent(selectedEntry.item.id)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            decision,
+            reason: normalizedReason,
+          }),
+        },
+      );
+
+      const payload = (await response.json()) as {
+        published?: boolean;
+        auditEventId?: string;
+      } & ApiErrorPayload;
+
+      if (!response.ok) {
+        setErrorMessage(
+          payload.error?.message ?? "Unable to record PRD screening decision.",
+        );
+        return;
+      }
+
+      setStatusMessage(
+        decision === "Clear"
+          ? `PRD v${selectedEntry.item.prdVersionNumber} of "${selectedEntry.item.projectTitle}" cleared and published. Audit log recorded and Client notified by email and in-app.`
+          : `PRD v${selectedEntry.item.prdVersionNumber} of "${selectedEntry.item.projectTitle}" kept held. Audit log recorded and Client notified by email and in-app.`,
+      );
+      setReason("");
+      setDecidedCountInSession((c) => c + 1);
+      await refreshQueue(null);
+    } catch {
+      setErrorMessage("Network error while submitting PRD screening decision.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
     <>
       {/* Left 268px white review queue spine */}
@@ -347,7 +434,7 @@ export function AdminQueueWorkbench({
             />
           </div>
 
-          {/* Queue view tabs: Pending vs Approved (Revocable) */}
+          {/* Queue view tabs: Pending, Held Postings, Approved */}
           <div className="mt-3 flex gap-1 rounded-lg bg-[var(--color-canvas)] p-1 text-xs">
             <button
               type="button"
@@ -356,13 +443,28 @@ export function AdminQueueWorkbench({
                 setSelectedKey(pendingEntries[0]?.key ?? null);
                 setErrorMessage(null);
               }}
-              className={`flex-1 rounded-md px-2 py-1 font-medium transition-colors ${
+              className={`flex-1 rounded-md px-1.5 py-1 font-medium transition-colors ${
                 sectionTab === "pending"
                   ? "bg-white text-[var(--color-rail)] shadow-xs"
                   : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
               }`}
             >
-              Pending ({queue.counts.totalPending})
+              All ({queue.counts.totalPending})
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSectionTab("held");
+                setSelectedKey(heldEntries[0]?.key ?? null);
+                setErrorMessage(null);
+              }}
+              className={`flex-1 rounded-md px-1.5 py-1 font-medium transition-colors ${
+                sectionTab === "held"
+                  ? "bg-white text-[var(--color-rail)] shadow-xs"
+                  : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+              }`}
+            >
+              Held ({heldEntries.length})
             </button>
             <button
               type="button"
@@ -371,7 +473,7 @@ export function AdminQueueWorkbench({
                 setSelectedKey(approvedEntries[0]?.key ?? null);
                 setErrorMessage(null);
               }}
-              className={`flex-1 rounded-md px-2 py-1 font-medium transition-colors ${
+              className={`flex-1 rounded-md px-1.5 py-1 font-medium transition-colors ${
                 sectionTab === "approved"
                   ? "bg-white text-[var(--color-rail)] shadow-xs"
                   : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
@@ -399,8 +501,11 @@ export function AdminQueueWorkbench({
               >
                 {visibleEntries.map((entry) => (
                   <option key={entry.key} value={entry.key}>
-                    {entry.kind === "evidence" ? "Evidence" : "Identity"} ·{" "}
-                    {entry.item.applicant.displayName}
+                    {entry.kind === "evidence"
+                      ? `Evidence · ${entry.item.applicant.displayName}`
+                      : entry.kind === "identity"
+                        ? `Identity · ${entry.item.applicant.displayName}`
+                        : `Held PRD · ${entry.item.projectTitle} (v${entry.item.prdVersionNumber})`}
                   </option>
                 ))}
               </select>
@@ -413,8 +518,10 @@ export function AdminQueueWorkbench({
           {visibleEntries.length === 0 ? (
             <p className="pr-4 text-xs leading-relaxed text-[var(--color-muted)]">
               {sectionTab === "pending"
-                ? "No pending identity declarations or competence evidence awaiting review."
-                : "No approved competence evidence records available."}
+                ? "No pending identity declarations, competence evidence, or held PRD postings awaiting review."
+                : sectionTab === "held"
+                  ? "No held PRD postings awaiting review."
+                  : "No approved competence evidence records available."}
             </p>
           ) : (
             <ol className="relative space-y-1">
@@ -438,12 +545,18 @@ export function AdminQueueWorkbench({
               {visibleEntries.map((entry) => {
                 const isCurrent = selectedEntry?.key === entry.key;
                 const isApprovedTab = sectionTab === "approved";
-                const prefixLabel =
-                  entry.kind === "evidence" ? "Evidence" : "Identity";
+                const titleLine =
+                  entry.kind === "evidence"
+                    ? `Evidence · ${entry.item.applicant.displayName}`
+                    : entry.kind === "identity"
+                      ? `Identity · ${entry.item.applicant.displayName}`
+                      : `Held PRD · ${entry.item.projectTitle}`;
                 const subline =
                   entry.kind === "evidence"
                     ? entry.item.title
-                    : entry.item.reference;
+                    : entry.kind === "identity"
+                      ? entry.item.reference
+                      : `v${entry.item.prdVersionNumber} · ${entry.item.client.displayName}`;
 
                 return (
                   <li
@@ -478,7 +591,7 @@ export function AdminQueueWorkbench({
                               : "font-normal text-[var(--color-ink)]"
                           }`}
                         >
-                          {prefixLabel} · {entry.item.applicant.displayName}
+                          {titleLine}
                         </span>
                         <span className="mt-0.5 block truncate text-[11.5px] text-[var(--color-muted)]">
                           {subline}
@@ -504,6 +617,12 @@ export function AdminQueueWorkbench({
             <span>Evidence pending</span>
             <span className="font-medium text-[var(--color-rail)]">
               {queue.counts.pendingEvidence}
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-xs text-[var(--color-muted)]">
+            <span>Held postings</span>
+            <span className="font-medium text-[var(--color-rail)]">
+              {queue.counts.heldScreenings ?? heldEntries.length}
             </span>
           </div>
           <Link
@@ -601,12 +720,16 @@ export function AdminQueueWorkbench({
               <h2 className="mt-3 text-base font-medium text-[var(--color-rail)]">
                 {sectionTab === "pending"
                   ? "Review queue is clear"
-                  : "No approved competence credentials"}
+                  : sectionTab === "held"
+                    ? "No held PRD postings"
+                    : "No approved competence credentials"}
               </h2>
               <p className="mx-auto mt-1.5 max-w-md text-sm text-[var(--color-muted)]">
                 {sectionTab === "pending"
-                  ? "All pending synthetic identity declarations and competence evidence uploads have been reviewed."
-                  : "Approved competence credentials will appear here for inspection or revocation if needed."}
+                  ? "All pending identity declarations, competence evidence uploads, and held PRD postings have been reviewed."
+                  : sectionTab === "held"
+                    ? "No PRD versions are currently held by CAP-07 screening."
+                    : "Approved competence credentials will appear here for inspection or revocation if needed."}
               </p>
               <div className="mt-5 flex justify-center gap-3">
                 <Link
@@ -689,7 +812,7 @@ export function AdminQueueWorkbench({
                     </div>
                   ) : null}
                 </section>
-              ) : (
+              ) : selectedEntry.kind === "identity" ? (
                 <section
                   aria-label="Synthetic identity inspection"
                   className="space-y-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6"
@@ -774,6 +897,191 @@ export function AdminQueueWorkbench({
                     </p>
                   </div>
                 </section>
+              ) : (
+                <section
+                  aria-label="Held PRD posting inspection"
+                  className="space-y-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--color-hairline)] pb-4">
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-warn-surface)] text-[var(--color-warn)]">
+                        <FileWarning className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium text-[var(--color-muted)]">
+                          Held PRD posting · v{selectedEntry.item.prdVersionNumber}
+                        </p>
+                        <h2 className="mt-0.5 text-lg font-medium text-[var(--color-rail)]">
+                          {selectedEntry.item.projectTitle}
+                        </h2>
+                        <p className="text-xs text-[var(--color-muted)]">
+                          {selectedEntry.item.client.displayName} ·{" "}
+                          {selectedEntry.item.client.email}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-fail-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-fail)]">
+                      Held · CAP-07
+                    </span>
+                  </div>
+
+                  {selectedEntry.item.supersededByPublished ? (
+                    <div
+                      role="status"
+                      className="flex items-start gap-2.5 rounded-lg border border-[#F0D9A6] bg-[var(--color-warn-surface)] p-3.5 text-xs leading-relaxed text-[var(--color-warn)]"
+                    >
+                      <AlertTriangle
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <p>
+                        Newer version{" "}
+                        <strong>
+                          v{selectedEntry.item.currentPublishedVersionNumber}
+                        </strong>{" "}
+                        is already Published. Clearing v
+                        {selectedEntry.item.prdVersionNumber} cannot supersede a
+                        newer published version; choose <strong>Keep Held</strong>{" "}
+                        with a reason to close this review item.
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {/* CAP-07 signal strip */}
+                  <div className="grid grid-cols-1 gap-3 border-y border-[var(--color-hairline)] py-3.5 sm:grid-cols-3">
+                    <div>
+                      <p className="text-[11px] font-medium text-[var(--color-muted)] uppercase">
+                        CAP-07 risk score
+                      </p>
+                      <p className="mt-1 text-lg font-medium tabular-nums text-[var(--color-rail)]">
+                        {selectedEntry.item.riskScore !== null
+                          ? `${selectedEntry.item.riskScore} / 100`
+                          : "—"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-medium text-[var(--color-muted)] uppercase">
+                        Model confidence
+                      </p>
+                      <p className="mt-1 text-lg font-medium tabular-nums text-[var(--color-rail)]">
+                        {selectedEntry.item.confidence !== null
+                          ? `${Math.round(selectedEntry.item.confidence * 100)}%`
+                          : "—"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-medium text-[var(--color-muted)] uppercase">
+                        Deterministic flags
+                      </p>
+                      <p className="mt-1 text-lg font-medium tabular-nums text-[var(--color-rail)]">
+                        {selectedEntry.item.deterministicFlags.length}
+                      </p>
+                    </div>
+                  </div>
+
+                  {selectedEntry.item.summary ? (
+                    <div>
+                      <h3 className="text-xs font-medium tracking-[0.04em] text-[var(--color-muted)] uppercase">
+                        CAP-07 screening summary
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink)]">
+                        {selectedEntry.item.summary}
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {selectedEntry.item.reasonCategories.length > 0 ? (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-medium text-[var(--color-muted)]">
+                        Reason categories:
+                      </span>
+                      {selectedEntry.item.reasonCategories.map((cat) => (
+                        <span
+                          key={cat}
+                          className="inline-flex items-center rounded-full border border-[#F3C7C1] bg-[var(--color-fail-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-fail)]"
+                        >
+                          {formatScreeningReasonCategory(cat)}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {selectedEntry.item.deterministicFlags.length > 0 ? (
+                    <div className="space-y-2">
+                      <h3 className="text-xs font-medium tracking-[0.04em] text-[var(--color-muted)] uppercase">
+                        Deterministic blocking flags
+                      </h3>
+                      <ul className="space-y-1.5 text-xs text-[var(--color-ink)]">
+                        {selectedEntry.item.deterministicFlags.map((flag, idx) => (
+                          <li
+                            key={`${flag.code}-${flag.field}-${idx}`}
+                            className="rounded-lg border border-[#F3C7C1] bg-[var(--color-fail-surface)] px-3 py-2"
+                          >
+                            <span className="font-medium text-[var(--color-fail)]">
+                              {flag.code}
+                            </span>{" "}
+                            · <span className="font-medium">{flag.field}:</span>{" "}
+                            {flag.message}
+                            {flag.excerpt ? (
+                              <span className="text-[var(--color-muted)]">
+                                {" "}
+                                (matched “{flag.excerpt}”)
+                              </span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {/* Frozen PRD snapshot for Admin inspection */}
+                  <div className="space-y-3 border-t border-[var(--color-hairline)] pt-4">
+                    <h3 className="text-xs font-medium tracking-[0.04em] text-[var(--color-muted)] uppercase">
+                      Immutable PRD snapshot (v{selectedEntry.item.prdVersionNumber})
+                    </h3>
+                    <dl className="divide-y divide-[var(--color-hairline)] text-xs">
+                      <div className="flex items-center justify-between py-2">
+                        <dt className="text-[var(--color-muted)]">Category</dt>
+                        <dd className="font-medium text-[var(--color-ink)]">
+                          {selectedEntry.item.prdContent.category || "—"}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between py-2">
+                        <dt className="text-[var(--color-muted)]">Budget</dt>
+                        <dd className="font-medium tabular-nums text-[var(--color-ink)]">
+                          {selectedEntry.item.prdContent.budgetPaisa !== null
+                            ? formatPkr(selectedEntry.item.prdContent.budgetPaisa)
+                            : "—"}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between py-2">
+                        <dt className="text-[var(--color-muted)]">Deadline</dt>
+                        <dd className="font-medium text-[var(--color-ink)]">
+                          {selectedEntry.item.prdContent.deadline ?? "—"}
+                        </dd>
+                      </div>
+                    </dl>
+                    {(
+                      [
+                        ["Goals", selectedEntry.item.prdContent.goals],
+                        ["Deliverables", selectedEntry.item.prdContent.deliverables],
+                        ["Out of scope", selectedEntry.item.prdContent.outOfScope],
+                        ["Acceptance criteria", selectedEntry.item.prdContent.acceptanceCriteria],
+                        ["Constraints", selectedEntry.item.prdContent.constraints],
+                        ["Communication", selectedEntry.item.prdContent.communication],
+                      ] as const
+                    )
+                      .filter(([, text]) => Boolean(text))
+                      .map(([label, text]) => (
+                        <div key={label} className="text-xs">
+                          <p className="font-medium text-[var(--color-rail)]">{label}</p>
+                          <p className="mt-0.5 leading-relaxed whitespace-pre-wrap text-[var(--color-slate)]">
+                            {text}
+                          </p>
+                        </div>
+                      ))}
+                  </div>
+                </section>
               )}
 
               {/* Right pane: Decision panel with mandatory reason */}
@@ -787,16 +1095,20 @@ export function AdminQueueWorkbench({
                   </h2>
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      selectedEntry.item.status === "Approved"
-                        ? "bg-[var(--color-ok-surface)] text-[var(--color-ok)]"
-                        : "bg-[#F0F1F5] text-[#4B5165]"
+                      selectedEntry.kind === "screening"
+                        ? "bg-[var(--color-fail-surface)] text-[var(--color-fail)]"
+                        : selectedEntry.item.status === "Approved"
+                          ? "bg-[var(--color-ok-surface)] text-[var(--color-ok)]"
+                          : "bg-[#F0F1F5] text-[#4B5165]"
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       className="h-1.5 w-1.5 rounded-full bg-current"
                     />
-                    {selectedEntry.item.status}
+                    {selectedEntry.kind === "screening"
+                      ? selectedEntry.item.outcome
+                      : selectedEntry.item.status}
                   </span>
                 </div>
 
@@ -857,7 +1169,7 @@ export function AdminQueueWorkbench({
                       </dd>
                     </div>
                   </dl>
-                ) : (
+                ) : selectedEntry.kind === "identity" ? (
                   <dl className="mt-4 space-y-2 border-b border-[var(--color-hairline)] pb-4 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <dt className="text-[var(--color-muted)]">Reference</dt>
@@ -874,6 +1186,33 @@ export function AdminQueueWorkbench({
                         "Active"
                           ? "+2 credits on approval"
                           : "Applies once Freelancer activates"}
+                      </dd>
+                    </div>
+                  </dl>
+                ) : (
+                  <dl className="mt-4 space-y-2 border-b border-[var(--color-hairline)] pb-4 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <dt className="text-[var(--color-muted)]">PRD version</dt>
+                      <dd className="font-medium text-[var(--color-ink)]">
+                        v{selectedEntry.item.prdVersionNumber}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <dt className="text-[var(--color-muted)]">Risk score</dt>
+                      <dd className="font-medium tabular-nums text-[var(--color-ink)]">
+                        {selectedEntry.item.riskScore !== null
+                          ? `${selectedEntry.item.riskScore} / 100`
+                          : "—"}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <dt className="text-[var(--color-muted)]">
+                        Published version
+                      </dt>
+                      <dd className="font-medium text-[var(--color-rail)]">
+                        {selectedEntry.item.currentPublishedVersionNumber !== null
+                          ? `v${selectedEntry.item.currentPublishedVersionNumber}`
+                          : "None yet"}
                       </dd>
                     </div>
                   </dl>
@@ -905,14 +1244,39 @@ export function AdminQueueWorkbench({
                     placeholder={
                       selectedEntry.kind === "evidence"
                         ? "Explain why this credential is approved, rejected, or revoked..."
-                        : "Confirm synthetic MOCK-* compliance or explain rejection..."
+                        : selectedEntry.kind === "identity"
+                          ? "Confirm synthetic MOCK-* compliance or explain rejection..."
+                          : "Explain why this held PRD version is cleared for publication or kept held..."
                     }
                     className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
                   />
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {selectedEntry.kind === "identity" ? (
+                  {selectedEntry.kind === "screening" ? (
+                    <>
+                      <button
+                        type="button"
+                        disabled={
+                          submitting ||
+                          !hasValidReason ||
+                          selectedEntry.item.supersededByPublished
+                        }
+                        onClick={() => void handleScreeningDecision("Clear")}
+                        className="flex-1 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {submitting ? "Saving…" : "Clear & Publish"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={submitting || !hasValidReason}
+                        onClick={() => void handleScreeningDecision("KeepHeld")}
+                        className="flex-1 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-fail)] transition-colors hover:border-[#f0c6cc] hover:bg-[var(--color-fail-surface)] disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        Keep Held
+                      </button>
+                    </>
+                  ) : selectedEntry.kind === "identity" ? (
                     <>
                       <button
                         type="button"

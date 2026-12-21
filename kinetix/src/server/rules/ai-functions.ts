@@ -14,6 +14,7 @@ import {
   PRD_TEXT_SECTION_KEYS,
   PRD_TITLE_MAX_LENGTH,
 } from "./scoping";
+import { cap07ScreeningDefinition } from "./screening";
 import {
   AG01_HISTORY_REPLY_MAX_LENGTH,
   AG01_HISTORY_TURN_LIMIT,
@@ -156,6 +157,7 @@ export const AI_FUNCTION_DEFINITIONS: Partial<Record<AiFunctionId, AiFunctionDef
   "AG-01": ag01TurnDefinition as AiFunctionDefinition,
   "CAP-01": cap01ClarityDefinition as AiFunctionDefinition,
   "CAP-02": cap02Definition as AiFunctionDefinition,
+  "CAP-07": cap07ScreeningDefinition as AiFunctionDefinition,
 };
 
 export function getAiFunctionDefinition(id: AiFunctionId): AiFunctionDefinition | undefined {

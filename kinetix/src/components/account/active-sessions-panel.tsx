@@ -24,15 +24,21 @@ function formatInTimezone(iso: string, timezone: string): string {
   if (Number.isNaN(date.getTime())) return iso;
   try {
     return new Intl.DateTimeFormat("en-GB", {
-      dateStyle: "medium",
-      timeStyle: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
       timeZone: timezone,
       timeZoneName: "short",
     }).format(date);
   } catch {
     return new Intl.DateTimeFormat("en-GB", {
-      dateStyle: "medium",
-      timeStyle: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
       timeZone: "UTC",
       timeZoneName: "short",
     }).format(date);

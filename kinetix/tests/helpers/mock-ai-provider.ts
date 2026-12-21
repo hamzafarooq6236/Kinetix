@@ -1,5 +1,6 @@
+import { createHash } from "node:crypto";
 import { APICallError, simulateReadableStream } from "ai";
-import { MockLanguageModelV4 } from "ai/test";
+import { MockEmbeddingModelV4, MockLanguageModelV4 } from "ai/test";
 import { type AiProvider, createLanguageModelProvider } from "@/server/infra/ai-provider";
 
 /**
@@ -21,11 +22,58 @@ export interface MockAiCall {
   aborted: boolean;
 }
 
+export type MockEmbedStep =
+  | { kind: "ok"; gate?: Promise<void> }
+  | { kind: "status"; statusCode: number }
+  | { kind: "dimensions"; dimensions: number };
+
+export interface MockEmbedCall {
+  model: string;
+  values: string[];
+  taskType: unknown;
+  outputDimensionality: unknown;
+}
+
+export interface MockAiProviderOptions {
+  /** Behaviour of each successive embedding call; the last step repeats (default: always ok). */
+  embedScript?: MockEmbedStep[];
+}
+
 export interface MockAiProvider {
   provider: AiProvider;
   calls: MockAiCall[];
+  embedCalls: MockEmbedCall[];
   readonly active: number;
   readonly maxConcurrent: number;
+}
+
+const MOCK_EMBEDDING_SCALE = 3;
+
+function tokenize(text: string): string[] {
+  return text.toLowerCase().split(/[^\p{L}\p{N}+#.]+/u).filter(Boolean);
+}
+
+/**
+ * Deterministic mock embedding: a signed hashed bag of words (each token adds ±1 to 4 dims), so
+ * texts sharing words are measurably similar and identical texts are identical. Deliberately NOT
+ * unit length (scaled ×3) so tests prove the pipeline L2-normalises before storage.
+ */
+export function mockEmbeddingVector(text: string, dimensions = 1536): number[] {
+  const vector = new Array<number>(dimensions).fill(0);
+  const tokens = tokenize(text);
+  for (const token of tokens.length ? tokens : ["<empty>"]) {
+    const digest = createHash("sha256").update(token).digest();
+    for (let k = 0; k < 4; k += 1) {
+      const index = digest.readUInt32BE(k * 4) % dimensions;
+      vector[index] = (vector[index] as number) + ((digest[16 + k] as number) % 2 === 0 ? 1 : -1) * MOCK_EMBEDDING_SCALE;
+    }
+  }
+  return vector;
+}
+
+/** Tokens reported per value: one per word (minimum 1). */
+export function mockEmbeddingTokens(values: readonly string[]): number {
+  return values.reduce((sum, v) => sum + Math.max(1, tokenize(v).length), 0);
 }
 
 const USAGE = {
@@ -52,8 +100,13 @@ function splitIntoChunks(text: string, parts = 3): string[] {
 }
 
 /** `script` supplies the behaviour of each successive call; the last step repeats when exhausted. */
-export function createMockAiProvider(script: MockAiStep[]): MockAiProvider {
+export function createMockAiProvider(
+  script: MockAiStep[] = [{ kind: "hang" }],
+  options: MockAiProviderOptions = {},
+): MockAiProvider {
   const calls: MockAiCall[] = [];
+  const embedCalls: MockEmbedCall[] = [];
+  const embedScript = options.embedScript ?? [{ kind: "ok" }];
   let active = 0;
   let maxConcurrent = 0;
 
@@ -100,9 +153,44 @@ export function createMockAiProvider(script: MockAiStep[]): MockAiProvider {
       },
     });
 
+  const embeddingModelFor = (modelId: string) =>
+    new MockEmbeddingModelV4({
+      modelId,
+      maxEmbeddingsPerCall: 100,
+      doEmbed: async ({ values, providerOptions }) => {
+        const google = (providerOptions?.google ?? {}) as Record<string, unknown>;
+        const step = embedScript[Math.min(embedCalls.length, embedScript.length - 1)];
+        embedCalls.push({
+          model: modelId,
+          values: [...values],
+          taskType: google.taskType,
+          outputDimensionality: google.outputDimensionality,
+        });
+        const dimensions =
+          typeof google.outputDimensionality === "number" ? google.outputDimensionality : 1536;
+        if (step?.kind === "status") {
+          throw new APICallError({
+            message: `HTTP ${step.statusCode}`,
+            url: "mock://gemini-embedding",
+            requestBodyValues: {},
+            statusCode: step.statusCode,
+            isRetryable: step.statusCode === 429 || step.statusCode >= 500,
+          });
+        }
+        if (step?.kind === "ok" && step.gate) await step.gate;
+        const size = step?.kind === "dimensions" ? step.dimensions : dimensions;
+        return {
+          embeddings: values.map((value) => mockEmbeddingVector(value, size)),
+          usage: { tokens: mockEmbeddingTokens(values) },
+          warnings: [],
+        };
+      },
+    });
+
   return {
-    provider: createLanguageModelProvider("mock", modelFor),
+    provider: createLanguageModelProvider("mock", modelFor, embeddingModelFor),
     calls,
+    embedCalls,
     get active() {
       return active;
     },

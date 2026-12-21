@@ -441,3 +441,70 @@ model PrdVersion {
   @@unique([projectId, number])
   @@index([projectId, status])
 }
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Ticket #17 — Embedding pipeline (Module 3). Additive block; no edits to models above.
+// Migration: 20261222170000_embedding_pipeline
+// - gemini-embedding-001 at 1536 dims, L2-normalised before storage. Vectors are
+//   `Unsupported("vector(1536)")?`: Prisma Client never reads/writes them; every vector
+//   read/write goes through `src/server/infra/vector-repository.ts` (raw SQL).
+// - HNSW cosine indexes are created in raw SQL; matching still uses exact cosine search.
+// - No Prisma relations to Account/Project so this block never touches other models
+//   (`accountId` / `projectId` are plain indexed columns, like AiJob.accountId).
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Content-addressed per-skill vector cache: one row per normalised skill text and model.
+model SkillEmbedding {
+  id         String                       @id @default(cuid())
+  textHash   String
+  model      String
+  text       String
+  taskType   String
+  dimensions Int                          @default(1536)
+  embedding  Unsupported("vector(1536)")?
+  createdAt  DateTime                     @default(now())
+
+  @@unique([textHash, model])
+}
+
+// Links a Freelancer's declared skills to cached SkillEmbedding rows (replaced on every refresh).
+model ProfileSkillEmbedding {
+  accountId String
+  skill     String
+  textHash  String
+  model     String
+  updatedAt DateTime @updatedAt
+
+  @@id([accountId, skill])
+  @@index([textHash, model])
+}
+
+// Holistic Freelancer profile vector (headline, description, skills, categories, approved certificates).
+model ProfileEmbedding {
+  accountId  String                       @id
+  textHash   String
+  model      String
+  taskType   String
+  dimensions Int                          @default(1536)
+  embedding  Unsupported("vector(1536)")?
+  updatedAt  DateTime                     @updatedAt
+
+  @@index([model])
+}
+
+// Holistic published-PRD vector, one per project. PrdVersions are immutable with a per-project
+// monotonic `number`, so a write only lands when its version number is >= the stored one.
+model ProjectEmbedding {
+  projectId        String                       @id
+  prdVersionId     String
+  prdVersionNumber Int
+  textHash         String
+  model            String
+  taskType         String
+  dimensions       Int                          @default(1536)
+  embedding        Unsupported("vector(1536)")?
+  updatedAt        DateTime                     @updatedAt
+
+  @@index([model])
+}

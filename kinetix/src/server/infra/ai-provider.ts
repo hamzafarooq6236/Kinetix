@@ -3,7 +3,9 @@ import {
   APICallError,
   NoObjectGeneratedError,
   Output,
+  embedMany,
   streamText,
+  type EmbeddingModel,
   type LanguageModel,
 } from "ai";
 import type { z } from "zod";
@@ -13,11 +15,13 @@ import {
   classifyProviderFailure,
   totalTokensFromUsage,
 } from "@/server/rules/ai";
+import type { EmbeddingTaskType } from "@/server/rules/embedding";
 import { getEnv } from "./env";
 
 /**
  * AI provider boundary (no `server-only`: imported by the BullMQ worker).
- * One implementation over the Vercel AI SDK: Gemini in the app, a mock language model in tests.
+ * One implementation over the Vercel AI SDK: Gemini in the app, mock language/embedding models in tests.
+ * Capabilities: structured generation (`generate`) and text embeddings (`embed`, Ticket #17).
  * There is NO runtime offline fallback (Decision 5 / D4): without GEMINI_API_KEY the provider is null.
  */
 
@@ -42,9 +46,25 @@ export interface AiGenerateResult<O> {
   finishReason: string;
 }
 
+export interface AiEmbedRequest {
+  model: string;
+  values: string[];
+  taskType: EmbeddingTaskType;
+  /** Requested output dimensionality (Matryoshka truncation; callers must L2-normalise). */
+  dimensions: number;
+  abortSignal: AbortSignal;
+}
+
+export interface AiEmbedResult {
+  /** Raw provider vectors in input order (NOT normalised). */
+  embeddings: number[][];
+  usage: AiUsage;
+}
+
 export interface AiProvider {
   readonly name: string;
   generate<O>(request: AiGenerateRequest<O>): Promise<AiGenerateResult<O>>;
+  embed(request: AiEmbedRequest): Promise<AiEmbedResult>;
 }
 
 export class AiProviderError extends Error {
@@ -106,9 +126,36 @@ function toProviderError(error: unknown, signal: AbortSignal): AiProviderError {
 export function createLanguageModelProvider(
   name: string,
   resolveModel: (modelId: string) => LanguageModel,
+  resolveEmbeddingModel?: (modelId: string) => EmbeddingModel,
 ): AiProvider {
   return {
     name,
+    async embed(request: AiEmbedRequest): Promise<AiEmbedResult> {
+      if (!resolveEmbeddingModel) {
+        throw new AiProviderError("fatal", `Provider ${name} has no embedding model.`);
+      }
+      if (request.values.length === 0) {
+        return { embeddings: [], usage: { inputTokens: 0, outputTokens: 0, totalTokens: 0 } };
+      }
+      try {
+        const result = await embedMany({
+          model: resolveEmbeddingModel(request.model),
+          values: request.values,
+          maxRetries: 0,
+          abortSignal: request.abortSignal,
+          providerOptions: {
+            google: { outputDimensionality: request.dimensions, taskType: request.taskType },
+          },
+        });
+        const tokens = result.usage?.tokens ?? 0;
+        return {
+          embeddings: result.embeddings.map((vector) => [...vector]),
+          usage: { inputTokens: tokens, outputTokens: 0, totalTokens: tokens },
+        };
+      } catch (error) {
+        throw toProviderError(error, request.abortSignal);
+      }
+    },
     async generate<O>(request: AiGenerateRequest<O>): Promise<AiGenerateResult<O>> {
       const streamErrors: unknown[] = [];
       try {
@@ -141,7 +188,11 @@ export function createLanguageModelProvider(
 
 export function createGeminiProvider(apiKey: string): AiProvider {
   const gemini = createGoogleGenerativeAI({ apiKey });
-  return createLanguageModelProvider("gemini", (modelId) => gemini(modelId));
+  return createLanguageModelProvider(
+    "gemini",
+    (modelId) => gemini(modelId),
+    (modelId) => gemini.embedding(modelId),
+  );
 }
 
 const globalForAi = globalThis as typeof globalThis & {

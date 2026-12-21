@@ -9,7 +9,12 @@ import {
   type AiUsage,
   resolveAiProvider,
 } from "../server/infra/ai-provider";
-import { AI_QUEUE_NAME, type AiQueueJobData } from "../server/infra/ai-queue";
+import {
+  AI_QUEUE_NAME,
+  type AiQueueJobData,
+  type AiQueuePayload,
+  type EmbeddingJobData,
+} from "../server/infra/ai-queue";
 import {
   AI_RUNTIME,
   type AiJobErrorCode,
@@ -20,6 +25,7 @@ import {
   utcMonthKey,
 } from "../server/rules/ai";
 import { getAiFunctionDefinition } from "../server/rules/ai-functions";
+import { isEmbeddingJobData, processEmbeddingJob } from "./embedding-runtime";
 
 /**
  * Dedicated BullMQ AI worker (concurrency 2). Each attempt is aborted after 30 s (or the remaining
@@ -229,7 +235,7 @@ export async function processAiJob(
   }
 }
 
-export function createAiWorker(options: AiWorkerOptions): Worker<AiQueueJobData> {
+export function createAiWorker(options: AiWorkerOptions): Worker<AiQueuePayload> {
   const ctx: AiRuntimeContext = {
     publisher: options.publisher,
     prefix: options.prefix,
@@ -238,9 +244,17 @@ export function createAiWorker(options: AiWorkerOptions): Worker<AiQueueJobData>
     now: options.now ?? (() => new Date()),
   };
 
-  return new Worker<AiQueueJobData>(
+  return new Worker<AiQueuePayload>(
     AI_QUEUE_NAME,
-    (job, _token, signal) => processAiJob(ctx, job, signal),
+    (job, _token, signal) =>
+      // Embedding refreshes (Ticket #17) share this queue so concurrency 2 caps every provider call.
+      isEmbeddingJobData(job.data)
+        ? processEmbeddingJob(
+            { provider: ctx.provider, now: ctx.now, attemptTimeoutMs: ctx.attemptTimeoutMs },
+            job as Job<EmbeddingJobData>,
+            signal,
+          )
+        : processAiJob(ctx, job as Job<AiQueueJobData>, signal),
     {
       connection: options.connection,
       prefix: options.prefix,

@@ -13,6 +13,7 @@ import {
   grantCreditsIdempotent,
   listCreditEvents,
 } from "@/server/credit-service";
+import { requestProfileEmbeddingRefresh } from "@/server/embedding-service";
 import { db } from "@/server/infra/db";
 import { AuthRuleError, validateDisplayName } from "@/server/rules/auth";
 import {
@@ -679,6 +680,9 @@ export async function saveOnboardingDraft(
     return { refreshed, creditBalance };
   });
 
+  // Ticket #17: profile text may have changed → asynchronous embedding refresh (never blocks the save).
+  if (role === "Freelancer") await requestProfileEmbeddingRefresh(accountId);
+
   return buildOnboardingStateFromRow(
     updated.refreshed,
     role,
@@ -697,7 +701,7 @@ export async function completeOnboardingRole(
 ): Promise<CompleteOnboardingResult> {
   const role = assertMarketplaceRole(roleInput);
 
-  return db.$transaction(async (tx) => {
+  const result = await db.$transaction(async (tx): Promise<CompleteOnboardingResult> => {
     const existing = await tx.account.findUnique({
       where: { id: accountId },
       select: { id: true, status: true, isAdmin: true, activeRole: true },
@@ -899,6 +903,10 @@ export async function completeOnboardingRole(
       ),
     };
   });
+
+  // Ticket #17: activation may carry final profile edits → asynchronous embedding refresh.
+  if (result.role === "Freelancer") await requestProfileEmbeddingRefresh(accountId);
+  return result;
 }
 
 /**

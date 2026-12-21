@@ -1,4 +1,4 @@
-import "server-only";
+// No `server-only`: imported by the BullMQ worker.
 
 export type LogLevel = "info" | "warn" | "error";
 

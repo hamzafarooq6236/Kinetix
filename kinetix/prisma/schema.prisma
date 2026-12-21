@@ -623,3 +623,72 @@ model PrdClarityAssessment {
   @@index([projectId, contentHash])
 }
 
+
+
+// ─────────────────────────────────────────────────────────────────────────
+// AG-01 conversational ScopeScribe rail (Module 2 — Ticket #13)
+// Migration: 20261222130000_scopescribe_rail
+// - One ScopeScribeTurn per Client message. Each turn is answered by one queued
+//   AG-01 AiJob (aiJobId; a Retry points the turn at a new job). The message is
+//   stored before the job is queued, so an AI failure never loses the conversation.
+// - ScopeScribeSuggestion rows are provisional AI output (R08). They live outside
+//   Project.draft and never count toward the PRD or readiness; only "Adopt into
+//   Draft" (patchProjectDraft with a revision check) copies text into the draft.
+// - projectId is scoped by owner in ScopeScribeService (no Prisma relation, so the
+//   Project model stays untouched by this ticket).
+// ─────────────────────────────────────────────────────────────────────────
+
+enum ScopeScribeTurnStatus {
+  Pending
+  Answered
+  Failed
+}
+
+enum ScopeScribeSuggestionStatus {
+  Pending
+  Adopted
+  Dismissed
+}
+
+model ScopeScribeTurn {
+  id               String                @id @default(cuid())
+  projectId        String
+  accountId        String
+  message          String
+  status           ScopeScribeTurnStatus @default(Pending)
+  aiJobId          String?
+  configVersionId  String?
+  reply            String?
+  questions        Json                  @default("[]")
+  confidence       Float?
+  needsHumanReview Boolean               @default(false)
+  errorCode        String?
+  errorMessage     String?
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  suggestions ScopeScribeSuggestion[]
+
+  @@index([projectId, createdAt])
+  @@index([aiJobId])
+}
+
+model ScopeScribeSuggestion {
+  id              String                      @id @default(cuid())
+  turnId          String
+  projectId       String
+  position        Int
+  section         String
+  text            String
+  rationale       String
+  status          ScopeScribeSuggestionStatus @default(Pending)
+  adoptedAt       DateTime?
+  adoptedRevision Int?
+  createdAt       DateTime                    @default(now())
+  updatedAt       DateTime                    @updatedAt
+
+  turn ScopeScribeTurn @relation(fields: [turnId], references: [id], onDelete: Cascade)
+
+  @@unique([turnId, position])
+  @@index([projectId, status])
+}

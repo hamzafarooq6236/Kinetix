@@ -1,10 +1,12 @@
 import { notFound, redirect } from "next/navigation";
 import { BudgetRealismIndicator } from "@/components/scopescribe/budget-realism-indicator";
+import { ScopeScribeRail } from "@/components/scopescribe/scopescribe-rail";
 import { ScopeScribeStudio } from "@/components/scopescribe/scopescribe-studio";
 import { getCurrentSession } from "@/server/auth-service";
 import { getBudgetRealism } from "@/server/budget-realism-service";
 import { getPrdReadiness } from "@/server/clarity-service";
 import { verifyCanCreateOrPublishPrd } from "@/server/onboarding-service";
+import { getScopeScribeConversation } from "@/server/scopescribe-chat-service";
 import { ScopingServiceError, getProjectStudio } from "@/server/scoping-service";
 
 export const dynamic = "force-dynamic";
@@ -37,10 +39,11 @@ export default async function ProjectPrdPage({
     }
     throw error;
   }
-  const [gate, initialBudgetRealism, readiness] = await Promise.all([
+  const [gate, initialBudgetRealism, readiness, conversation] = await Promise.all([
     verifyCanCreateOrPublishPrd(accountId),
     getBudgetRealism(id, { accountId }),
     getPrdReadiness(id, { accountId }),
+    getScopeScribeConversation(accountId, studio.project.id),
   ]);
 
   return (
@@ -53,6 +56,13 @@ export default async function ProjectPrdPage({
         <BudgetRealismIndicator
           projectId={id}
           initialAssessment={initialBudgetRealism}
+          canEdit={gate.allowed}
+        />
+      }
+      rail={
+        <ScopeScribeRail
+          projectId={studio.project.id}
+          initialConversation={conversation}
           canEdit={gate.allowed}
         />
       }

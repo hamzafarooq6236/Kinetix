@@ -27,7 +27,11 @@ import {
   needsHumanReview,
   utcMonthKey,
 } from "../server/rules/ai";
-import { getAiFunctionDefinition } from "../server/rules/ai-functions";
+import { ag01TurnDefinition, getAiFunctionDefinition } from "../server/rules/ai-functions";
+import {
+  completeScopeScribeTurnForJob,
+  failScopeScribeTurnForJob,
+} from "../server/infra/scopescribe-turn-store";
 import { isEmbeddingJobData, processEmbeddingJob } from "./embedding-runtime";
 
 /**
@@ -115,6 +119,7 @@ async function failJob(
     await finalizeClarityAssessmentForJob(jobId);
   }
   await finalizeBudgetAssessmentFromAiJob(jobId);
+  await failScopeScribeTurnForJob({ jobId, errorCode: code, errorMessage: message });
   await emit(ctx, jobId, { type: "status", status: "Failed" });
   await emit(ctx, jobId, { type: "failed", code, message });
   throw new UnrecoverableError(`${code}: ${message}`);
@@ -205,6 +210,17 @@ export async function processAiJob(
       await finalizeClarityAssessmentForJob(jobId);
     } else if (row.functionId === "CAP-02") {
       await finalizeBudgetAssessmentFromAiJob(jobId);
+    } else if (row.functionId === "AG-01") {
+      const parsedOutput = ag01TurnDefinition.outputSchema.safeParse(result.output);
+      if (parsedOutput.success) {
+        await completeScopeScribeTurnForJob({
+          jobId,
+          configVersionId: config.id,
+          output: parsedOutput.data,
+          confidence,
+          needsHumanReview: review,
+        });
+      }
     }
     await emit(ctx, jobId, { type: "status", status: "Completed" });
     await emit(ctx, jobId, { type: "completed", configVersionId: config.id, needsHumanReview: review });

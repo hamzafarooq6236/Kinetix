@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-export type AiJobStreamPhase = "connecting" | "live" | "completed" | "failed" | "budget_exhausted" | "session_ended";
+export type AiJobStreamPhase =
+  | "connecting"
+  | "live"
+  | "completed"
+  | "failed"
+  | "budget_exhausted"
+  | "session_ended";
 
 export interface AiJobStreamState {
   phase: AiJobStreamPhase;
@@ -20,37 +26,55 @@ const INITIAL: AiJobStreamState = {
   error: null,
 };
 
+interface KeyedStreamState {
+  jobId: string | null;
+  state: AiJobStreamState;
+}
+
 /** Follows `/api/ai/jobs/[id]/stream` live: status, step events and streamed token chunks. */
 export function useAiJobStream(jobId: string | null): AiJobStreamState {
-  const [state, setState] = useState<AiJobStreamState>(INITIAL);
+  const [keyed, setKeyed] = useState<KeyedStreamState>({ jobId: null, state: INITIAL });
 
   useEffect(() => {
     if (!jobId) return;
+    let closed = false;
     const source = new EventSource(`/api/ai/jobs/${encodeURIComponent(jobId)}/stream`);
-    const parse = (event: MessageEvent<string>) => JSON.parse(event.data) as Record<string, unknown>;
+    const parse = (event: MessageEvent<string>) =>
+      JSON.parse(event.data) as Record<string, unknown>;
+
+    const update = (fn: (prev: AiJobStreamState) => AiJobStreamState) => {
+      if (closed) return;
+      setKeyed((current) => ({
+        jobId,
+        state: fn(current.jobId === jobId ? current.state : INITIAL),
+      }));
+    };
+
     const finish = (phase: AiJobStreamPhase, error: AiJobStreamState["error"] = null) => {
-      setState((s) => ({ ...s, phase, error }));
+      update((s) => ({ ...s, phase, error }));
+      closed = true;
       source.close();
     };
 
     source.addEventListener("snapshot", (e) => {
       const job = parse(e as MessageEvent<string>);
-      setState((s) => ({ ...s, phase: "live", status: String(job.status) }));
+      const status = String(job.status ?? "");
+      update((s) => ({ ...s, phase: "live", status }));
     });
     source.addEventListener("status", (e) => {
       const data = parse(e as MessageEvent<string>);
-      setState((s) => ({ ...s, status: String(data.status) }));
+      update((s) => ({ ...s, status: String(data.status) }));
     });
     source.addEventListener("step", (e) => {
       const data = parse(e as MessageEvent<string>);
-      setState((s) => ({ ...s, steps: [...s.steps, String(data.step)] }));
+      update((s) => ({ ...s, steps: [...s.steps, String(data.step)] }));
     });
     source.addEventListener("retrying", () => {
-      setState((s) => ({ ...s, text: "" }));
+      update((s) => ({ ...s, text: "" }));
     });
     source.addEventListener("token", (e) => {
       const data = parse(e as MessageEvent<string>);
-      setState((s) => ({ ...s, text: s.text + String(data.delta) }));
+      update((s) => ({ ...s, text: s.text + String(data.delta) }));
     });
     source.addEventListener("completed", () => finish("completed"));
     source.addEventListener("failed", (e) => {
@@ -58,12 +82,56 @@ export function useAiJobStream(jobId: string | null): AiJobStreamState {
       finish("failed", { code: String(data.code), message: String(data.message) });
     });
     source.addEventListener("budget_exhausted", () =>
-      finish("budget_exhausted", { code: "AI_BUDGET_EXHAUSTED", message: "AI budget exhausted." }),
+      finish("budget_exhausted", {
+        code: "AI_BUDGET_EXHAUSTED",
+        message: "The monthly AI token budget is exhausted.",
+      }),
     );
     source.addEventListener("session_ended", () => finish("session_ended"));
 
-    return () => source.close();
+    source.onerror = () => {
+      if (closed) return;
+      // If the server closed cleanly after sending a terminal snapshot without an event log,
+      // settle based on the snapshot status instead of leaving the stream stuck open.
+      if (source.readyState === EventSource.CLOSED) {
+        setKeyed((current) => {
+          const prev = current.jobId === jobId ? current.state : INITIAL;
+          if (prev.status === "Completed") {
+            return { jobId, state: { ...prev, phase: "completed" } };
+          }
+          if (prev.status === "Failed") {
+            return {
+              jobId,
+              state: {
+                ...prev,
+                phase: "failed",
+                error: prev.error ?? { code: "STREAM_CLOSED", message: "The AI job failed." },
+              },
+            };
+          }
+          if (prev.status === "BudgetExhausted") {
+            return {
+              jobId,
+              state: {
+                ...prev,
+                phase: "budget_exhausted",
+                error: {
+                  code: "AI_BUDGET_EXHAUSTED",
+                  message: "The monthly AI token budget is exhausted.",
+                },
+              },
+            };
+          }
+          return current;
+        });
+      }
+    };
+
+    return () => {
+      closed = true;
+      source.close();
+    };
   }, [jobId]);
 
-  return jobId ? state : INITIAL;
+  return jobId && keyed.jobId === jobId ? keyed.state : INITIAL;
 }

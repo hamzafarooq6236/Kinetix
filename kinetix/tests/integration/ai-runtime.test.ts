@@ -41,11 +41,16 @@ import {
 import { type MockAiProvider, createMockAiProvider } from "../helpers/mock-ai-provider";
 
 const GOOD_OUTPUT = {
-  summary: "A bakery wants an ordering website.",
+  reply: "A bakery wants an ordering website.",
   questions: ["Do you need online payments?"],
+  suggestions: [],
   confidence: 0.92,
 };
-const BRIEF = { brief: "I run a bakery in Lahore and need a website for online orders." };
+const PROJECT_ID = "prj-runtime";
+const BRIEF = {
+  projectId: PROJECT_ID,
+  message: "I run a bakery in Lahore and need a website for online orders.",
+};
 
 interface SseFrame {
   event: string;
@@ -263,7 +268,7 @@ describe("AI job runtime tracer (Ticket #10 / Module 10)", () => {
       const sub = await submitAiJob({
         accountId: "acct-concurrency",
         functionId: "AG-01",
-        input: { brief: `Concurrency brief number ${i} for a bakery website` },
+        input: { projectId: PROJECT_ID, message: `Concurrency brief number ${i} for a bakery website` },
       });
       jobIds.push(sub.jobId);
     }
@@ -370,13 +375,13 @@ describe("AI job runtime tracer (Ticket #10 / Module 10)", () => {
     expect(repeat).toMatchObject({ jobId: first.jobId, deduplicated: true });
 
     for (let i = 1; i < 10; i += 1) {
-      await submitAiJob({ accountId, functionId: "AG-01", input: { brief: `Distinct bakery brief number ${i}` } });
+      await submitAiJob({ accountId, functionId: "AG-01", input: { projectId: PROJECT_ID, message: `Distinct bakery brief number ${i}` } });
     }
     await expect(
-      submitAiJob({ accountId, functionId: "AG-01", input: { brief: "The eleventh distinct brief here" } }),
+      submitAiJob({ accountId, functionId: "AG-01", input: { projectId: PROJECT_ID, message: "The eleventh distinct brief here" } }),
     ).rejects.toMatchObject({ code: "RATE_LIMITED", status: 429 });
     try {
-      await submitAiJob({ accountId, functionId: "AG-01", input: { brief: "The twelfth distinct brief here" } });
+      await submitAiJob({ accountId, functionId: "AG-01", input: { projectId: PROJECT_ID, message: "The twelfth distinct brief here" } });
     } catch (error) {
       expect(error).toBeInstanceOf(AiServiceError);
       expect((error as AiServiceError).retryAfterMs).toBeGreaterThan(14 * 60 * 1000);
@@ -394,7 +399,7 @@ describe("AI job runtime tracer (Ticket #10 / Module 10)", () => {
       code: "FUNCTION_NOT_RUNNABLE",
     });
     await expect(
-      submitAiJob({ accountId: "acct-x", functionId: "AG-01", input: { brief: "long enough brief", extra: true } }),
+      submitAiJob({ accountId: "acct-x", functionId: "AG-01", input: { projectId: PROJECT_ID, message: "long enough brief", extra: true } }),
     ).rejects.toMatchObject({ code: "INVALID_INPUT" });
   });
 
@@ -422,7 +427,7 @@ describe("AI job runtime tracer (Ticket #10 / Module 10)", () => {
     const refused = await submitAiJob({
       accountId: "acct-budget",
       functionId: "AG-01",
-      input: { brief: "A new brief submitted after the budget ran out" },
+      input: { projectId: PROJECT_ID, message: "A new brief submitted after the budget ran out" },
     });
     expect(refused).toMatchObject({ status: "BudgetExhausted", deduplicated: false, budget: { state: "exhausted" } });
     const row = await db.aiJob.findUniqueOrThrow({ where: { id: refused.jobId } });

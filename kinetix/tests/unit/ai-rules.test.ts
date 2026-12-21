@@ -180,15 +180,15 @@ describe("AI config seeding & idempotency", () => {
 });
 
 describe("AI function definitions", () => {
-  it("defines the AG-01 tracer turn with strict input and output schemas", () => {
+  it("defines the AG-01 conversational turn with strict input and output schemas", () => {
     const def = AI_FUNCTION_DEFINITIONS["AG-01"];
     expect(def).toBeDefined();
-    expect(def?.inputSchema.safeParse({ brief: "Build me a bakery website" }).success).toBe(true);
+    const input = { projectId: "prj_1", message: "Build me a bakery website" };
+    expect(def?.inputSchema.safeParse(input).success).toBe(true);
+    expect(def?.inputSchema.safeParse({ ...input, extra: 1 }).success).toBe(false);
     expect(
-      def?.inputSchema.safeParse({ brief: "Build me a bakery website", extra: 1 }).success,
-    ).toBe(false);
-    expect(
-      def?.outputSchema.safeParse({ summary: "s", questions: ["q?"], confidence: 0.9 }).success,
+      def?.outputSchema.safeParse({ reply: "r", questions: ["q?"], suggestions: [], confidence: 0.9 })
+        .success,
     ).toBe(true);
     expect(def?.outputSchema.safeParse({ summary: "s", questions: [] }).success).toBe(false);
   });

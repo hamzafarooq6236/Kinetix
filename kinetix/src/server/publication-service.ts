@@ -26,6 +26,7 @@ import {
   coerceStoredDeterministicFlags,
   finalizeScreeningForAiJob,
 } from "@/server/infra/screening-store";
+import { queueMatchRunForPublication } from "@/server/infra/match-store";
 import { createNotification } from "@/server/notification-service";
 import {
   OnboardingServiceError,
@@ -1343,6 +1344,8 @@ export async function decideHeldPrdScreening(
 
   if (txResult.embeddingPayload) {
     await requestPrdEmbeddingRefresh(txResult.embeddingPayload);
+    // Ticket #18 (Q16): an Admin-cleared publication queues AG-02 matching automatically.
+    await queueMatchRunForPublication(txResult.embeddingPayload);
   }
 
   const appUrl = (deps.appUrl ?? getEnv().APP_URL).replace(/\/+$/, "");

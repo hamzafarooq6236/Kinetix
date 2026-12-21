@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { AiFunctionId } from "./ai";
 import { cap02Definition } from "./budget-realism";
+import { cap03ExplanationDefinition } from "./matching";
 import {
   type Cap01Input,
   type Cap01Output,
@@ -157,6 +158,7 @@ export const AI_FUNCTION_DEFINITIONS: Partial<Record<AiFunctionId, AiFunctionDef
   "AG-01": ag01TurnDefinition as AiFunctionDefinition,
   "CAP-01": cap01ClarityDefinition as AiFunctionDefinition,
   "CAP-02": cap02Definition as AiFunctionDefinition,
+  "CAP-03": cap03ExplanationDefinition as AiFunctionDefinition,
   "CAP-07": cap07ScreeningDefinition as AiFunctionDefinition,
 };
 

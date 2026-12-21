@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useId, useState, type FormEvent } from "react";
 import {
   AlertTriangle,
@@ -360,10 +361,15 @@ export function PublicationBanner({
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-0.5 text-xs font-medium text-[var(--color-ok)]">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Live v{publishedVersion.number}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-0.5 text-xs font-medium text-[var(--color-ok)]">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Live v{publishedVersion.number}
+            </span>
+            <Link href={`/projects/${projectId}/talent`} className={SECONDARY_BUTTON_CLASS}>
+              Open Talent Dossier
+            </Link>
+          </div>
         </section>
       ) : null}
 

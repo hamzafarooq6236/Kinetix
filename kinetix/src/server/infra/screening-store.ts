@@ -13,6 +13,7 @@ import {
 import { enqueuePrdEmbeddingRefresh } from "./ai-queue";
 import { db } from "./db";
 import { logWarn } from "./logger";
+import { queueMatchRunForPublication } from "./match-store";
 
 /**
  * Worker-safe CAP-07 screening settlement & publication boundary (Ticket #16, R09–R12).
@@ -387,6 +388,8 @@ export async function finalizeScreeningForAiJob(
     } else {
       await enqueuePublishedPrdEmbeddingDefault(settled.embeddingPayload);
     }
+    // Ticket #18 (Q16): publication queues AG-02 matching automatically (never blocks publication).
+    await queueMatchRunForPublication(settled.embeddingPayload);
   }
 
   return settled.screening;

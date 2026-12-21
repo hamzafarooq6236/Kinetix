@@ -1,6 +1,8 @@
 import { notFound, redirect } from "next/navigation";
+import { BudgetRealismIndicator } from "@/components/scopescribe/budget-realism-indicator";
 import { ScopeScribeStudio } from "@/components/scopescribe/scopescribe-studio";
 import { getCurrentSession } from "@/server/auth-service";
+import { getBudgetRealism } from "@/server/budget-realism-service";
 import { verifyCanCreateOrPublishPrd } from "@/server/onboarding-service";
 import { ScopingServiceError, getProjectStudio } from "@/server/scoping-service";
 
@@ -34,13 +36,23 @@ export default async function ProjectPrdPage({
     }
     throw error;
   }
-  const gate = await verifyCanCreateOrPublishPrd(accountId);
+  const [gate, initialBudgetRealism] = await Promise.all([
+    verifyCanCreateOrPublishPrd(accountId),
+    getBudgetRealism(id, { accountId }),
+  ]);
 
   return (
     <ScopeScribeStudio
       initialStudio={studio}
       canEdit={gate.allowed}
       lockedReason={gate.allowed ? null : gate.message}
+      indicators={
+        <BudgetRealismIndicator
+          projectId={id}
+          initialAssessment={initialBudgetRealism}
+          canEdit={gate.allowed}
+        />
+      }
     />
   );
 }

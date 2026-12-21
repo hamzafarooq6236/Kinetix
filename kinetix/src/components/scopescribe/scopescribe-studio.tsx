@@ -35,6 +35,7 @@ import {
   PRIMARY_BUTTON_CLASS,
   SECONDARY_BUTTON_CLASS,
 } from "./field-styles";
+import { PRD_DRAFT_SAVED_EVENT } from "./budget-realism-indicator";
 import {
   MilestoneBuilder,
   type MilestoneRowState,
@@ -224,6 +225,11 @@ export function ScopeScribeStudio({
       sent === undefined || prdContentEquals(current.content, sent)
         ? toCanvasState(next.draft)
         : current,
+    );
+    window.dispatchEvent(
+      new CustomEvent(PRD_DRAFT_SAVED_EVENT, {
+        detail: { projectId: next.project.id, draftRevision: next.draftRevision },
+      }),
     );
   }, []);
 

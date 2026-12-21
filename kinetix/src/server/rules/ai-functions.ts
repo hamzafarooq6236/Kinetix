@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { AiFunctionId } from "./ai";
+import { cap02Definition } from "./budget-realism";
 
 /**
  * Runnable AI function definitions (strict Zod input/output + prompt builder).
@@ -46,6 +47,7 @@ export const ag01TracerDefinition: AiFunctionDefinition<Ag01TracerInput, Ag01Tra
 
 export const AI_FUNCTION_DEFINITIONS: Partial<Record<AiFunctionId, AiFunctionDefinition>> = {
   "AG-01": ag01TracerDefinition as AiFunctionDefinition,
+  "CAP-02": cap02Definition as AiFunctionDefinition,
 };
 
 export function getAiFunctionDefinition(id: AiFunctionId): AiFunctionDefinition | undefined {

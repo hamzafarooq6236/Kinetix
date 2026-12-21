@@ -508,3 +508,70 @@ model ProjectEmbedding {
 
   @@index([model])
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Ticket #15 — CAP-02 budget realism & PKR market rates (Module 2, FR-078).
+// Additive block; no edits to models above.
+// Migration: 20261222150000_cap02_market_rates
+// - All PKR money is stored as integer paisa (`BigInt`, 1 PKR = 100 paisa, no floats).
+// - `PrdBudgetAssessment.projectId` / `prdVersionId` / `aiJobId` are plain indexed
+//   columns without Prisma relations back to Project/PrdVersion/AiJob to ease parallel
+//   merges.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum BudgetAssessmentStatus {
+  Pending
+  Completed
+  Failed
+}
+
+enum BudgetRealismRating {
+  SignificantlyBelowMarket
+  Low
+  Realistic
+  InsufficientSampleData
+}
+
+model MarketRate {
+  id            String   @id
+  category      String
+  title         String
+  scopeSummary  String
+  amountPaisa   BigInt
+  durationWeeks Int?
+  capturedOn    DateTime @db.Date
+  source        String
+  createdAt     DateTime @default(now())
+
+  @@index([category, capturedOn])
+}
+
+model PrdBudgetAssessment {
+  id                 String                 @id @default(cuid())
+  projectId          String
+  prdVersionId       String?
+  draftRevision      Int
+  category           String
+  budgetPaisa        BigInt
+  aiJobId            String?                @unique
+  configVersion      Int?
+  status             BudgetAssessmentStatus @default(Pending)
+  rating             BudgetRealismRating?
+  medianPaisa        BigInt?
+  ratio              Float?
+  sampleCount        Int                    @default(0)
+  capturedRangeStart DateTime?              @db.Date
+  capturedRangeEnd   DateTime?              @db.Date
+  comparables        Json                   @default("[]")
+  advice             String?
+  confidence         Float?
+  needsHumanReview   Boolean                @default(false)
+  errorCode          String?
+  errorMessage       String?
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+
+  @@index([projectId, createdAt])
+  @@index([projectId, draftRevision])
+}
+

@@ -16,6 +16,7 @@ import {
   type AiQueuePayload,
   type EmbeddingJobData,
 } from "../server/infra/ai-queue";
+import { finalizeBudgetAssessmentFromAiJob } from "../server/infra/budget-realism-repository";
 import {
   AI_RUNTIME,
   type AiJobErrorCode,
@@ -108,6 +109,7 @@ async function failJob(
       finishedAt: ctx.now(),
     },
   });
+  await finalizeBudgetAssessmentFromAiJob(jobId);
   await emit(ctx, jobId, { type: "status", status: "Failed" });
   await emit(ctx, jobId, { type: "failed", code, message });
   throw new UnrecoverableError(`${code}: ${message}`);
@@ -194,6 +196,9 @@ export async function processAiJob(
         finishedAt: ctx.now(),
       },
     });
+    if (row.functionId === "CAP-02") {
+      await finalizeBudgetAssessmentFromAiJob(jobId);
+    }
     await emit(ctx, jobId, { type: "status", status: "Completed" });
     await emit(ctx, jobId, { type: "completed", configVersionId: config.id, needsHumanReview: review });
     return { status: "Completed" };

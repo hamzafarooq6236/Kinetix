@@ -46,6 +46,32 @@ export function createWorkerConnection(): IORedis {
   return client;
 }
 
+const globalForCommandRedis = globalThis as typeof globalThis & {
+  __kinetixCommandRedis?: IORedis;
+};
+
+/**
+ * Shared general-purpose Redis connection (offline queue enabled) for app-level commands such as
+ * the AI rate limiter and pub/sub publishing from the web process.
+ */
+export function getCommandConnection(): IORedis {
+  if (!globalForCommandRedis.__kinetixCommandRedis) {
+    globalForCommandRedis.__kinetixCommandRedis = createWorkerConnection();
+  }
+  return globalForCommandRedis.__kinetixCommandRedis;
+}
+
+export async function closeCommandConnection(): Promise<void> {
+  const client = globalForCommandRedis.__kinetixCommandRedis;
+  if (!client) return;
+  globalForCommandRedis.__kinetixCommandRedis = undefined;
+  try {
+    await client.quit();
+  } catch {
+    client.disconnect();
+  }
+}
+
 export async function closeQueueConnection(): Promise<void> {
   const client = globalForRedis.__kinetixQueueRedis;
   if (!client) return;

@@ -101,7 +101,7 @@ export function ResetForm({ token }: ResetFormProps) {
   const hasError = Boolean(errorMessage);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form method="post" onSubmit={handleSubmit} className="space-y-5" noValidate>
       <div className="space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label

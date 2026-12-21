@@ -116,7 +116,7 @@ export function RegisterForm() {
   const hasError = Boolean(errorMessage);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form method="post" onSubmit={handleSubmit} className="space-y-5" noValidate>
       <fieldset className="space-y-2.5">
         <legend className="text-sm font-medium text-[var(--color-ink)]">
           Choose your starting role

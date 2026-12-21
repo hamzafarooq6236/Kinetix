@@ -739,3 +739,73 @@ model PrdScreening {
   @@index([prdVersionId])
   @@index([outcome, createdAt])
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Ticket #21 — AI evaluation suite & config promotion gate (Module 10, NFR-REL-09, Q31/Q33).
+// Additive block; no edits to models above.
+// Migration: 20261222210000_ai_eval_suite
+// - `configVersionId`, `evalRunId` and `promotedById` are plain indexed columns
+//   (no Prisma relations back to existing models) so this block stays additive.
+// - An admin-created AiConfigVersion gets an AiConfigPromotion row in status
+//   `Candidate`; it only becomes the active configuration once it is promoted
+//   with an attached passing AiEvalRun. Versions with no promotion row (the
+//   `.env` seed v1 and rows written before this ticket) count as promoted.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum AiConfigPromotionStatus {
+  Candidate
+  Promoted
+}
+
+model AiConfigPromotion {
+  id              String                  @id @default(cuid())
+  configVersionId String                  @unique
+  functionId      String
+  status          AiConfigPromotionStatus @default(Candidate)
+  evalRunId       String?
+  promotedById    String?
+  promotedAt      DateTime?
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+
+  @@index([functionId, status])
+}
+
+enum AiEvalVerdict {
+  Passed
+  Failed
+  Unreviewed
+  Insufficient
+}
+
+model AiEvalRun {
+  id              String        @id @default(cuid())
+  functionId      String
+  evalSet         String
+  configVersionId String
+  configVersion   Int
+  model           String
+  provider        String
+  verdict         AiEvalVerdict
+  metric          String
+  metricValue     Float?
+  target          Float
+  caseCount       Int
+  passedCount     Int
+  failedCount     Int
+  erroredCount    Int
+  decisionCount   Int
+  agreedCount     Int
+  unreviewedCount Int
+  totalTokens     Int           @default(0)
+  fixtureSetHash  String
+  cases           Json
+  triggeredBy     String
+  actorId         String?
+  startedAt       DateTime
+  finishedAt      DateTime
+  createdAt       DateTime      @default(now())
+
+  @@index([functionId, createdAt])
+  @@index([configVersionId, createdAt])
+}

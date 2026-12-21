@@ -11,6 +11,7 @@ import {
   readAiJobEventLog,
   subscribeAiJobEvents,
 } from "@/server/infra/ai-events";
+import { findActiveAiConfig, findActiveAiConfigs } from "@/server/infra/ai-config-store";
 import { enqueueAiJob } from "@/server/infra/ai-queue";
 import { consumeAiRateLimit, releaseAiRateLimit } from "@/server/infra/ai-rate-limit";
 import { db } from "@/server/infra/db";
@@ -169,25 +170,18 @@ export async function ensureAiConfigSeeded(): Promise<{ seeded: boolean }> {
   });
 }
 
+/** The active (latest promoted) configuration; unpromoted candidates (#21) are ignored. */
 export async function getActiveAiConfig(
   functionId: AiFunctionId,
   tx: Prisma.TransactionClient = db,
 ): Promise<AiConfigVersion | null> {
-  return tx.aiConfigVersion.findFirst({
-    where: { functionId },
-    orderBy: { version: "desc" },
-  });
+  return findActiveAiConfig(functionId, tx);
 }
 
-/** Latest (database-wins) configuration per function. */
+/** Active (database-wins, latest promoted) configuration per function. */
 export async function listActiveAiConfigs(): Promise<AiConfigVersion[]> {
   await ensureAiConfigSeeded();
-  const rows = await db.aiConfigVersion.findMany({
-    orderBy: [{ functionId: "asc" }, { version: "desc" }],
-  });
-  const latest = new Map<string, AiConfigVersion>();
-  for (const row of rows) if (!latest.has(row.functionId)) latest.set(row.functionId, row);
-  return [...latest.values()];
+  return findActiveAiConfigs();
 }
 
 /** Functions whose active model differs from `.env` (admin warning only; the database still wins). */

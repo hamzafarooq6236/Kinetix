@@ -1,6 +1,7 @@
 import { UnrecoverableError, type Job } from "bullmq";
 import type { AiConfigVersion, Prisma } from "../generated/prisma/client";
 import { checkAndAlertAiBudget } from "../server/infra/ai-budget-alert";
+import { findActiveAiConfig } from "../server/infra/ai-config-store";
 import { type AiProvider, AiProviderError, type AiUsage } from "../server/infra/ai-provider";
 import type { EmbeddingJobData, PrdEmbeddingJobData } from "../server/infra/ai-queue";
 import { db } from "../server/infra/db";
@@ -86,10 +87,7 @@ const PROVIDER_FAILURE_CODES: Record<AiFailureKind, string> = {
 
 /** The active (database-wins) AG-02 configuration whose model produces every stored vector. */
 export async function getActiveEmbeddingConfig(): Promise<AiConfigVersion | null> {
-  return db.aiConfigVersion.findFirst({
-    where: { functionId: "AG-02" },
-    orderBy: { version: "desc" },
-  });
+  return findActiveAiConfig("AG-02");
 }
 
 /**

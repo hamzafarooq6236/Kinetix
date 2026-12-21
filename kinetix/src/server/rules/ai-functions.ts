@@ -1,5 +1,12 @@
 import { z } from "zod";
 import type { AiFunctionId } from "./ai";
+import {
+  type Cap01Input,
+  type Cap01Output,
+  buildCap01Prompt,
+  cap01InputSchema,
+  cap01OutputSchema,
+} from "./readiness";
 
 /**
  * Runnable AI function definitions (strict Zod input/output + prompt builder).
@@ -44,8 +51,18 @@ export const ag01TracerDefinition: AiFunctionDefinition<Ag01TracerInput, Ag01Tra
   confidenceOf: (output) => output.confidence,
 };
 
+/** CAP-01 scope clarity & 20-item readiness evaluation (Ticket #14). */
+export const cap01ClarityDefinition: AiFunctionDefinition<Cap01Input, Cap01Output> = {
+  id: "CAP-01",
+  inputSchema: cap01InputSchema,
+  outputSchema: cap01OutputSchema,
+  buildPrompt: (input) => buildCap01Prompt(input.content),
+  confidenceOf: (output) => output.confidence,
+};
+
 export const AI_FUNCTION_DEFINITIONS: Partial<Record<AiFunctionId, AiFunctionDefinition>> = {
   "AG-01": ag01TracerDefinition as AiFunctionDefinition,
+  "CAP-01": cap01ClarityDefinition as AiFunctionDefinition,
 };
 
 export function getAiFunctionDefinition(id: AiFunctionId): AiFunctionDefinition | undefined {

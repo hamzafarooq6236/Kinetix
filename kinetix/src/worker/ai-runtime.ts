@@ -2,6 +2,7 @@ import { UnrecoverableError, Worker, type Job } from "bullmq";
 import type IORedis from "ioredis";
 import type { Prisma } from "../generated/prisma/client";
 import { db } from "../server/infra/db";
+import { finalizeClarityAssessmentForJob } from "../server/infra/clarity-store";
 import { type AiJobEventPayload, publishAiJobEvent } from "../server/infra/ai-events";
 import {
   type AiProvider,
@@ -94,6 +95,7 @@ async function failJob(
   jobId: string,
   code: AiJobErrorCode,
   attempt: number,
+  functionId?: string,
 ): Promise<never> {
   const message = FAILURE_MESSAGES[code];
   await db.aiJob.update({
@@ -106,6 +108,9 @@ async function failJob(
       finishedAt: ctx.now(),
     },
   });
+  if (functionId === "CAP-01") {
+    await finalizeClarityAssessmentForJob(jobId);
+  }
   await emit(ctx, jobId, { type: "status", status: "Failed" });
   await emit(ctx, jobId, { type: "failed", code, message });
   throw new UnrecoverableError(`${code}: ${message}`);
@@ -131,15 +136,15 @@ export async function processAiJob(
   const nowMs = ctx.now().getTime();
   const deadlineAtMs = row.deadlineAt.getTime();
   const timeoutMs = computeAttemptTimeoutMs(nowMs, deadlineAtMs, ctx.attemptTimeoutMs);
-  if (timeoutMs <= 0) return failJob(ctx, jobId, "DEADLINE_EXCEEDED", row.attempts);
+  if (timeoutMs <= 0) return failJob(ctx, jobId, "DEADLINE_EXCEEDED", row.attempts, row.functionId);
 
   const definition = isAiFunctionId(row.functionId)
     ? getAiFunctionDefinition(row.functionId)
     : undefined;
-  if (!definition) return failJob(ctx, jobId, "PROVIDER_ERROR", row.attempts);
+  if (!definition) return failJob(ctx, jobId, "PROVIDER_ERROR", row.attempts, row.functionId);
 
   const provider = ctx.provider();
-  if (!provider) return failJob(ctx, jobId, "AI_UNAVAILABLE", row.attempts);
+  if (!provider) return failJob(ctx, jobId, "AI_UNAVAILABLE", row.attempts, row.functionId);
 
   const config = row.configVersion;
   await db.aiJob.update({
@@ -156,7 +161,7 @@ export async function processAiJob(
   await emit(ctx, jobId, { type: "step", step: "validating-input", attempt });
 
   const parsedInput = definition.inputSchema.safeParse(row.input);
-  if (!parsedInput.success) return failJob(ctx, jobId, "PROVIDER_ERROR", attempt);
+  if (!parsedInput.success) return failJob(ctx, jobId, "PROVIDER_ERROR", attempt, row.functionId);
 
   await emit(ctx, jobId, { type: "step", step: "calling-model", attempt });
 
@@ -192,6 +197,9 @@ export async function processAiJob(
         finishedAt: ctx.now(),
       },
     });
+    if (row.functionId === "CAP-01") {
+      await finalizeClarityAssessmentForJob(jobId);
+    }
     await emit(ctx, jobId, { type: "status", status: "Completed" });
     await emit(ctx, jobId, { type: "completed", configVersionId: config.id, needsHumanReview: review });
     return { status: "Completed" };
@@ -217,7 +225,9 @@ export async function processAiJob(
       deadlineAtMs,
     });
 
-    if (decision.action === "fail") return failJob(ctx, jobId, decision.code, attempt);
+    if (decision.action === "fail") {
+      return failJob(ctx, jobId, decision.code, attempt, row.functionId);
+    }
 
     await db.aiJob.update({
       where: { id: jobId },

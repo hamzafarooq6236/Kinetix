@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { ScopeScribeStudio } from "@/components/scopescribe/scopescribe-studio";
 import { getCurrentSession } from "@/server/auth-service";
+import { getPrdReadiness } from "@/server/clarity-service";
 import { verifyCanCreateOrPublishPrd } from "@/server/onboarding-service";
 import { ScopingServiceError, getProjectStudio } from "@/server/scoping-service";
 
@@ -34,11 +35,15 @@ export default async function ProjectPrdPage({
     }
     throw error;
   }
-  const gate = await verifyCanCreateOrPublishPrd(accountId);
+  const [gate, readiness] = await Promise.all([
+    verifyCanCreateOrPublishPrd(accountId),
+    getPrdReadiness(id, { accountId }),
+  ]);
 
   return (
     <ScopeScribeStudio
       initialStudio={studio}
+      initialReadiness={readiness}
       canEdit={gate.allowed}
       lockedReason={gate.allowed ? null : gate.message}
     />

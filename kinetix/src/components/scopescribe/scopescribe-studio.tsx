@@ -12,6 +12,16 @@ import {
 } from "react";
 import { GitCommitHorizontal, Lock, RotateCcw, Save } from "lucide-react";
 import { GateSpineShell } from "@/components/workspace/gate-spine-shell";
+import type { PrdReadinessDto, RequestPrdClarityCheckResult } from "@/server/clarity-service";
+import {
+  READINESS_CORE_COUNT,
+  READINESS_GATE_MIN_CLEAR,
+  READINESS_ITEMS,
+  type ReadinessItemId,
+  evaluateReadinessGate,
+  getReadinessItemDefinition,
+  pendingReadinessItems,
+} from "@/server/rules/readiness";
 import {
   type CanvasSectionId,
   MAX_REQUIRED_SKILLS,
@@ -25,9 +35,14 @@ import {
   formatPkr,
   parsePkrToPaisa,
   prdContentEquals,
-  summarizeCanvasSections,
 } from "@/server/rules/scoping";
 import type { ProjectStudioDto, SavePrdVersionResult } from "@/server/scoping-service";
+import {
+  ClarityAssessmentPanel,
+  ClarityIndicators,
+  ClarityJobStreamBridge,
+  buildReadinessSpineModel,
+} from "./clarity-strip";
 import {
   FIELD_CLASS,
   HINT_CLASS,
@@ -53,8 +68,42 @@ export interface ScopeScribeStudioSlots {
 
 interface ScopeScribeStudioProps extends ScopeScribeStudioSlots {
   initialStudio: ProjectStudioDto;
+  initialReadiness?: PrdReadinessDto;
   canEdit: boolean;
   lockedReason?: string | null;
+}
+
+function fallbackReadiness(studio: ProjectStudioDto): PrdReadinessDto {
+  const items = pendingReadinessItems(studio.draft);
+  const gate = evaluateReadinessGate(items);
+  return {
+    projectId: studio.project.id,
+    status: "Unchecked",
+    gatePassed: false,
+    clearCount: 0,
+    requiredClear: READINESS_GATE_MIN_CLEAR,
+    coreClearCount: 0,
+    coreTotal: READINESS_CORE_COUNT,
+    failingCoreItems: gate.failingCoreItems,
+    clarityScore: null,
+    creepRiskScore: null,
+    items,
+    creepFlags: [],
+    stale: false,
+    assessmentId: null,
+    aiJobId: null,
+    configVersion: null,
+    configVersionId: null,
+    model: null,
+    confidence: null,
+    needsHumanReview: false,
+    assessedRevision: null,
+    currentRevision: studio.draftRevision,
+    errorCode: null,
+    errorMessage: null,
+    gateMessage: "CAP-01 clarity check has not run yet; publication stays blocked.",
+    assessedAt: null,
+  };
 }
 
 type StudioTab = "canvas" | "versions";
@@ -171,6 +220,7 @@ function CanvasCard({
 
 export function ScopeScribeStudio({
   initialStudio,
+  initialReadiness,
   canEdit,
   lockedReason,
   banner,
@@ -179,6 +229,16 @@ export function ScopeScribeStudio({
 }: ScopeScribeStudioProps) {
   const [studio, setStudio] = useState<ProjectStudioDto>(initialStudio);
   const [canvas, setCanvas] = useState<CanvasState>(() => toCanvasState(initialStudio.draft));
+  const [readiness, setReadiness] = useState<PrdReadinessDto>(
+    () => initialReadiness ?? fallbackReadiness(initialStudio),
+  );
+  const [activeClarityJobId, setActiveClarityJobId] = useState<string | null>(() =>
+    initialReadiness?.status === "Pending" ? initialReadiness.aiJobId : null,
+  );
+  const [claritySubmitting, setClaritySubmitting] = useState(false);
+  const [clarityStepLabel, setClarityStepLabel] = useState<string | null>(null);
+  const [clarityRequestError, setClarityRequestError] = useState<string | null>(null);
+  const [selectedReadinessIndex, setSelectedReadinessIndex] = useState<number | null>(null);
   const [tab, setTab] = useState<StudioTab>("canvas");
   const [saveState, setSaveState] = useState<SaveState>({ kind: "idle" });
   const tabRefs = useRef<Record<StudioTab, HTMLButtonElement | null>>({
@@ -190,12 +250,11 @@ export function ScopeScribeStudio({
   const draft = canvas.content;
   const dirty = !prdContentEquals(draft, studio.draft);
   const milestoneCheck = useMemo(() => checkMilestonePlan(draft), [draft]);
-  const sections = useMemo(() => summarizeCanvasSections(draft), [draft]);
-  const sectionsDone = sections.filter((section) => section.done).length;
   const latestVersion = studio.latestVersionNumber;
   const nextVersion = (latestVersion ?? 0) + 1;
   const budgetError = amountTextError(canvas.budgetText);
   const busy = saveState.kind === "saving";
+  const clarityChecking = claritySubmitting || activeClarityJobId !== null || readiness.status === "Pending";
   // Fields stay editable while a save is in flight; see applyServerStudio.
   const editable = canEdit;
   const versionUpToDate = !dirty && studio.draftMatchesLatestVersion;
@@ -225,7 +284,38 @@ export function ScopeScribeStudio({
         ? toCanvasState(next.draft)
         : current,
     );
+    setReadiness((current) => {
+      if (current.currentRevision === next.draftRevision) return current;
+      const stale =
+        current.assessedRevision !== null && current.assessedRevision !== next.draftRevision;
+      return {
+        ...current,
+        currentRevision: next.draftRevision,
+        stale,
+        gatePassed: stale ? false : current.gatePassed,
+      };
+    });
   }, []);
+
+  const refreshClarity = useCallback(async () => {
+    try {
+      const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}/clarity`, {
+        cache: "no-store",
+      });
+      if (!response.ok) return;
+      const latest = (await response.json()) as PrdReadinessDto;
+      setReadiness(latest);
+      setActiveClarityJobId(latest.status === "Pending" ? latest.aiJobId : null);
+    } catch {
+      // Keep current state if polling refresh fails transiently.
+    }
+  }, [projectId]);
+
+  const handleClarityTerminal = useCallback(() => {
+    setActiveClarityJobId(null);
+    setClarityStepLabel(null);
+    void refreshClarity();
+  }, [refreshClarity]);
 
   const persistDraft = useCallback(async (): Promise<ProjectStudioDto | null> => {
     const sent = canvas.content;
@@ -316,11 +406,95 @@ export function ScopeScribeStudio({
       });
       if (!response.ok) throw new Error("reload failed");
       applyServerStudio((await response.json()) as ProjectStudioDto);
+      await refreshClarity();
       setSaveState({ kind: "saved", message: "Loaded the latest saved draft." });
     } catch {
       setSaveState({ kind: "error", message: "Could not reload the draft." });
     }
   };
+
+  const runClarityCheck = useCallback(async () => {
+    if (clarityChecking) return;
+    setClarityRequestError(null);
+    if (dirty) {
+      if (!canEdit) {
+        setClarityRequestError("Save your edits before running CAP-01.");
+        return;
+      }
+      if (budgetError) {
+        setSaveState({ kind: "error", message: `Budget: ${budgetError}` });
+        return;
+      }
+      setSaveState({ kind: "saving", label: "Saving draft…" });
+      try {
+        const saved = await persistDraft();
+        if (!saved) return;
+        setSaveState({ kind: "saved", message: "Draft saved." });
+      } catch {
+        setSaveState({ kind: "error", message: "The draft could not be saved. Check your connection." });
+        return;
+      }
+    }
+
+    setClaritySubmitting(true);
+    setClarityStepLabel(null);
+    try {
+      const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}/clarity`, {
+        method: "POST",
+      });
+      const body = await response.json().catch(() => null);
+      if (!response.ok) {
+        setClarityRequestError(
+          body?.error?.message ?? "CAP-01 clarity check could not be started. Try again.",
+        );
+        return;
+      }
+      const result = body as RequestPrdClarityCheckResult;
+      setReadiness(result.readiness);
+      if (result.readiness.status === "Pending" && result.jobId) {
+        setActiveClarityJobId(result.jobId);
+      } else {
+        setActiveClarityJobId(null);
+      }
+    } catch {
+      setClarityRequestError("Could not reach CAP-01. Check your connection and retry.");
+    } finally {
+      setClaritySubmitting(false);
+    }
+  }, [budgetError, canEdit, clarityChecking, dirty, persistDraft, projectId]);
+
+  const jumpToReadinessItem = useCallback((itemKey: ReadinessItemId) => {
+    const def = getReadinessItemDefinition(itemKey);
+    const index = READINESS_ITEMS.findIndex((entry) => entry.itemKey === itemKey);
+    if (index >= 0) setSelectedReadinessIndex(index);
+    setTab("canvas");
+    requestAnimationFrame(() => {
+      const target = document.getElementById(def.canvasElementId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement
+      ) {
+        target.focus({ preventScroll: true });
+      } else {
+        target.querySelector<HTMLElement>("input, textarea, select")?.focus({ preventScroll: true });
+      }
+    });
+  }, []);
+
+  const copyRewriteToDraft = useCallback(
+    (field: PrdTextSectionKey, rewrite: string) => {
+      setCanvas((current) => ({
+        ...current,
+        content: { ...current.content, [field]: rewrite },
+      }));
+      const matchingItem = READINESS_ITEMS.find((entry) => entry.textFieldKey === field);
+      if (matchingItem) jumpToReadinessItem(matchingItem.itemKey);
+    },
+    [jumpToReadinessItem],
+  );
 
   // Ctrl/Cmd+S saves the draft.
   useEffect(() => {
@@ -352,7 +526,15 @@ export function ScopeScribeStudio({
     tabRefs.current[next]?.focus();
   };
 
-  const firstOpenSection = sections.findIndex((section) => !section.done);
+  const spineModel = useMemo(
+    () =>
+      buildReadinessSpineModel(readiness, {
+        dirty,
+        latestVersionNumber: latestVersion,
+        checking: clarityChecking,
+      }),
+    [clarityChecking, dirty, latestVersion, readiness],
+  );
   const headerMeta = [
     draft.category || "No category yet",
     draft.budgetPaisa !== null ? formatPkr(draft.budgetPaisa) : "No budget yet",
@@ -372,38 +554,23 @@ export function ScopeScribeStudio({
     <GateSpineShell
       activeNav="projects"
       wide
-      spineEyebrow={`PRD draft · ${latestVersion ? `v${latestVersion} saved` : "no versions yet"}`}
-      spineTitle={`Canvas ${sectionsDone}/${sections.length}`}
-      spineChip={
-        dirty
-          ? { label: "Unsaved edits", tone: "warn" }
-          : milestoneCheck.ok
-            ? { label: "Milestones balance", tone: "ok" }
-            : { label: "Milestones open", tone: "neutral" }
-      }
-      steps={sections.map((section) => ({
-        id: section.id,
-        label: section.label,
-        detail: `${section.filled}/${section.total} filled`,
-        done: section.done,
-      }))}
-      currentStepIndex={firstOpenSection === -1 ? sections.length - 1 : firstOpenSection}
-      progressPercent={(sectionsDone / sections.length) * 100}
+      compact
+      spineEyebrow={spineModel.spineEyebrow}
+      spineTitle={spineModel.spineTitle}
+      spineChip={spineModel.spineChip}
+      steps={spineModel.steps}
+      currentStepIndex={selectedReadinessIndex ?? spineModel.firstOpenIndex}
+      progressPercent={spineModel.progressPercent}
       onStepClick={(index) => {
-        const section = sections[index];
-        if (!section) return;
-        setTab("canvas");
-        requestAnimationFrame(() => {
-          const target = document.getElementById(SECTION_ANCHORS[section.id]);
-          target?.scrollIntoView({ behavior: "smooth", block: "start" });
-          target?.querySelector<HTMLElement>("input, textarea, select")?.focus({ preventScroll: true });
-        });
+        const def = READINESS_ITEMS[index];
+        if (!def) return;
+        jumpToReadinessItem(def.itemKey);
       }}
       spineFooter={
         <div className="space-y-2 border-t border-[var(--color-hairline)] pt-4 text-xs leading-relaxed text-[var(--color-muted)]">
           <p>
-            Sections show which canvas fields are filled. Saved versions are frozen and
-            can be compared in the diff tab.
+            Publication requires at least {READINESS_GATE_MIN_CLEAR} clear items including all{" "}
+            {READINESS_CORE_COUNT} core items verified by CAP-01 against your adopted draft.
           </p>
           <Link href="/projects" className="font-medium text-[var(--color-accent)] hover:underline">
             All projects
@@ -411,6 +578,14 @@ export function ScopeScribeStudio({
         </div>
       }
     >
+      {activeClarityJobId ? (
+        <ClarityJobStreamBridge
+          key={activeClarityJobId}
+          jobId={activeClarityJobId}
+          onStep={setClarityStepLabel}
+          onTerminal={handleClarityTerminal}
+        />
+      ) : null}
       <div className={rail ? "grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]" : ""}>
         <div className="min-w-0 space-y-5">
           <header>
@@ -510,8 +685,30 @@ export function ScopeScribeStudio({
                 </button>
               ))}
             </div>
-            {indicators ? <div className="flex flex-wrap gap-2 pb-2">{indicators}</div> : null}
+            <div className="flex flex-wrap items-center gap-2 pb-2">
+              <ClarityIndicators
+                readiness={readiness}
+                dirty={dirty}
+                checking={clarityChecking}
+                stepLabel={clarityStepLabel}
+                canCheck={!clarityChecking && (!dirty || canEdit)}
+                onRunCheck={() => void runClarityCheck()}
+              />
+              {indicators}
+            </div>
           </div>
+
+          <ClarityAssessmentPanel
+            readiness={readiness}
+            dirty={dirty}
+            checking={clarityChecking}
+            stepLabel={clarityStepLabel}
+            requestError={clarityRequestError}
+            canEdit={canEdit}
+            onRunCheck={() => void runClarityCheck()}
+            onJumpToItem={jumpToReadinessItem}
+            onCopyRewrite={copyRewriteToDraft}
+          />
 
           <div
             id="panel-canvas"

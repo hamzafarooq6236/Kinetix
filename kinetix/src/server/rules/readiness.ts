@@ -1,17 +1,25 @@
 import { z } from "zod";
-import { type PrdContent, checkMilestonePlan, formatPkr } from "./scoping";
+import {
+  type PrdContent,
+  type PrdTextSectionKey,
+  checkMilestonePlan,
+  formatPkr,
+  prdContentSchema,
+} from "./scoping";
 
 /**
- * CAP-01 20-item PRD readiness (Module 2, Ticket #14). Pure functions only.
+ * CAP-01 20-item PRD scope clarity & readiness rules (Module 2, Ticket #14).
+ * Pure browser-safe functions only: zero Prisma, zero network, zero `node:*`, zero `process.env`.
  *
- * The model judges each R06 checklist item (`clear` / `ambiguous` / `missing`) with a reason and an
- * exact quote from the ADOPTED draft. Code then decides what counts:
- *  - an item whose field is empty is `missing`, whatever the model said;
- *  - a `clear` / `ambiguous` verdict whose quote is not found in that item's own adopted text is
- *    downgraded to `missing` (the quote is kept only as a rejected quote);
- *  - structural validation (paisa milestone sum, deadline, per-milestone criteria) caps an item at
- *    `ambiguous`; code never upgrades a verdict.
- * Score = Σ(clear 1, ambiguous 0.5, missing 0) × 5. The gate needs ≥ 16 items clear and no core item missing.
+ * The model judges each of the 20 R06 checklist items (`clear` / `ambiguous` / `missing`) with a
+ * reason and an exact verbatim quote from the ADOPTED PRD content. Code then enforces reality:
+ *  - empty adopted fields are `missing`, whatever the model returned;
+ *  - any `clear` / `ambiguous` verdict whose quote is missing or not found verbatim in the adopted
+ *    PRD content is downgraded to `missing` (`rejectedQuote` is preserved for inspection);
+ *  - structural defects (unbalanced paisa milestone sum, date after deadline, milestone missing
+ *    acceptance criteria) cap the item at `ambiguous`; code never upgrades a verdict;
+ *  - clarityScore = Math.round(Σ(clear: 1, ambiguous: 0.5, missing: 0) * 5) (0–100);
+ *  - publication gate passes iff `pending === 0`, `clearCount >= 16`, AND all 14 core items are `clear`.
  */
 
 export const READINESS_VERDICTS = ["clear", "ambiguous", "missing"] as const;
@@ -21,6 +29,9 @@ export type ReadinessItemStatus = ReadinessVerdict | "pending";
 export const READINESS_ITEM_COUNT = 20;
 export const READINESS_GATE_MIN_CLEAR = 16;
 export const READINESS_POINTS_PER_ITEM = 5;
+export const READINESS_CREEP_POINTS_PER_FLAG = 2.5;
+export const READINESS_CREEP_MAX_SCORE = 10;
+
 export const READINESS_VERDICT_WEIGHT: Readonly<Record<ReadinessVerdict, number>> = {
   clear: 1,
   ambiguous: 0.5,
@@ -53,52 +64,270 @@ export const READINESS_ITEM_IDS = [
 export type ReadinessItemId = (typeof READINESS_ITEM_IDS)[number];
 
 export interface ReadinessItemDefinition {
-  id: ReadinessItemId;
+  itemKey: ReadinessItemId;
   /** R06 checklist number, 1–20. */
   number: number;
   label: string;
   core: boolean;
-  /** What a clear answer looks like (sent to the model). */
+  /** DOM element ID on the ScopeScribe Canvas to scroll to / focus. */
+  canvasElementId: string;
+  /** Matching free-text PrdContent key when a suggested rewrite can populate a text section. */
+  textFieldKey: PrdTextSectionKey | null;
+  /** What a clear answer looks like (sent to CAP-01 in the prompt). */
   guidance: string;
+  /** Fallback suggested rewrite when a core scope-boundary item is missing. */
+  defaultRewrite: string;
 }
 
 function item(
-  id: ReadinessItemId,
+  itemKey: ReadinessItemId,
   number: number,
   label: string,
   core: boolean,
+  canvasElementId: string,
+  textFieldKey: PrdTextSectionKey | null,
   guidance: string,
+  defaultRewrite: string,
 ): ReadinessItemDefinition {
-  return { id, number, label, core, guidance };
+  return {
+    itemKey,
+    number,
+    label,
+    core,
+    canvasElementId,
+    textFieldKey,
+    guidance,
+    defaultRewrite,
+  };
 }
 
-/** The R06 checklist: items 1–14 are core, 15–20 optional. */
+/** The 20 R06 checklist items: items 1–14 are core (required clear), 15–20 are optional. */
 export const READINESS_ITEMS: readonly ReadinessItemDefinition[] = [
-  item("title", 1, "Project title", true, "A specific name for the work, not a placeholder."),
-  item("category", 2, "Work category", true, "A supported work category."),
-  item("goals", 3, "Goals and problem to solve", true, "The problem and the outcome the Client wants."),
-  item("budget", 4, "Budget (PKR)", true, "A positive PKR budget."),
-  item("deadline", 5, "Delivery deadline", true, "A delivery date."),
-  item("deliverables", 6, "Named deliverables", true, "Concrete, named outputs rather than open-ended scope."),
-  item("requiredSkills", 7, "Required skills", true, "Named skills a Freelancer needs."),
-  item("milestones", 8, "Milestones with amounts and dates", true, "Named milestones, each with a PKR amount and due date."),
-  item("milestoneAcceptance", 9, "Acceptance criteria per milestone", true, "Observable pass conditions for each milestone."),
-  item("revisionAllowance", 10, "Revisions per milestone", true, "A bounded number of revisions per milestone."),
-  item("outOfScope", 11, "Out-of-scope items", true, "What is excluded; an explicit 'None' is acceptable."),
-  item("constraints", 12, "Constraints", true, "Limits the work must respect; an explicit 'None' is acceptable."),
-  item("targetUsers", 13, "Target users or beneficiaries", true, "Who will use or benefit from the result."),
-  item("successCriteria", 14, "Overall success criteria", true, "Observable conditions for accepting the whole project."),
-  item("technicalEnvironment", 15, "Preferred technical environment", false, "Platforms, languages or hosting preferences."),
-  item("references", 16, "Reference assets or links", false, "Examples, designs or links to follow."),
-  item("dependencies", 17, "Dependencies and required access", false, "Access, systems or people the work depends on."),
-  item("assumptions", 18, "Risks and assumptions", false, "What is assumed and what could go wrong."),
-  item("communication", 19, "Communication preferences", false, "How and how often to communicate."),
-  item("startWindow", 20, "Preferred start window", false, "When the work should start."),
+  item(
+    "title",
+    1,
+    "Project title",
+    true,
+    "prd-title",
+    null,
+    "A specific name for the work, not a placeholder.",
+    "Give the project a concrete title stating what is being built and for whom.",
+  ),
+  item(
+    "category",
+    2,
+    "Work category",
+    true,
+    "prd-category",
+    null,
+    "A supported work category matching the work.",
+    "Select the primary work category that matches the main deliverable.",
+  ),
+  item(
+    "goals",
+    3,
+    "Goals and problem to solve",
+    true,
+    "prd-goals",
+    "goals",
+    "The concrete problem to solve and the measurable outcome the Client wants.",
+    "State the business problem being solved and the measurable outcome expected on delivery.",
+  ),
+  item(
+    "budget",
+    4,
+    "Budget (PKR)",
+    true,
+    "prd-budget",
+    null,
+    "A positive PKR budget.",
+    "Enter a fixed total project budget in PKR.",
+  ),
+  item(
+    "deadline",
+    5,
+    "Delivery deadline",
+    true,
+    "prd-deadline",
+    null,
+    "A concrete delivery date.",
+    "Set the final delivery calendar date (YYYY-MM-DD).",
+  ),
+  item(
+    "deliverables",
+    6,
+    "Named deliverables",
+    true,
+    "prd-deliverables",
+    "deliverables",
+    "Concrete, named outputs rather than open-ended scope.",
+    "List each concrete deliverable on its own line (e.g., web app, admin dashboard, deployment runbook).",
+  ),
+  item(
+    "requiredSkills",
+    7,
+    "Required skills",
+    true,
+    "prd-skills",
+    null,
+    "Named technical or domain skills a Freelancer needs.",
+    "List the specific technical or domain skills required to deliver the work.",
+  ),
+  item(
+    "milestones",
+    8,
+    "Milestones with amounts and dates",
+    true,
+    "canvas-budget",
+    null,
+    "Named milestones whose PKR amounts sum exactly to the budget and whose dates are on or before the deadline.",
+    "Break the work into named milestones with PKR amounts summing exactly to the budget and dates on or before the deadline.",
+  ),
+  item(
+    "milestoneAcceptance",
+    9,
+    "Acceptance criteria per milestone",
+    true,
+    "canvas-budget",
+    null,
+    "Observable pass conditions for every milestone.",
+    "Add an observable, testable pass condition to each milestone so sign-off is unambiguous.",
+  ),
+  item(
+    "revisionAllowance",
+    10,
+    "Revisions per milestone",
+    true,
+    "prd-revisions",
+    null,
+    "A bounded integer number of revisions included per milestone.",
+    "Specify an explicit revision allowance per milestone (e.g. 2 revisions per milestone) to prevent unbounded rework.",
+  ),
+  item(
+    "outOfScope",
+    11,
+    "Out-of-scope items",
+    true,
+    "prd-outOfScope",
+    "outOfScope",
+    "What is explicitly excluded from this engagement; an explicit 'None' is acceptable.",
+    "Explicitly list features, integrations, or ongoing maintenance that are excluded from this engagement.",
+  ),
+  item(
+    "constraints",
+    12,
+    "Constraints",
+    true,
+    "prd-constraints",
+    "constraints",
+    "Technical, regulatory, platform, or operational limits the work must respect; an explicit 'None' is acceptable.",
+    "State any platform, compliance, browser/device, or operational constraints the solution must satisfy.",
+  ),
+  item(
+    "targetUsers",
+    13,
+    "Target users or beneficiaries",
+    true,
+    "prd-targetUsers",
+    "targetUsers",
+    "Who will use or benefit from the result.",
+    "Name the primary user roles and approximate scale or context of use.",
+  ),
+  item(
+    "successCriteria",
+    14,
+    "Overall success criteria",
+    true,
+    "prd-acceptanceCriteria",
+    "acceptanceCriteria",
+    "Observable conditions for accepting the completed project.",
+    "Define measurable end-to-end pass conditions that confirm the complete project is ready for handover.",
+  ),
+  item(
+    "technicalEnvironment",
+    15,
+    "Preferred technical environment",
+    false,
+    "prd-technicalEnvironment",
+    "technicalEnvironment",
+    "Platforms, languages, frameworks, or hosting preferences.",
+    "Specify target platforms, languages, databases, or hosting environment if constrained.",
+  ),
+  item(
+    "references",
+    16,
+    "Reference assets or links",
+    false,
+    "prd-references",
+    "references",
+    "Examples, designs, specs, or reference links to follow.",
+    "Add reference links, sample files, or benchmark examples to clarify expectations.",
+  ),
+  item(
+    "dependencies",
+    17,
+    "Dependencies and required access",
+    false,
+    "prd-dependencies",
+    "dependencies",
+    "Access, third-party accounts, systems, or people the work depends on.",
+    "List staging credentials, APIs, or client inputs required before work can begin.",
+  ),
+  item(
+    "assumptions",
+    18,
+    "Risks and assumptions",
+    false,
+    "prd-assumptions",
+    "assumptions",
+    "What is assumed and what risks could affect delivery.",
+    "Document key assumptions and delivery risks agreed up front.",
+  ),
+  item(
+    "communication",
+    19,
+    "Communication preferences",
+    false,
+    "prd-communication",
+    "communication",
+    "How and how often progress updates and sign-offs happen.",
+    "State the preferred update cadence and sign-off channel.",
+  ),
+  item(
+    "startWindow",
+    20,
+    "Preferred start window",
+    false,
+    "prd-startWindow",
+    "startWindow",
+    "When the work should begin.",
+    "State the earliest and latest target start dates.",
+  ),
 ];
 
 export const READINESS_CORE_COUNT = READINESS_ITEMS.filter((def) => def.core).length;
+export const READINESS_OPTIONAL_COUNT = READINESS_ITEMS.length - READINESS_CORE_COUNT;
 
-// ── Adopted content per checklist item ───────────────────────────────────
+const READINESS_ITEM_BY_KEY = new Map<ReadinessItemId, ReadinessItemDefinition>(
+  READINESS_ITEMS.map((def) => [def.itemKey, def]),
+);
+
+/** Core scope-boundary items whose absence directly creates scope creep risk. */
+const SCOPE_CREEP_BOUNDARY_KEYS = new Set<ReadinessItemId>([
+  "deliverables",
+  "milestones",
+  "milestoneAcceptance",
+  "revisionAllowance",
+  "outOfScope",
+  "constraints",
+  "successCriteria",
+]);
+
+export function getReadinessItemDefinition(itemKey: ReadinessItemId): ReadinessItemDefinition {
+  return READINESS_ITEM_BY_KEY.get(itemKey)!;
+}
+
+// ── Adopted content extraction ───────────────────────────────────────────
 
 function revisionsText(value: number | null): string {
   if (value === null) return "";
@@ -106,11 +335,11 @@ function revisionsText(value: number | null): string {
 }
 
 /**
- * The exact adopted text of one checklist item. This is both what the model reads and what its
- * quote must be found in, so a quote can only ever come from the Client's own adopted draft.
+ * Exact adopted text of one checklist item. This is both what CAP-01 reads and what its verbatim
+ * quote must appear in, so unadopted chat suggestions can never count (R08).
  */
-export function readinessItemText(id: ReadinessItemId, content: PrdContent): string {
-  switch (id) {
+export function readinessItemText(itemKey: ReadinessItemId, content: PrdContent): string {
+  switch (itemKey) {
     case "title":
       return content.title;
     case "category":
@@ -143,12 +372,12 @@ export function readinessItemText(id: ReadinessItemId, content: PrdContent): str
     case "successCriteria":
       return content.acceptanceCriteria;
     default:
-      return content[id];
+      return content[itemKey];
   }
 }
 
 export interface ReadinessItemContent {
-  id: ReadinessItemId;
+  itemKey: ReadinessItemId;
   number: number;
   label: string;
   core: boolean;
@@ -157,12 +386,47 @@ export interface ReadinessItemContent {
 
 export function buildReadinessItemContents(content: PrdContent): ReadinessItemContent[] {
   return READINESS_ITEMS.map((def) => ({
-    id: def.id,
+    itemKey: def.itemKey,
     number: def.number,
     label: def.label,
     core: def.core,
-    content: readinessItemText(def.id, content).trim(),
+    content: readinessItemText(def.itemKey, content).trim(),
   }));
+}
+
+/** Canonical text representation of ONLY the Client's adopted PRD content. */
+export function serializeAdoptedPrdText(content: PrdContent): string {
+  return buildReadinessItemContents(content)
+    .map((entry) => {
+      const tier = entry.core ? "core" : "optional";
+      const body = entry.content || "(empty)";
+      return `[${entry.number}] ${entry.itemKey} (${tier} — ${entry.label}):\n${body}`;
+    })
+    .join("\n\n");
+}
+
+/** Prompt sent to CAP-01 for evaluating the 20 adopted PRD checklist items. */
+export function buildCap01Prompt(content: PrdContent): string {
+  const rubric = READINESS_ITEMS.map(
+    (def) =>
+      `${def.number}. ${def.itemKey} (${def.core ? "core" : "optional"} — ${def.label}): ${def.guidance}`,
+  ).join("\n");
+
+  return [
+    "Evaluate the Client's ADOPTED PRD draft below against all 20 Kinetix PRD checklist items.",
+    "Rules:",
+    "- Return exactly 20 items, one for every itemKey listed below (no duplicates, no omissions).",
+    "- Judge each item strictly from its ADOPTED content below. Never infer or invent missing facts.",
+    "- For every `clear` or `ambiguous` verdict, `quote` MUST be copied verbatim from that item's adopted content.",
+    "- If an item is `(empty)` or lacks usable detail, set `verdict` to `missing` and `quote` to an empty string.",
+    "- For every `ambiguous` item, provide a concrete `suggestedRewrite` the Client can adopt to remove ambiguity.",
+    "",
+    "Checklist rubric:",
+    rubric,
+    "",
+    "Adopted PRD draft:",
+    serializeAdoptedPrdText(content),
+  ].join("\n");
 }
 
 // ── Quote verification ───────────────────────────────────────────────────
@@ -188,8 +452,8 @@ function stripQuoteWrapping(value: string): string {
 }
 
 /**
- * True when `quote` appears verbatim (modulo whitespace, case and typographic quotes/dashes) in `text`.
- * A quote shorter than 3 characters only counts when it is the whole item text (e.g. a short title).
+ * True when `quote` appears verbatim (modulo whitespace, case, and typographic quotes/dashes) in `text`.
+ * Quotes shorter than 3 characters only count when they match the entire item text (e.g. a 2-char title).
  */
 export function quoteAppearsIn(quote: string, text: string): boolean {
   const needle = normalizeQuoteText(stripQuoteWrapping(quote));
@@ -208,29 +472,29 @@ export type StructuralCheck =
 
 const EMPTY_REASON = "Not filled in on the adopted draft.";
 
-/** Code-only checks that bound what the model may conclude about an item. */
+/** Deterministic code checks that bound what CAP-01 may conclude about an item. */
 export function checkReadinessItemStructure(
-  id: ReadinessItemId,
+  itemKey: ReadinessItemId,
   content: PrdContent,
 ): StructuralCheck {
-  if (!readinessItemText(id, content).trim()) {
-    if (id === "milestoneAcceptance" && content.milestones.length > 0) {
+  if (!readinessItemText(itemKey, content).trim()) {
+    if (itemKey === "milestoneAcceptance" && content.milestones.length > 0) {
       return { kind: "missing", reason: "No milestone has acceptance criteria yet." };
     }
     return { kind: "missing", reason: EMPTY_REASON };
   }
-  if (id === "milestones") {
+  if (itemKey === "milestones") {
     const plan = checkMilestonePlan(content);
     if (!plan.ok) {
       return {
         kind: "cap",
         reason: plan.issues.map((issue) => issue.message).join(" "),
         suggestion:
-          "Give every milestone a title, PKR amount and due date on or before the deadline, and make the amounts add up exactly to the budget.",
+          "Give every milestone a title, PKR amount, and due date on or before the deadline, and make the amounts sum exactly to the budget.",
       };
     }
   }
-  if (id === "milestoneAcceptance") {
+  if (itemKey === "milestoneAcceptance") {
     const without = content.milestones
       .map((milestone, index) => (milestone.acceptanceCriteria.trim() ? null : `M${index + 1}`))
       .filter((label): label is string => label !== null);
@@ -245,25 +509,39 @@ export function checkReadinessItemStructure(
   return { kind: "ok" };
 }
 
-// ── CAP-01 model output ──────────────────────────────────────────────────
+// ── CAP-01 strict flat Zod schemas ───────────────────────────────────────
 
 export const READINESS_REASON_MAX = 500;
 export const READINESS_QUOTE_MAX = 600;
 export const READINESS_REWRITE_MAX = 1200;
 
+export const cap01InputSchema = z
+  .object({
+    projectId: z.string().min(1).max(64),
+    draftRevision: z.number().int().min(0),
+    prdVersionId: z.string().min(1).max(64).nullable().optional(),
+    content: prdContentSchema,
+  })
+  .strict();
+
 export const cap01FindingSchema = z
   .object({
-    id: z.enum(READINESS_ITEM_IDS).describe("Checklist item id."),
-    verdict: z.enum(READINESS_VERDICTS),
-    reason: z.string().min(1).max(READINESS_REASON_MAX).describe("One short sentence explaining the verdict."),
+    itemKey: z.enum(READINESS_ITEM_IDS).describe("Checklist item key."),
+    verdict: z.enum(READINESS_VERDICTS).describe("clear, ambiguous, or missing."),
+    reason: z
+      .string()
+      .min(1)
+      .max(READINESS_REASON_MAX)
+      .describe("One short sentence explaining the verdict."),
     quote: z
       .string()
       .max(READINESS_QUOTE_MAX)
-      .describe("Exact text copied from this item's PRD content; empty string when missing."),
+      .describe("Exact verbatim quote copied from this item's adopted PRD content; empty string when missing."),
     suggestedRewrite: z
       .string()
       .max(READINESS_REWRITE_MAX)
       .nullable()
+      .optional()
       .describe("For ambiguous items: a clearer rewrite the Client could adopt. Otherwise null."),
   })
   .strict();
@@ -275,7 +553,17 @@ export const cap01OutputSchema = z
   })
   .strict()
   .superRefine((value, ctx) => {
+    const seen = new Set<ReadinessItemId>();
     value.items.forEach((finding, index) => {
+      if (seen.has(finding.itemKey)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items", index, "itemKey"],
+          message: `Duplicate checklist item "${finding.itemKey}".`,
+        });
+      }
+      seen.add(finding.itemKey);
+
       if (finding.verdict === "ambiguous" && !finding.suggestedRewrite?.trim()) {
         ctx.addIssue({
           code: "custom",
@@ -286,31 +574,82 @@ export const cap01OutputSchema = z
     });
   });
 
+export type Cap01Input = z.infer<typeof cap01InputSchema>;
 export type Cap01Finding = z.infer<typeof cap01FindingSchema>;
 export type Cap01Output = z.infer<typeof cap01OutputSchema>;
 
-// ── Verification + aggregation ───────────────────────────────────────────
+// ── Verification, scoring, gate & scope creep flags ──────────────────────
 
 export type ReadinessDecidedBy = "ai" | "rule" | null;
 
 export interface ReadinessItemResult {
-  id: ReadinessItemId;
+  itemKey: ReadinessItemId;
   number: number;
   label: string;
   core: boolean;
   status: ReadinessItemStatus;
   decidedBy: ReadinessDecidedBy;
   reason: string | null;
-  /** Verified quote from the adopted draft (null unless the model's quote was found). */
+  /** Verified verbatim quote from the adopted draft (null unless quote verification passed). */
   quote: string | null;
-  /** The model's quote when it could NOT be found in the adopted draft. */
+  /** The model's quote when it could NOT be found verbatim in the adopted draft. */
   rejectedQuote: string | null;
   suggestedRewrite: string | null;
 }
 
+export interface ScopeCreepFlag {
+  itemKey: ReadinessItemId;
+  label: string;
+  severity: "ambiguous" | "missing";
+  reason: string;
+  quote: string | null;
+  suggestedRewrite: string;
+}
+
+export interface ReadinessCounts {
+  clear: number;
+  ambiguous: number;
+  missing: number;
+  pending: number;
+}
+
+export type ReadinessGateBlocker = "CHECK_PENDING" | "TOO_FEW_CLEAR" | "CORE_INCOMPLETE";
+
+export interface ReadinessFailingCoreItem {
+  itemKey: ReadinessItemId;
+  label: string;
+  status: Exclude<ReadinessItemStatus, "clear">;
+}
+
+export interface ReadinessGate {
+  gatePassed: boolean;
+  clearCount: number;
+  requiredClear: number;
+  coreClearCount: number;
+  coreTotal: number;
+  failingCoreItems: ReadinessFailingCoreItem[];
+  coreMissing: string[];
+  blockers: ReadinessGateBlocker[];
+  message: string;
+}
+
+export interface VerifiedCap01Result {
+  items: ReadinessItemResult[];
+  counts: ReadinessCounts;
+  clarityScore: number;
+  clearCount: number;
+  coreClearCount: number;
+  coreTotal: number;
+  gatePassed: boolean;
+  failingCoreItems: ReadinessFailingCoreItem[];
+  gate: ReadinessGate;
+  creepFlags: ScopeCreepFlag[];
+  creepRiskScore: number;
+}
+
 function baseResult(def: ReadinessItemDefinition): ReadinessItemResult {
   return {
-    id: def.id,
+    itemKey: def.itemKey,
     number: def.number,
     label: def.label,
     core: def.core,
@@ -324,12 +663,12 @@ function baseResult(def: ReadinessItemDefinition): ReadinessItemResult {
 }
 
 /**
- * Readiness without a CAP-01 result (unchecked, running or unavailable): empty items are
- * deterministically `missing`; everything else is `pending`. No score is ever invented.
+ * Readiness without a completed CAP-01 result (unchecked, running, or failed): empty fields are
+ * deterministically `missing`; filled fields remain `pending`. No score is ever fabricated (Q32).
  */
 export function pendingReadinessItems(content: PrdContent): ReadinessItemResult[] {
   return READINESS_ITEMS.map((def) => {
-    const structure = checkReadinessItemStructure(def.id, content);
+    const structure = checkReadinessItemStructure(def.itemKey, content);
     if (structure.kind === "missing") {
       return { ...baseResult(def), status: "missing", decidedBy: "rule", reason: structure.reason };
     }
@@ -337,24 +676,148 @@ export function pendingReadinessItems(content: PrdContent): ReadinessItemResult[
   });
 }
 
-/** Applies the code checks to the model's findings for the same adopted content. */
-export function verifyCap01Findings(
-  content: PrdContent,
-  output: Pick<Cap01Output, "items">,
-): ReadinessItemResult[] {
-  const findings = new Map<ReadinessItemId, Cap01Finding>();
-  for (const finding of output.items) {
-    if (!findings.has(finding.id)) findings.set(finding.id, finding);
+export function countReadiness(items: readonly Pick<ReadinessItemResult, "status">[]): ReadinessCounts {
+  const counts: ReadinessCounts = { clear: 0, ambiguous: 0, missing: 0, pending: 0 };
+  for (const entry of items) counts[entry.status] += 1;
+  return counts;
+}
+
+/**
+ * Clarity score 0–100 = Math.round(Σ(clear: 1, ambiguous: 0.5, missing: 0) × 5).
+ * Returns null while any item is pending so a score is never fabricated from an incomplete check.
+ */
+export function computeClarityScore(
+  items: readonly Pick<ReadinessItemResult, "status">[],
+): number | null {
+  let points = 0;
+  for (const entry of items) {
+    if (entry.status === "pending") return null;
+    points += READINESS_VERDICT_WEIGHT[entry.status];
+  }
+  return Math.round(points * READINESS_POINTS_PER_ITEM);
+}
+
+/** Scope creep risk (0–10): min(10, 2.5 × flagCount) per domain-invariants.md. */
+export function computeCreepRiskScore(flagCount: number): number {
+  return Math.min(READINESS_CREEP_MAX_SCORE, Math.max(0, flagCount) * READINESS_CREEP_POINTS_PER_FLAG);
+}
+
+/**
+ * Builds ambiguity and scope-creep flags with suggested rewrites from verified readiness items:
+ * - every `ambiguous` item (core or optional);
+ * - any `missing` core scope-boundary item (deliverables, milestones, milestoneAcceptance,
+ *   revisionAllowance, outOfScope, constraints, successCriteria).
+ */
+export function buildScopeCreepFlags(items: readonly ReadinessItemResult[]): ScopeCreepFlag[] {
+  const flags: ScopeCreepFlag[] = [];
+  for (const entry of items) {
+    const def = getReadinessItemDefinition(entry.itemKey);
+    if (entry.status === "ambiguous") {
+      flags.push({
+        itemKey: entry.itemKey,
+        label: entry.label,
+        severity: "ambiguous",
+        reason: entry.reason ?? `${entry.label} needs clearer wording.`,
+        quote: entry.quote,
+        suggestedRewrite: entry.suggestedRewrite?.trim() || def.defaultRewrite,
+      });
+    } else if (entry.status === "missing" && SCOPE_CREEP_BOUNDARY_KEYS.has(entry.itemKey)) {
+      flags.push({
+        itemKey: entry.itemKey,
+        label: entry.label,
+        severity: "missing",
+        reason: entry.reason ?? `${entry.label} is missing from the adopted draft.`,
+        quote: null,
+        suggestedRewrite: entry.suggestedRewrite?.trim() || def.defaultRewrite,
+      });
+    }
+  }
+  return flags;
+}
+
+/**
+ * Publication readiness gate: passes iff every item is judged (no pending check),
+ * at least 16 of 20 items are `clear`, AND all 14 core items are `clear`.
+ */
+export function evaluateReadinessGate(
+  items: readonly Pick<ReadinessItemResult, "itemKey" | "status" | "core" | "label">[],
+): ReadinessGate {
+  const counts = countReadiness(items);
+  const core = items.filter((entry) => entry.core);
+  const coreClearCount = core.filter((entry) => entry.status === "clear").length;
+  const failingCoreItems: ReadinessFailingCoreItem[] = core
+    .filter(
+      (entry): entry is Pick<ReadinessItemResult, "itemKey" | "core" | "label"> & {
+        status: Exclude<ReadinessItemStatus, "clear">;
+      } => entry.status !== "clear",
+    )
+    .map((entry) => ({
+      itemKey: entry.itemKey,
+      label: entry.label,
+      status: entry.status,
+    }));
+  const coreMissing = failingCoreItems
+    .filter((entry) => entry.status === "missing")
+    .map((entry) => entry.label);
+
+  const blockers: ReadinessGateBlocker[] = [];
+  if (counts.pending > 0) blockers.push("CHECK_PENDING");
+  if (counts.clear < READINESS_GATE_MIN_CLEAR) blockers.push("TOO_FEW_CLEAR");
+  if (coreClearCount < core.length) blockers.push("CORE_INCOMPLETE");
+
+  let message: string;
+  if (blockers.length === 0) {
+    message = `${counts.clear}/${items.length} items clear (${coreClearCount}/${core.length} core). Ready for publication.`;
+  } else if (blockers.includes("CHECK_PENDING")) {
+    message = "CAP-01 clarity check is pending; publication stays blocked.";
+  } else if (blockers.includes("CORE_INCOMPLETE")) {
+    const names = failingCoreItems.map((entry) => entry.label).join(", ");
+    message = `${coreClearCount}/${core.length} core items clear. Resolve core ${failingCoreItems.length === 1 ? "item" : "items"}: ${names}.`;
+  } else {
+    const needed = READINESS_GATE_MIN_CLEAR - counts.clear;
+    message = `${counts.clear}/${items.length} items clear. ${needed} more ${needed === 1 ? "item needs" : "items need"} to be clear (at least ${READINESS_GATE_MIN_CLEAR}).`;
   }
 
-  return READINESS_ITEMS.map((def) => {
+  return {
+    gatePassed: blockers.length === 0,
+    clearCount: counts.clear,
+    requiredClear: READINESS_GATE_MIN_CLEAR,
+    coreClearCount,
+    coreTotal: core.length,
+    failingCoreItems,
+    coreMissing,
+    blockers,
+    message,
+  };
+}
+
+/**
+ * Verifies CAP-01's 20 findings against the Client's adopted PRD content (structured `PrdContent`
+ * or raw adopted text snapshot), downgrading any item whose quote is missing or not found verbatim
+ * to `missing`, then computes clarityScore (0–100), gate pass/fail, and scope creep flags.
+ */
+export function verifyCap01QuotesAndScore(
+  adoptedPrd: PrdContent | string,
+  modelItems: readonly Cap01Finding[],
+): VerifiedCap01Result {
+  const findings = new Map<ReadinessItemId, Cap01Finding>();
+  for (const finding of modelItems) {
+    if (!findings.has(finding.itemKey)) findings.set(finding.itemKey, finding);
+  }
+
+  const isStructured = typeof adoptedPrd !== "string";
+
+  const items: ReadinessItemResult[] = READINESS_ITEMS.map((def) => {
     const base = baseResult(def);
-    const structure = checkReadinessItemStructure(def.id, content);
+    const structure: StructuralCheck = isStructured
+      ? checkReadinessItemStructure(def.itemKey, adoptedPrd)
+      : { kind: "ok" };
+
     if (structure.kind === "missing") {
       return { ...base, status: "missing", decidedBy: "rule", reason: structure.reason };
     }
 
-    const finding = findings.get(def.id);
+    const finding = findings.get(def.itemKey);
     if (!finding) {
       return {
         ...base,
@@ -365,21 +828,29 @@ export function verifyCap01Findings(
     }
 
     if (finding.verdict === "missing") {
-      return { ...base, status: "missing", decidedBy: "ai", reason: finding.reason };
+      return {
+        ...base,
+        status: "missing",
+        decidedBy: "ai",
+        reason: finding.reason,
+        suggestedRewrite: finding.suggestedRewrite?.trim() || null,
+      };
     }
 
-    const text = readinessItemText(def.id, content);
-    if (!quoteAppearsIn(finding.quote, text)) {
+    const targetText = isStructured ? readinessItemText(def.itemKey, adoptedPrd) : adoptedPrd;
+    if (!quoteAppearsIn(finding.quote, targetText)) {
       return {
         ...base,
         status: "missing",
         decidedBy: "rule",
-        reason: "The AI's quote was not found in your adopted draft, so this item counts as missing.",
+        reason:
+          "The AI's quote was not found verbatim in your adopted PRD draft, so this item counts as missing.",
         rejectedQuote: finding.quote.trim() || null,
+        suggestedRewrite: finding.suggestedRewrite?.trim() || null,
       };
     }
 
-    const quote = stripQuoteWrapping(finding.quote);
+    const verifiedQuote = stripQuoteWrapping(finding.quote);
     if (structure.kind === "cap") {
       const modelRewrite = finding.verdict === "ambiguous" ? finding.suggestedRewrite?.trim() : "";
       return {
@@ -387,7 +858,7 @@ export function verifyCap01Findings(
         status: "ambiguous",
         decidedBy: "rule",
         reason: structure.reason,
-        quote,
+        quote: verifiedQuote,
         suggestedRewrite: modelRewrite || structure.suggestion,
       };
     }
@@ -397,90 +868,29 @@ export function verifyCap01Findings(
       status: finding.verdict,
       decidedBy: "ai",
       reason: finding.reason,
-      quote,
+      quote: verifiedQuote,
       suggestedRewrite:
-        finding.verdict === "ambiguous" ? (finding.suggestedRewrite?.trim() ?? null) : null,
+        finding.verdict === "ambiguous" ? (finding.suggestedRewrite?.trim() || def.defaultRewrite) : null,
     };
   });
-}
 
-export interface ReadinessCounts {
-  clear: number;
-  ambiguous: number;
-  missing: number;
-  pending: number;
-}
-
-export function countReadiness(items: readonly Pick<ReadinessItemResult, "status">[]): ReadinessCounts {
-  const counts: ReadinessCounts = { clear: 0, ambiguous: 0, missing: 0, pending: 0 };
-  for (const entry of items) counts[entry.status] += 1;
-  return counts;
-}
-
-/**
- * Clarity score 0–100 = Σ(clear 1, ambiguous 0.5, missing 0) × 5 (multiples of 2.5).
- * Null while any item is pending: a score is never computed from an incomplete check.
- */
-export function computeClarityScore(
-  items: readonly Pick<ReadinessItemResult, "status">[],
-): number | null {
-  let points = 0;
-  for (const entry of items) {
-    if (entry.status === "pending") return null;
-    points += READINESS_VERDICT_WEIGHT[entry.status];
-  }
-  return points * READINESS_POINTS_PER_ITEM;
-}
-
-export type ReadinessGateBlocker = "CHECK_PENDING" | "TOO_FEW_CLEAR" | "CORE_MISSING";
-
-export interface ReadinessGate {
-  ready: boolean;
-  clearCount: number;
-  requiredClear: number;
-  coreClear: number;
-  coreTotal: number;
-  /** Labels of core items that are missing. */
-  coreMissing: string[];
-  blockers: ReadinessGateBlocker[];
-  message: string;
-}
-
-/**
- * PRD readiness gate: every item judged (no pending check), at least 16 of 20 items clear,
- * and no core item (R06 items 1–14) missing.
- */
-export function evaluateReadinessGate(
-  items: readonly Pick<ReadinessItemResult, "status" | "core" | "label">[],
-): ReadinessGate {
   const counts = countReadiness(items);
-  const core = items.filter((entry) => entry.core);
-  const coreMissing = core.filter((entry) => entry.status === "missing").map((entry) => entry.label);
-  const blockers: ReadinessGateBlocker[] = [];
-  if (counts.pending > 0) blockers.push("CHECK_PENDING");
-  if (counts.clear < READINESS_GATE_MIN_CLEAR) blockers.push("TOO_FEW_CLEAR");
-  if (coreMissing.length > 0) blockers.push("CORE_MISSING");
-
-  let message: string;
-  if (blockers.length === 0) {
-    message = `${counts.clear}/${items.length} items clear. The readiness gate is met.`;
-  } else if (blockers.includes("CHECK_PENDING")) {
-    message = "The CAP-01 readiness check is pending, so publication stays blocked.";
-  } else if (blockers.includes("CORE_MISSING")) {
-    message = `Core ${coreMissing.length === 1 ? "item" : "items"} missing: ${coreMissing.join(", ")}.`;
-  } else {
-    const needed = READINESS_GATE_MIN_CLEAR - counts.clear;
-    message = `${counts.clear}/${items.length} items clear. ${needed} more ${needed === 1 ? "needs" : "need"} to be clear (at least ${READINESS_GATE_MIN_CLEAR}).`;
-  }
+  const clarityScore = computeClarityScore(items) ?? 0;
+  const gate = evaluateReadinessGate(items);
+  const creepFlags = buildScopeCreepFlags(items);
+  const creepRiskScore = computeCreepRiskScore(creepFlags.length);
 
   return {
-    ready: blockers.length === 0,
-    clearCount: counts.clear,
-    requiredClear: READINESS_GATE_MIN_CLEAR,
-    coreClear: core.filter((entry) => entry.status === "clear").length,
-    coreTotal: core.length,
-    coreMissing,
-    blockers,
-    message,
+    items,
+    counts,
+    clarityScore,
+    clearCount: gate.clearCount,
+    coreClearCount: gate.coreClearCount,
+    coreTotal: gate.coreTotal,
+    gatePassed: gate.gatePassed,
+    failingCoreItems: gate.failingCoreItems,
+    gate,
+    creepFlags,
+    creepRiskScore,
   };
 }

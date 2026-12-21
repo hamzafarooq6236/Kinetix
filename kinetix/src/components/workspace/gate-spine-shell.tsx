@@ -27,6 +27,10 @@ export interface GateSpineStep {
   label: string;
   detail?: string;
   done: boolean;
+  /** Optional node state: "done" (filled violet), "warn" (amber), or "open" (hollow). */
+  status?: "done" | "warn" | "open";
+  /** Optional subtle inline qualifier (e.g. "Optional"). */
+  badge?: string;
   href?: string;
 }
 
@@ -46,6 +50,8 @@ export interface GateSpineShellProps {
   progressPercent: number;
   onStepClick?: (stepIndex: number) => void;
   spineFooter?: ReactNode;
+  /** Uses tighter vertical density in the spine (e.g. 20-item PRD readiness list). */
+  compact?: boolean;
   /** Widens the work area (e.g. ScopeScribe canvas + a right rail column). */
   wide?: boolean;
   children: ReactNode;
@@ -92,6 +98,7 @@ export function GateSpineShell({
   progressPercent,
   onStepClick,
   spineFooter,
+  compact = false,
   wide = false,
   children,
 }: GateSpineShellProps) {
@@ -182,23 +189,61 @@ export function GateSpineShell({
               </span>
             )}
           </div>
-          <div
-            role="progressbar"
-            aria-label={spineTitle}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={clampedPercent}
-            className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-track)]"
-          >
+          {steps.length === 20 ? (
             <div
-              className="h-full rounded-full transition-[width] duration-300"
-              style={{
-                width: `${clampedPercent}%`,
-                backgroundImage:
-                  "linear-gradient(90deg, #7FD8D0 0%, #C9B8F0 52%, #5B4FD6 100%)",
-              }}
-            />
-          </div>
+              role="progressbar"
+              aria-label={spineTitle}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={clampedPercent}
+              className="mt-2.5 grid grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]"
+            >
+              {steps.map((step, index) => {
+                const stepStatus = step.status ?? (step.done ? "done" : "open");
+                return (
+                  <span
+                    key={step.id}
+                    aria-hidden="true"
+                    className={`h-2 rounded-[2px] ${
+                      stepStatus === "warn"
+                        ? "bg-[var(--color-warn-surface)] ring-1 ring-[#E9C67A]"
+                        : stepStatus === "open"
+                          ? "bg-[#E3E4EC]"
+                          : ""
+                    }`}
+                    style={
+                      stepStatus === "done"
+                        ? {
+                            backgroundImage:
+                              "linear-gradient(90deg, #7FD8D0 0%, #C9B8F0 52%, #5B4FD6 100%)",
+                            backgroundSize: "2000% 100%",
+                            backgroundPosition: `${(index / 19) * 100}% 0`,
+                          }
+                        : undefined
+                    }
+                  />
+                );
+              })}
+            </div>
+          ) : (
+            <div
+              role="progressbar"
+              aria-label={spineTitle}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={clampedPercent}
+              className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-track)]"
+            >
+              <div
+                className="h-full rounded-full transition-[width] duration-300"
+                style={{
+                  width: `${clampedPercent}%`,
+                  backgroundImage:
+                    "linear-gradient(90deg, #7FD8D0 0%, #C9B8F0 52%, #5B4FD6 100%)",
+                }}
+              />
+            </div>
+          )}
         </div>
 
         {/* Desktop spine header */}
@@ -223,7 +268,7 @@ export function GateSpineShell({
         </div>
 
         {/* Desktop vertical step list with 3px silk gradient thread */}
-        <ol className="relative hidden space-y-1 md:block">
+        <ol className={`relative hidden md:block ${compact ? "space-y-0.5" : "space-y-1"}`}>
           <span
             aria-hidden="true"
             className="pointer-events-none absolute top-3.5 bottom-3.5 left-[14.5px] w-[3px] overflow-hidden rounded-full bg-[var(--color-track)]"
@@ -240,30 +285,43 @@ export function GateSpineShell({
 
           {steps.map((step, index) => {
             const isCurrent = index === currentStepIndex;
+            const stepStatus = step.status ?? (step.done ? "done" : "open");
+            const nodeClass =
+              stepStatus === "done"
+                ? "bg-[var(--color-accent)] ring-1 ring-[var(--color-accent)]"
+                : stepStatus === "warn"
+                  ? "bg-[var(--color-warn-surface)] ring-1 ring-[var(--color-warn)]"
+                  : "bg-white ring-1 ring-[var(--color-line-strong)]";
+            const rowPadClass = compact ? "min-h-[30px] py-1 pr-3 pl-2" : "min-h-[38px] py-2 pr-3.5 pl-2";
             const content = (
               <>
                 <span
                   aria-hidden="true"
-                  className={`relative z-10 mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-white ${
-                    step.done
-                      ? "bg-[var(--color-accent)] ring-1 ring-[var(--color-accent)]"
-                      : "bg-white ring-1 ring-[var(--color-line-strong)]"
-                  }`}
+                  className={`relative z-10 mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-white ${nodeClass}`}
                 />
                 <span className="min-w-0 flex-1 text-left">
-                  <span
-                    className={`block text-[13px] leading-snug ${
-                      isCurrent
-                        ? "font-medium text-[var(--color-ink)]"
-                        : step.done
-                          ? "font-normal text-[var(--color-ink)]"
-                          : "font-normal text-[var(--color-muted)]"
-                    }`}
-                  >
-                    {step.label}
+                  <span className="flex items-center justify-between gap-1.5">
+                    <span
+                      className={`block truncate text-[12.5px] leading-snug ${
+                        isCurrent
+                          ? "font-medium text-[var(--color-ink)]"
+                          : stepStatus === "done"
+                            ? "font-normal text-[var(--color-ink)]"
+                            : stepStatus === "warn"
+                              ? "font-medium text-[var(--color-warn)]"
+                              : "font-normal text-[var(--color-muted)]"
+                      }`}
+                    >
+                      {step.label}
+                    </span>
+                    {step.badge ? (
+                      <span className="shrink-0 text-[10.5px] text-[var(--color-muted)]">
+                        {step.badge}
+                      </span>
+                    ) : null}
                   </span>
                   {step.detail ? (
-                    <span className="mt-0.5 block truncate text-[11.5px] text-[var(--color-muted)]">
+                    <span className="mt-0.5 block truncate text-[11px] text-[var(--color-muted)]">
                       {step.detail}
                     </span>
                   ) : null}
@@ -283,7 +341,7 @@ export function GateSpineShell({
                     type="button"
                     onClick={() => onStepClick(index)}
                     aria-current={isCurrent ? "step" : undefined}
-                    className="flex min-h-[38px] w-full items-start gap-2.5 rounded-l-lg py-2 pr-3.5 pl-2 text-left transition-colors hover:bg-[var(--color-canvas)]/70"
+                    className={`flex w-full items-start gap-2.5 rounded-l-lg text-left transition-colors hover:bg-[var(--color-canvas)]/70 ${rowPadClass}`}
                   >
                     {content}
                   </button>
@@ -292,7 +350,7 @@ export function GateSpineShell({
                     <a
                       href={step.href}
                       aria-current={isCurrent ? "step" : undefined}
-                      className="flex min-h-[38px] w-full items-start gap-2.5 rounded-l-lg py-2 pr-3.5 pl-2 text-left transition-colors hover:bg-[var(--color-canvas)]/70"
+                      className={`flex w-full items-start gap-2.5 rounded-l-lg text-left transition-colors hover:bg-[var(--color-canvas)]/70 ${rowPadClass}`}
                     >
                       {content}
                     </a>
@@ -300,7 +358,7 @@ export function GateSpineShell({
                     <Link
                       href={step.href}
                       aria-current={isCurrent ? "step" : undefined}
-                      className="flex min-h-[38px] w-full items-start gap-2.5 rounded-l-lg py-2 pr-3.5 pl-2 text-left transition-colors hover:bg-[var(--color-canvas)]/70"
+                      className={`flex w-full items-start gap-2.5 rounded-l-lg text-left transition-colors hover:bg-[var(--color-canvas)]/70 ${rowPadClass}`}
                     >
                       {content}
                     </Link>
@@ -308,7 +366,7 @@ export function GateSpineShell({
                 ) : (
                   <div
                     aria-current={isCurrent ? "step" : undefined}
-                    className="flex items-start gap-2.5 py-2 pr-3.5 pl-2"
+                    className={`flex items-start gap-2.5 ${compact ? "py-1 pr-3 pl-2" : "py-2 pr-3.5 pl-2"}`}
                   >
                     {content}
                   </div>

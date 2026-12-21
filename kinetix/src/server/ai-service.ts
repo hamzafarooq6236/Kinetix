@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import type { AiConfigVersion, Prisma } from "@/generated/prisma/client";
+import { alertAdminsOfAiBudget } from "@/server/ai-budget-alert-service";
 import { recordAuditEvent } from "@/server/audit-service";
 import {
   type AiJobEvent,
@@ -213,6 +214,12 @@ async function publish(jobId: string, payload: AiJobEventPayload) {
   await publishAiJobEvent(getCommandConnection(), getRedisPrefix(), jobId, payload);
 }
 
+/** Best-effort 80% budget alert (idempotent per month); never fails a submission. */
+async function alertBudgetQuietly(budget: TokenBudgetStatus, now: () => Date) {
+  if (budget.state === "ok") return;
+  await alertAdminsOfAiBudget(budget, { now }).catch(() => {});
+}
+
 export async function submitAiJob(
   input: SubmitAiJobInput,
   deps: SubmitAiJobDeps = {},
@@ -308,6 +315,8 @@ export async function submitAiJob(
       if (consumedRateSlot) await releaseAiRateLimit(redis, prefix, accountId, newJobId);
       throw error;
     });
+
+  await alertBudgetQuietly(outcome.budget, now);
 
   if (outcome.kind === "deduplicated") {
     return { jobId: outcome.jobId, status: outcome.status, deduplicated: true, budget: outcome.budget };

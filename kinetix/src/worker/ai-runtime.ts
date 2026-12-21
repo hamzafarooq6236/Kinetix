@@ -2,6 +2,7 @@ import { UnrecoverableError, Worker, type Job } from "bullmq";
 import type IORedis from "ioredis";
 import type { Prisma } from "../generated/prisma/client";
 import { db } from "../server/infra/db";
+import { checkAndAlertAiBudget } from "../server/infra/ai-budget-alert";
 import { type AiJobEventPayload, publishAiJobEvent } from "../server/infra/ai-events";
 import {
   type AiProvider,
@@ -88,6 +89,7 @@ async function recordUsage(
       totalTokens: usage.totalTokens,
     },
   });
+  await checkAndAlertAiBudget({ now: ctx.now }).catch(() => {});
 }
 
 async function failJob(

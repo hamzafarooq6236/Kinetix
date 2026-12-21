@@ -1,5 +1,6 @@
 import { UnrecoverableError, type Job } from "bullmq";
 import type { AiConfigVersion, Prisma } from "../generated/prisma/client";
+import { checkAndAlertAiBudget } from "../server/infra/ai-budget-alert";
 import { type AiProvider, AiProviderError, type AiUsage } from "../server/infra/ai-provider";
 import type { EmbeddingJobData, PrdEmbeddingJobData } from "../server/infra/ai-queue";
 import { db } from "../server/infra/db";
@@ -184,6 +185,7 @@ export class EmbeddingSession {
         totalTokens: usage.totalTokens,
       },
     });
+    await checkAndAlertAiBudget({ now: this.now }).catch(() => {});
   }
 
   private async assertBudget(providerName: string): Promise<void> {

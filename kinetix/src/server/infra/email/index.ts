@@ -1,5 +1,6 @@
-import "server-only";
+// No `server-only`: imported by the BullMQ worker for budget alerts.
 import { render } from "@react-email/render";
+import { AiBudgetAlertTemplate } from "./templates/ai-budget-alert";
 import { ConfirmEmailTemplate } from "./templates/confirm-email";
 import { ConfirmEmailChangeTemplate } from "./templates/confirm-email-change";
 import { EmailChangeAlertTemplate } from "./templates/email-change-alert";
@@ -231,6 +232,48 @@ export async function sendVerificationDecisionEmail(
     idempotencyKey: `verification-${input.subjectKind}-${input.itemId}-${input.decision.toLowerCase()}`,
     headers: {
       "X-Kinetix-Purpose": "VerificationDecision",
+    },
+  });
+}
+
+export interface SendAiBudgetAlertEmailInput {
+  to: string;
+  accountId: string;
+  displayName: string;
+  periodMonth: string;
+  percentUsed: number;
+  usedTokens: number;
+  budgetTokens: number;
+  registryUrl: string;
+  alertKey: string;
+}
+
+export async function sendAiBudgetAlertEmail(
+  input: SendAiBudgetAlertEmailInput,
+  transport: EmailTransport = getEmailTransport(),
+): Promise<EmailSendResult> {
+  const element = AiBudgetAlertTemplate({
+    displayName: input.displayName,
+    periodMonth: input.periodMonth,
+    percentUsed: input.percentUsed,
+    usedTokens: input.usedTokens,
+    budgetTokens: input.budgetTokens,
+    registryUrl: input.registryUrl,
+  });
+
+  const [html, text] = await Promise.all([
+    render(element),
+    render(element, { plainText: true }),
+  ]);
+
+  return transport.send({
+    to: input.to,
+    subject: `Kinetix AI budget: ${input.percentUsed}% used for ${input.periodMonth}`,
+    html,
+    text,
+    idempotencyKey: `ai-budget-alert-${input.alertKey}-${input.accountId}`,
+    headers: {
+      "X-Kinetix-Purpose": "AiBudgetAlert",
     },
   });
 }

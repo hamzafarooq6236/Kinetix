@@ -13,6 +13,7 @@ import {
   getCreditBalance,
   grantCreditsIdempotent,
 } from "@/server/credit-service";
+import { requestProfileEmbeddingRefresh } from "@/server/embedding-service";
 import { db } from "@/server/infra/db";
 import { sendVerificationDecisionEmail } from "@/server/infra/email";
 import {
@@ -1284,6 +1285,11 @@ export async function decideCompetenceEvidence(
       notificationId: notification.id,
     };
   });
+
+  // Ticket #17: approved certificates feed the holistic profile vector → asynchronous refresh.
+  if (input.decision === "Approved" || input.decision === "Revoked") {
+    await requestProfileEmbeddingRefresh(txResult.updated.accountId);
+  }
 
   const appUrl = (deps?.appUrl ?? getEnv().APP_URL).replace(/\/+$/, "");
   const emailResult = await sendVerificationDecisionEmail(

@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   BUDGET_REALISM_ADVISORY_LABEL,
+  BUDGET_REALISM_RATING_LABELS,
   CAP02_MAX_CANDIDATES,
   buildCap02Input,
+  buildCap02Prompt,
   cap02InputSchema,
   cap02OutputSchema,
+  checkBudgetRealismPrerequisites,
   classifyBudgetRatio,
   evaluateBudgetRealism,
   isCap02InputCurrent,
@@ -26,7 +29,8 @@ function rate(id: string, amountPaisa: number, overrides: Partial<MarketRateReco
     title: `Reference ${id}`,
     scopeSummary: "Android POS with offline sync for a retail chain.",
     amountPaisa,
-    observedOn: "2026-10-01",
+    durationWeeks: 8,
+    capturedOn: "2026-10-01",
     source: "Synthetic reference set",
     ...overrides,
   };
@@ -46,48 +50,62 @@ function draft(overrides: Partial<PrdContent> = {}): PrdContent {
   };
 }
 
-describe("CAP-02 FR-078 budget bands (integer paisa, exact boundaries)", () => {
-  // Median PKR 1,000.00 = 100,000 paisa.
-  const medianX2 = 200_000;
+describe("CAP-02 FR-078 budget bands (integer paisa & BigInt, exact boundaries)", () => {
+  // Median PKR 1,000.00 = 100,000 paisa → doubled median = 200,000n.
+  const medianX2 = 200_000n;
 
   it("ATC-16 rates a 0.49 ratio Significantly Below Market and 0.50 Low", () => {
-    expect(classifyBudgetRatio(49_000, medianX2).rating).toBe("Significantly Below Market");
-    expect(classifyBudgetRatio(50_000, medianX2).rating).toBe("Low");
+    const below = classifyBudgetRatio(49_000n, medianX2);
+    expect(below.rating).toBe("SignificantlyBelowMarket");
+    expect(below.label).toBe("Significantly Below Market");
+    expect(below.ratio).toBeCloseTo(0.49, 10);
+
+    const atHalf = classifyBudgetRatio(50_000n, medianX2);
+    expect(atHalf.rating).toBe("Low");
+    expect(atHalf.label).toBe("Low");
+    expect(atHalf.ratio).toBeCloseTo(0.5, 10);
   });
 
   it("ATC-16 rates a 0.79 ratio Low and 0.80 Realistic", () => {
-    expect(classifyBudgetRatio(79_000, medianX2).rating).toBe("Low");
-    expect(classifyBudgetRatio(80_000, medianX2).rating).toBe("Realistic");
+    const low = classifyBudgetRatio(79_000n, medianX2);
+    expect(low.rating).toBe("Low");
+    expect(low.label).toBe("Low");
+    expect(low.ratio).toBeCloseTo(0.79, 10);
+
+    const realistic = classifyBudgetRatio(80_000n, medianX2);
+    expect(realistic.rating).toBe("Realistic");
+    expect(realistic.label).toBe("Realistic");
+    expect(realistic.ratio).toBeCloseTo(0.8, 10);
   });
 
   it("ATC-16 holds the boundary one paisa either side (0.4999 / 0.7999) without float drift", () => {
-    const bigMedianX2 = 2_000_000; // median 1,000,000 paisa
-    expect(classifyBudgetRatio(499_999, bigMedianX2).rating).toBe("Significantly Below Market");
-    expect(classifyBudgetRatio(500_000, bigMedianX2).rating).toBe("Low");
-    expect(classifyBudgetRatio(799_999, bigMedianX2).rating).toBe("Low");
-    expect(classifyBudgetRatio(800_000, bigMedianX2).rating).toBe("Realistic");
-    expect(classifyBudgetRatio(5_000_000, bigMedianX2).rating).toBe("Realistic");
+    const bigMedianX2 = 2_000_000n; // median 1,000,000 paisa
+    expect(classifyBudgetRatio(499_999n, bigMedianX2).rating).toBe("SignificantlyBelowMarket");
+    expect(classifyBudgetRatio(500_000n, bigMedianX2).rating).toBe("Low");
+    expect(classifyBudgetRatio(799_999n, bigMedianX2).rating).toBe("Low");
+    expect(classifyBudgetRatio(800_000n, bigMedianX2).rating).toBe("Realistic");
+    expect(classifyBudgetRatio(5_000_000n, bigMedianX2).rating).toBe("Realistic");
   });
 
-  it("reports the ratio as integer basis points, floored", () => {
-    expect(classifyBudgetRatio(79_000, medianX2).ratioBasisPoints).toBe(7900);
-    expect(classifyBudgetRatio(1, 3).ratioBasisPoints).toBe(6666);
-    // Large values stay exact (no Number overflow): budget 10bn PKR vs median 1 PKR.
-    expect(classifyBudgetRatio(1_000_000_000_000, 200).ratioBasisPoints).toBe(100_000_000_000_000);
+  it("reports the ratio as integer basis points, floored, without BigInt overflow", () => {
+    expect(classifyBudgetRatio(79_000n, medianX2).ratioBasisPoints).toBe(7900);
+    expect(classifyBudgetRatio(1n, 3n).ratioBasisPoints).toBe(6666);
+    // Large values stay exact: budget 10bn PKR vs median 1 PKR.
+    expect(classifyBudgetRatio(1_000_000_000_000n, 200n).ratioBasisPoints).toBe(100_000_000_000_000);
   });
 
-  it("computes the doubled median exactly for odd and even sample counts", () => {
+  it("computes the doubled BigInt median exactly for odd and even sample counts", () => {
     expect(medianTimesTwo([])).toBeNull();
-    expect(medianTimesTwo([300])).toBe(600);
-    expect(medianTimesTwo([500, 100, 300])).toBe(600);
-    expect(medianTimesTwo([100, 201])).toBe(301); // median 150.5 paisa kept exact as 301 / 2
-    expect(medianTimesTwo([400, 100, 300, 200])).toBe(500);
+    expect(medianTimesTwo([300n])).toBe(600n);
+    expect(medianTimesTwo([500, 100, 300])).toBe(600n);
+    expect(medianTimesTwo([100n, 201n])).toBe(301n); // median 150.5 paisa kept exact as 301n / 2n
+    expect(medianTimesTwo([400, 100, 300, 200])).toBe(500n);
   });
 
   it("uses the exact half-paisa median for banding (budget 120 vs median 150.5 is just below 0.80)", () => {
     // 120.4 / 150.5 = 0.8 exactly; 120 / 150.5 < 0.8.
-    expect(classifyBudgetRatio(120, 301).rating).toBe("Low");
-    expect(classifyBudgetRatio(121, 301).rating).toBe("Realistic");
+    expect(classifyBudgetRatio(120n, 301n).rating).toBe("Low");
+    expect(classifyBudgetRatio(121n, 301n).rating).toBe("Realistic");
   });
 });
 
@@ -125,7 +143,7 @@ describe("CAP-02 comparable ID verification", () => {
     ]);
   });
 
-  it("evaluates the median and band from verified records only, never from AI-supplied numbers", () => {
+  it("evaluates the median and band from verified DB records only, never from AI-supplied numbers", () => {
     const result = evaluateBudgetRealism({
       budgetPaisa: 32_000_000,
       category: "E-Commerce & POS",
@@ -140,30 +158,41 @@ describe("CAP-02 comparable ID verification", () => {
     });
     expect(result.sampleCount).toBe(3);
     expect(result.medianPaisa).toBe(40_000_000);
+    expect(result.ratio).toBeCloseTo(0.8, 10);
     expect(result.ratioBasisPoints).toBe(8000);
     expect(result.rating).toBe("Realistic");
-    expect(result.ratesAsOf).toBe("2026-10-01");
+    expect(result.label).toBe("Realistic");
+    expect(result.capturedOn).toBe("2026-10-01");
+    expect(result.capturedRangeStart).toBe("2026-10-01");
+    expect(result.capturedRangeEnd).toBe("2026-10-01");
     expect(result.rejected).toEqual([{ id: "MR-FAKE-001", code: "UNKNOWN_ID" }]);
     expect(result.advisoryLabel).toBe(BUDGET_REALISM_ADVISORY_LABEL);
   });
 
-  it("ATC-17 returns Insufficient sample data (no median, no ratio) when no cited ID survives verification", () => {
+  it("ATC-17 returns InsufficientSampleData (no median, no ratio) when no cited ID survives verification", () => {
     const result = evaluateBudgetRealism({
       budgetPaisa: 32_000_000,
       category: "E-Commerce & POS",
-      selections: [{ id: "MR-NOPE-001", reason: "x" }, { id: "MR-WEB-001", reason: "y" }],
+      selections: [
+        { id: "MR-NOPE-001", reason: "x" },
+        { id: "MR-WEB-001", reason: "y" },
+      ],
       offeredIds: offered,
       records,
     });
-    expect(result.rating).toBe("Insufficient sample data");
+    expect(result.rating).toBe("InsufficientSampleData");
+    expect(result.label).toBe(BUDGET_REALISM_RATING_LABELS.InsufficientSampleData);
     expect(result.sampleCount).toBe(0);
     expect(result.medianPaisa).toBeNull();
+    expect(result.ratio).toBeNull();
     expect(result.ratioBasisPoints).toBeNull();
-    expect(result.ratesAsOf).toBeNull();
+    expect(result.capturedOn).toBeNull();
+    expect(result.capturedRangeStart).toBeNull();
+    expect(result.capturedRangeEnd).toBeNull();
     expect(result.comparables).toEqual([]);
   });
 
-  it("ATC-17 returns Insufficient sample data when the model cites nothing", () => {
+  it("ATC-17 returns InsufficientSampleData when the model cites nothing", () => {
     const result = evaluateBudgetRealism({
       budgetPaisa: 1,
       category: "E-Commerce & POS",
@@ -171,36 +200,70 @@ describe("CAP-02 comparable ID verification", () => {
       offeredIds: offered,
       records,
     });
-    expect(result.rating).toBe("Insufficient sample data");
+    expect(result.rating).toBe("InsufficientSampleData");
+    expect(result.label).toBe("Insufficient sample data");
   });
 
-  it("reports the most recent observation date among accepted comparables", () => {
+  it("reports captured date range and latest capture date across accepted comparables", () => {
     const dated = new Map([
-      ["MR-ECM-010", rate("MR-ECM-010", 100, { observedOn: "2026-08-01" })],
-      ["MR-ECM-011", rate("MR-ECM-011", 100, { observedOn: "2026-11-20" })],
+      ["MR-ECM-010", rate("MR-ECM-010", 100, { capturedOn: "2026-08-01" })],
+      ["MR-ECM-011", rate("MR-ECM-011", 100, { capturedOn: "2026-11-20" })],
+      ["MR-ECM-012", rate("MR-ECM-012", 100, { capturedOn: "2026-09-15" })],
     ]);
     const result = evaluateBudgetRealism({
       budgetPaisa: 100,
       category: "E-Commerce & POS",
-      selections: [{ id: "MR-ECM-010", reason: "a" }, { id: "MR-ECM-011", reason: "b" }],
+      selections: [
+        { id: "MR-ECM-010", reason: "a" },
+        { id: "MR-ECM-011", reason: "b" },
+        { id: "MR-ECM-012", reason: "c" },
+      ],
       offeredIds: new Set(dated.keys()),
       records: dated,
     });
-    expect(result.ratesAsOf).toBe("2026-11-20");
+    expect(result.capturedRangeStart).toBe("2026-08-01");
+    expect(result.capturedRangeEnd).toBe("2026-11-20");
+    expect(result.capturedOn).toBe("2026-11-20");
   });
 });
 
-describe("CAP-02 AI input/output contract", () => {
-  const candidates = [rate("MR-ECM-001", 30_000_000), rate("MR-ECM-002", 40_000_000)];
+describe("CAP-02 AI input/output contract & prerequisites", () => {
+  const candidates = [
+    rate("MR-ECM-001", 30_000_000, { capturedOn: "2026-09-15" }),
+    rate("MR-ECM-002", 40_000_000, { capturedOn: "2026-10-06" }),
+  ];
 
-  it("builds a strict input from adopted draft content and never shows the model candidate amounts", () => {
+  it("requires a supported category and positive budget before running CAP-02", () => {
+    expect(checkBudgetRealismPrerequisites(draft())).toEqual({ ok: true });
+    expect(checkBudgetRealismPrerequisites(draft({ category: "" }))).toMatchObject({
+      ok: false,
+      code: "CATEGORY_MISSING",
+    });
+    expect(checkBudgetRealismPrerequisites(draft({ budgetPaisa: null }))).toMatchObject({
+      ok: false,
+      code: "BUDGET_MISSING",
+    });
+    expect(checkBudgetRealismPrerequisites(draft({ budgetPaisa: 0 }))).toMatchObject({
+      ok: false,
+      code: "BUDGET_MISSING",
+    });
+  });
+
+  it("builds a strict input from adopted draft content with candidate IDs, PKR amounts and dates", () => {
     const input = buildCap02Input("proj_1", draft(), candidates);
     expect(cap02InputSchema.safeParse(input).success).toBe(true);
     expect(input.category).toBe("E-Commerce & POS");
     expect(input.budgetPaisa).toBe(48_000_000);
-    expect(input.candidates.map((c) => c.id)).toEqual(["MR-ECM-001", "MR-ECM-002"]);
-    expect(JSON.stringify(input.candidates)).not.toContain("amountPaisa");
+    // Most recent capturedOn first: MR-ECM-002 (2026-10-06) before MR-ECM-001 (2026-09-15).
+    expect(input.candidates.map((c) => c.id)).toEqual(["MR-ECM-002", "MR-ECM-001"]);
+    expect(input.candidates[0]!.amountPaisa).toBe(40_000_000);
+    expect(input.candidates[0]!.capturedOn).toBe("2026-10-06");
     expect(cap02InputSchema.safeParse({ ...input, extra: true }).success).toBe(false);
+
+    const prompt = buildCap02Prompt(input);
+    expect(prompt).toContain("MR-ECM-002");
+    expect(prompt).toContain("PKR 400,000.00");
+    expect(prompt).toContain("2026-10-06");
   });
 
   it("caps candidates sent to the model", () => {
@@ -222,16 +285,16 @@ describe("CAP-02 AI input/output contract", () => {
     expect(isCap02InputCurrent(input, "proj_1", draft({ assumptions: "New risk" }), candidates)).toBe(true);
   });
 
-  it("accepts a well-formed model output and rejects extra fields or invalid confidence", () => {
+  it("accepts a well-formed selectedComparables output and rejects extra fields or invalid confidence", () => {
     const ok = {
-      comparables: [{ id: "MR-ECM-001", reason: "Same scope." }],
+      selectedComparables: [{ id: "MR-ECM-001", reason: "Same scope." }],
       advice: "Consider phasing the inventory console.",
       confidence: 0.9,
     };
     expect(cap02OutputSchema.safeParse(ok).success).toBe(true);
     expect(cap02OutputSchema.safeParse({ ...ok, rating: "Realistic" }).success).toBe(false);
     expect(cap02OutputSchema.safeParse({ ...ok, confidence: 1.5 }).success).toBe(false);
-    expect(cap02OutputSchema.safeParse({ ...ok, comparables: [] }).success).toBe(true);
+    expect(cap02OutputSchema.safeParse({ ...ok, selectedComparables: [] }).success).toBe(true);
   });
 });
 
@@ -246,6 +309,10 @@ describe("Seeded PKR market-rate reference data", () => {
       expect(record.amountPaisa).toBeGreaterThan(0);
       expect(PRD_CATEGORIES).toContain(record.category);
       expect(record.source.toLowerCase()).toContain("synthetic");
+      if (record.durationWeeks !== null) {
+        expect(Number.isInteger(record.durationWeeks)).toBe(true);
+        expect(record.durationWeeks).toBeGreaterThan(0);
+      }
     }
     for (const category of PRD_CATEGORIES) {
       expect(DEFAULT_MARKET_RATES.filter((r) => r.category === category).length).toBeGreaterThanOrEqual(3);
@@ -259,7 +326,7 @@ describe("Seeded PKR market-rate reference data", () => {
     expect(() => parseMarketRateRecords([{ ...good, amountPaisa: 100.5 }])).toThrow();
     expect(() => parseMarketRateRecords([{ ...good, amountPaisa: 0 }])).toThrow();
     expect(() => parseMarketRateRecords([{ ...good, id: "abc" }])).toThrow();
-    expect(() => parseMarketRateRecords([{ ...good, observedOn: "2026-02-30" }])).toThrow();
+    expect(() => parseMarketRateRecords([{ ...good, capturedOn: "2026-02-30" }])).toThrow();
     expect(() => parseMarketRateRecords([good, good])).toThrow();
   });
 });

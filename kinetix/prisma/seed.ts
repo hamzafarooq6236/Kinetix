@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { seedMarketRates } from "../src/server/infra/budget-realism-repository";
 
 async function main() {
   const connectionString = process.env.DATABASE_URL;
@@ -17,6 +18,7 @@ async function main() {
       update: { value: "ready" },
       create: { key: "bootstrap", value: "ready" },
     });
+    await seedMarketRates(undefined, prisma);
   } finally {
     await prisma.$disconnect();
   }

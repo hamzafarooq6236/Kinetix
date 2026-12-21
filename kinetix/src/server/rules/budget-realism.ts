@@ -1,26 +1,41 @@
 import { z } from "zod";
 import type { AiFunctionDefinition } from "./ai-functions";
-import { MARKET_RATE_ID_PATTERN, type MarketRateRecord } from "./market-rates";
+import {
+  MARKET_RATE_ID_PATTERN,
+  MARKET_RATE_MAX_DURATION_WEEKS,
+  type MarketRateRecord,
+} from "./market-rates";
 import { MAX_BUDGET_PAISA, PRD_CATEGORIES, type PrdContent, formatPkr } from "./scoping";
 
 /**
  * CAP-02 budget realism rules (Ticket #15, FR-078). Pure functions only.
  *
  * The model only *selects* comparable market-rate records by ID (with reasons) and writes advice.
- * Code verifies every cited ID, takes amounts from the market-rate data (never from the model),
- * computes the median and ratio with integer/BigInt arithmetic and applies the FR-078 bands:
- *   ratio < 0.50 → Significantly Below Market · 0.50 ≤ ratio < 0.80 → Low · ratio ≥ 0.80 → Realistic
- * With no verified comparable the result is "Insufficient sample data" — never a fabricated rating.
+ * Code verifies every cited ID against the queried DB candidates and project category, takes
+ * amounts exclusively from DB records (never from the model), computes the median and ratio with
+ * exact BigInt arithmetic, and applies the FR-078 bands:
+ *   ratio < 0.50 → SignificantlyBelowMarket ("Significantly Below Market")
+ *   0.50 ≤ ratio < 0.80 → Low ("Low")
+ *   ratio ≥ 0.80 → Realistic ("Realistic")
+ * With 0 verified comparables the result is InsufficientSampleData ("Insufficient sample data")
+ * — never a fabricated rating.
  */
 
 export const BUDGET_REALISM_RATINGS = [
-  "Significantly Below Market",
+  "SignificantlyBelowMarket",
   "Low",
   "Realistic",
-  "Insufficient sample data",
+  "InsufficientSampleData",
 ] as const;
 
-export type BudgetRealismRating = (typeof BUDGET_REALISM_RATINGS)[number];
+export type BudgetRealismRatingCode = (typeof BUDGET_REALISM_RATINGS)[number];
+
+export const BUDGET_REALISM_RATING_LABELS: Readonly<Record<BudgetRealismRatingCode, string>> = {
+  SignificantlyBelowMarket: "Significantly Below Market",
+  Low: "Low",
+  Realistic: "Realistic",
+  InsufficientSampleData: "Insufficient sample data",
+};
 
 export const BUDGET_REALISM_ADVISORY_LABEL =
   "Advisory only. Compared with synthetic seeded PKR market rates; it never blocks or prices your project.";
@@ -31,41 +46,77 @@ export const CAP02_MAX_COMPARABLES = 12;
 
 const SCOPE_EXCERPT_LIMITS = { title: 140, goals: 1500, deliverables: 1500, skills: 20 } as const;
 
-// ── Median / ratio / bands ───────────────────────────────────────────────
+// ── Prerequisites ────────────────────────────────────────────────────────
+
+export type BudgetRealismPrerequisiteResult =
+  | { ok: true }
+  | { ok: false; code: "CATEGORY_MISSING" | "BUDGET_MISSING"; message: string };
+
+export function checkBudgetRealismPrerequisites(
+  draft: Pick<PrdContent, "category" | "budgetPaisa">,
+): BudgetRealismPrerequisiteResult {
+  if (!draft.category || !PRD_CATEGORIES.includes(draft.category)) {
+    return {
+      ok: false,
+      code: "CATEGORY_MISSING",
+      message: "Choose a supported work category before running a budget realism check.",
+    };
+  }
+  if (draft.budgetPaisa === null || !Number.isSafeInteger(draft.budgetPaisa) || draft.budgetPaisa <= 0) {
+    return {
+      ok: false,
+      code: "BUDGET_MISSING",
+      message: "Enter a project budget above PKR 0 before running a budget realism check.",
+    };
+  }
+  return { ok: true };
+}
+
+// ── Median / ratio / bands (exact BigInt arithmetic) ─────────────────────
 
 /**
- * Twice the median, so even-count medians (which may end in half a paisa) stay exact integers.
- * Returns null for an empty sample.
+ * Twice the median in BigInt paisa, so even-count medians (which may end in half a paisa)
+ * remain exact integers. Returns null for an empty sample.
  */
-export function medianTimesTwo(amountsPaisa: readonly number[]): number | null {
+export function medianTimesTwo(amountsPaisa: readonly (number | bigint)[]): bigint | null {
   if (amountsPaisa.length === 0) return null;
-  const sorted = [...amountsPaisa].sort((a, b) => a - b);
+  const sorted = amountsPaisa
+    .map((amount) => BigInt(amount))
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 1 ? sorted[mid]! * 2 : sorted[mid - 1]! + sorted[mid]!;
+  return sorted.length % 2 === 1 ? sorted[mid]! * 2n : sorted[mid - 1]! + sorted[mid]!;
 }
 
 export interface BudgetRatioClassification {
-  rating: Exclude<BudgetRealismRating, "Insufficient sample data">;
+  rating: Exclude<BudgetRealismRatingCode, "InsufficientSampleData">;
+  label: string;
+  /** Exact floating-point ratio `budget / exactMedian` for display and persistence. */
+  ratio: number;
   /** floor(budget / median × 10,000). 8,000 = 0.80. */
   ratioBasisPoints: number;
 }
 
 /** Applies the FR-078 bands to `budget / (medianX2 / 2)` using exact BigInt comparisons. */
 export function classifyBudgetRatio(
-  budgetPaisa: number,
-  medianX2Paisa: number,
+  budgetPaisa: number | bigint,
+  medianX2Paisa: number | bigint,
 ): BudgetRatioClassification {
   const budget = BigInt(budgetPaisa);
   const medianX2 = BigInt(medianX2Paisa);
   // ratio < 0.50  ⇔  budget < median / 2  ⇔  4·budget < medianX2
   // ratio < 0.80  ⇔  5·budget < 4·median  ⇔  10·budget < 4·medianX2
-  const rating =
+  const rating: BudgetRatioClassification["rating"] =
     4n * budget < medianX2
-      ? "Significantly Below Market"
+      ? "SignificantlyBelowMarket"
       : 10n * budget < 4n * medianX2
         ? "Low"
         : "Realistic";
-  return { rating, ratioBasisPoints: Number((budget * 20_000n) / medianX2) };
+  return {
+    rating,
+    label: BUDGET_REALISM_RATING_LABELS[rating],
+    ratio: Number(budget * 2n) / Number(medianX2),
+    ratioBasisPoints: Number((budget * 20_000n) / medianX2),
+  };
 }
 
 // ── Comparable verification ──────────────────────────────────────────────
@@ -91,11 +142,11 @@ export interface ComparableVerificationContext {
   category: string;
   /** IDs actually offered to the model in this check. */
   offeredIds: ReadonlySet<string>;
-  /** Market-rate records keyed by ID (at least every cited ID that exists). */
+  /** Market-rate records keyed by ID (at least every cited ID that exists in DB). */
   records: ReadonlyMap<string, MarketRateRecord>;
 }
 
-/** Every cited ID must exist, match the project category, have been offered, and appear once. */
+/** Every cited ID must exist in DB, match the project category, have been offered, and appear once. */
 export function verifyComparableSelections(
   selections: readonly ComparableSelection[],
   context: ComparableVerificationContext,
@@ -123,21 +174,28 @@ export interface BudgetRealismComparable {
   title: string;
   scopeSummary: string;
   amountPaisa: number;
-  observedOn: string;
+  durationWeeks: number | null;
+  capturedOn: string;
   source: string;
   reason: string;
 }
 
 export interface BudgetRealismEvaluation {
-  rating: BudgetRealismRating;
+  rating: BudgetRealismRatingCode;
+  label: string;
   sampleCount: number;
   budgetPaisa: number;
   category: string;
-  /** Median rounded half-up to the paisa (display); banding uses the exact median. */
+  /** Median rounded half-up to integer paisa (display); banding uses the exact BigInt median. */
   medianPaisa: number | null;
+  ratio: number | null;
   ratioBasisPoints: number | null;
-  /** Most recent `observedOn` among verified comparables. */
-  ratesAsOf: string | null;
+  /** Earliest `capturedOn` among verified comparables (`YYYY-MM-DD`). */
+  capturedRangeStart: string | null;
+  /** Most recent `capturedOn` among verified comparables (`YYYY-MM-DD`). */
+  capturedRangeEnd: string | null;
+  /** Alias for `capturedRangeEnd` (latest reference capture date). */
+  capturedOn: string | null;
   comparables: BudgetRealismComparable[];
   rejected: RejectedComparable[];
   advisoryLabel: string;
@@ -150,12 +208,13 @@ export interface EvaluateBudgetRealismInput extends ComparableVerificationContex
 
 export function evaluateBudgetRealism(input: EvaluateBudgetRealismInput): BudgetRealismEvaluation {
   const { accepted, rejected } = verifyComparableSelections(input.selections, input);
-  const comparables = accepted.map(({ record, reason }) => ({
+  const comparables: BudgetRealismComparable[] = accepted.map(({ record, reason }) => ({
     id: record.id,
     title: record.title,
     scopeSummary: record.scopeSummary,
     amountPaisa: record.amountPaisa,
-    observedOn: record.observedOn,
+    durationWeeks: record.durationWeeks,
+    capturedOn: record.capturedOn,
     source: record.source,
     reason,
   }));
@@ -168,22 +227,36 @@ export function evaluateBudgetRealism(input: EvaluateBudgetRealismInput): Budget
     rejected,
     advisoryLabel: BUDGET_REALISM_ADVISORY_LABEL,
   };
-  if (medianX2 === null) {
+  if (medianX2 === null || medianX2 <= 0n) {
     return {
       ...base,
-      rating: "Insufficient sample data",
+      rating: "InsufficientSampleData",
+      label: BUDGET_REALISM_RATING_LABELS.InsufficientSampleData,
       medianPaisa: null,
+      ratio: null,
       ratioBasisPoints: null,
-      ratesAsOf: null,
+      capturedRangeStart: null,
+      capturedRangeEnd: null,
+      capturedOn: null,
     };
   }
-  const { rating, ratioBasisPoints } = classifyBudgetRatio(input.budgetPaisa, medianX2);
+  const { rating, label, ratio, ratioBasisPoints } = classifyBudgetRatio(
+    input.budgetPaisa,
+    medianX2,
+  );
+  const dates = comparables.map((c) => c.capturedOn).sort();
+  const capturedRangeStart = dates[0] ?? null;
+  const capturedRangeEnd = dates[dates.length - 1] ?? null;
   return {
     ...base,
     rating,
-    medianPaisa: Math.floor((medianX2 + 1) / 2),
+    label,
+    medianPaisa: Number((medianX2 + 1n) / 2n),
+    ratio,
     ratioBasisPoints,
-    ratesAsOf: comparables.reduce((latest, c) => (c.observedOn > latest ? c.observedOn : latest), ""),
+    capturedRangeStart,
+    capturedRangeEnd,
+    capturedOn: capturedRangeEnd,
   };
 }
 
@@ -194,7 +267,9 @@ const candidateSchema = z
     id: z.string().regex(MARKET_RATE_ID_PATTERN),
     title: z.string().max(140),
     scopeSummary: z.string().max(400),
-    observedOn: z.string().max(10),
+    amountPaisa: z.number().int().min(1).max(MAX_BUDGET_PAISA),
+    durationWeeks: z.number().int().min(1).max(MARKET_RATE_MAX_DURATION_WEEKS).nullable(),
+    capturedOn: z.string().max(10),
   })
   .strict();
 
@@ -217,7 +292,7 @@ export const cap02InputSchema = z
 
 export const cap02OutputSchema = z
   .object({
-    comparables: z
+    selectedComparables: z
       .array(
         z
           .object({
@@ -249,18 +324,26 @@ function scopeExcerpt(draft: PrdContent): Cap02Input["scope"] {
   };
 }
 
-/** Candidates in the order offered: most recent first, then by ID. */
+/** Candidates in the order offered: most recently captured first, then by ID. */
 export function orderCandidates(records: readonly MarketRateRecord[]): MarketRateRecord[] {
   return [...records]
     .sort((a, b) =>
-      a.observedOn === b.observedOn ? (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : a.observedOn < b.observedOn ? 1 : -1,
+      a.capturedOn === b.capturedOn
+        ? a.id < b.id
+          ? -1
+          : a.id > b.id
+            ? 1
+            : 0
+        : a.capturedOn < b.capturedOn
+          ? 1
+          : -1,
     )
     .slice(0, CAP02_MAX_CANDIDATES);
 }
 
 /**
- * Builds the CAP-02 job input from the adopted draft (R08) and the category's market-rate records.
- * Candidate amounts are deliberately withheld so the model selects by scope, not by price.
+ * Builds the CAP-02 job input from the adopted draft (R08) and the category's DB market-rate records.
+ * Code still re-reads and verifies every selected ID against the DB before computing median & bands.
  */
 export function buildCap02Input(
   projectId: string,
@@ -276,12 +359,14 @@ export function buildCap02Input(
       id: record.id,
       title: record.title,
       scopeSummary: record.scopeSummary,
-      observedOn: record.observedOn,
+      amountPaisa: record.amountPaisa,
+      durationWeeks: record.durationWeeks,
+      capturedOn: record.capturedOn,
     })),
   };
 }
 
-/** True while the checked inputs (category, budget, scope excerpt, candidate set) still match. */
+/** True while the checked inputs (category, budget, scope excerpt, candidate set & amounts) still match. */
 export function isCap02InputCurrent(
   checked: Cap02Input,
   projectId: string,
@@ -294,13 +379,17 @@ export function isCap02InputCurrent(
     checked.category === current.category &&
     checked.budgetPaisa === current.budgetPaisa &&
     JSON.stringify(checked.scope) === JSON.stringify(current.scope) &&
-    checked.candidates.map((c) => c.id).join(",") === current.candidates.map((c) => c.id).join(",")
+    checked.candidates.map((c) => `${c.id}:${c.amountPaisa}`).join(",") ===
+      current.candidates.map((c) => `${c.id}:${c.amountPaisa}`).join(",")
   );
 }
 
 export function buildCap02Prompt(input: Cap02Input): string {
   const candidates = input.candidates
-    .map((c) => `- ${c.id} | ${c.title} | ${c.scopeSummary} | observed ${c.observedOn}`)
+    .map((c) => {
+      const duration = c.durationWeeks !== null ? ` | ${c.durationWeeks}w` : "";
+      return `- ${c.id} | ${c.title} | ${formatPkr(c.amountPaisa)}${duration} | ${c.scopeSummary} | captured ${c.capturedOn}`;
+    })
     .join("\n");
   return [
     `Project category: ${input.category}`,
@@ -312,7 +401,7 @@ export function buildCap02Prompt(input: Cap02Input): string {
     `Deliverables: ${input.scope.deliverables}`,
     `Required skills: ${input.scope.requiredSkills.join(", ")}`,
     `"""`,
-    `Candidate market-rate records (ID | title | scope | date):`,
+    `Candidate market-rate records (ID | title | PKR amount | scope | date):`,
     candidates,
     ``,
     `Choose up to ${CAP02_MAX_COMPARABLES} candidates whose scope is genuinely comparable, citing each by its exact ID with a one-sentence reason.`,

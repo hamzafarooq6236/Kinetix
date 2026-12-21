@@ -89,6 +89,7 @@ model Account {
   decidedCompetenceEvidences CompetenceEvidence[] @relation("CompetenceEvidenceDecider")
   notifications              Notification[]
   tempUploads                TempUpload[]
+  projects                   Project[] // ScopeScribe (Ticket #12)
 }
 
 // Mapped to Better Auth `account` (`userId` -> `accountId`, `accountId` -> `providerAccountId`)
@@ -307,4 +308,51 @@ model TempUpload {
   account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
   @@index([status, createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// ScopeScribe projects & immutable PRD versions (Module 2 — Ticket #12)
+// Migration: 20261222120000_scopescribe_prd_versions
+// - Project.draft is the Client's mutable working PRD (JSON validated by
+//   src/server/rules/scoping.ts; money is integer paisa, dates YYYY-MM-DD).
+// - PrdVersion rows are immutable snapshots of the draft. A DB trigger rejects
+//   any change to content/number/projectId and any DELETE; only `status` moves.
+// - Partial unique index `PrdVersion_one_published` (raw SQL) allows at most one
+//   Published version per project (consumed by publication/screening, #16).
+// ─────────────────────────────────────────────────────────────────────────
+
+enum PrdVersionStatus {
+  Saved
+  PendingRetry
+  Held
+  Published
+}
+
+model Project {
+  id            String   @id @default(cuid())
+  ownerId       String
+  title         String   @default("")
+  draft         Json
+  draftRevision Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  owner    Account      @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  versions PrdVersion[]
+
+  @@index([ownerId, updatedAt])
+}
+
+model PrdVersion {
+  id        String           @id @default(cuid())
+  projectId String
+  number    Int
+  content   Json
+  status    PrdVersionStatus @default(Saved)
+  createdAt DateTime         @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Restrict)
+
+  @@unique([projectId, number])
+  @@index([projectId, status])
 }

@@ -6,6 +6,7 @@ import {
   Activity,
   BadgeCheck,
   ClipboardCheck,
+  FolderKanban,
   LayoutDashboard,
   ShieldCheck,
 } from "lucide-react";
@@ -14,6 +15,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 export type WorkspaceNavKey =
   | "home"
   | "onboarding"
+  | "projects"
   | "verify"
   | "passport"
   | "health";
@@ -40,6 +42,8 @@ export interface GateSpineShellProps {
   progressPercent: number;
   onStepClick?: (stepIndex: number) => void;
   spineFooter?: ReactNode;
+  /** Widens the work area (e.g. ScopeScribe canvas + a right rail column). */
+  wide?: boolean;
   children: ReactNode;
 }
 
@@ -51,6 +55,7 @@ const NAV_ITEMS: readonly {
 }[] = [
   { key: "home", href: "/dashboard", label: "Home", Icon: LayoutDashboard },
   { key: "onboarding", href: "/onboarding", label: "Setup", Icon: ClipboardCheck },
+  { key: "projects", href: "/projects", label: "Projects", Icon: FolderKanban },
   { key: "verify", href: "/verification", label: "Verify", Icon: ShieldCheck },
   { key: "passport", href: "/passport", label: "Passport", Icon: BadgeCheck },
   { key: "health", href: "/health", label: "Health", Icon: Activity },
@@ -74,6 +79,7 @@ export function GateSpineShell({
   progressPercent,
   onStepClick,
   spineFooter,
+  wide = false,
   children,
 }: GateSpineShellProps) {
   const clampedPercent = Math.max(0, Math.min(100, Math.round(progressPercent)));
@@ -110,7 +116,9 @@ export function GateSpineShell({
                 key={key}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 rounded-[10px] px-3 py-1.5 text-[11px] font-medium transition-colors md:w-[58px] md:px-0 md:py-2 ${
+                className={`${
+                  key === "health" && !isActive ? "hidden md:flex" : "flex"
+                } min-w-0 flex-col items-center gap-1 rounded-[10px] px-1.5 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-white sm:px-3 md:w-[58px] md:px-0 md:py-2 ${
                   isActive
                     ? "bg-white/12 text-white"
                     : "text-[var(--color-rail-muted)] hover:bg-white/8 hover:text-white"
@@ -282,8 +290,10 @@ export function GateSpineShell({
       </aside>
 
       {/* Main work area */}
-      <main className="flex-1 px-4 py-5 sm:px-7 sm:py-7">
-        <div className="mx-auto max-w-4xl">{children}</div>
+      <main className="min-w-0 flex-1 px-4 py-5 sm:px-7 sm:py-7">
+        <div className={`mx-auto ${wide ? "max-w-[1180px]" : "max-w-4xl"}`}>
+          {children}
+        </div>
       </main>
     </div>
   );

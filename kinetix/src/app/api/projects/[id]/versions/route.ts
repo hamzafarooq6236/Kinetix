@@ -1,0 +1,38 @@
+import { requireSession } from "@/server/auth-service";
+import {
+  invalidJsonResponse,
+  readJsonBody,
+  scopingErrorResponse,
+  scopingJsonResponse,
+} from "@/server/scoping/http";
+import { getProjectStudio, savePrdVersion } from "@/server/scoping-service";
+
+export const runtime = "nodejs";
+
+type RouteContext = { params: Promise<{ id: string }> };
+
+export async function GET(request: Request, context: RouteContext) {
+  try {
+    const active = await requireSession(request.headers);
+    const { id } = await context.params;
+    const studio = await getProjectStudio(active.account.id, id);
+    return scopingJsonResponse({ versions: studio.versions }, 200);
+  } catch (error) {
+    return scopingErrorResponse(error);
+  }
+}
+
+export async function POST(request: Request, context: RouteContext) {
+  const body = await readJsonBody(request);
+  if (body === undefined) return invalidJsonResponse();
+  try {
+    const active = await requireSession(request.headers);
+    const { id } = await context.params;
+    return scopingJsonResponse(
+      await savePrdVersion(active.account.id, id, body),
+      201,
+    );
+  } catch (error) {
+    return scopingErrorResponse(error);
+  }
+}

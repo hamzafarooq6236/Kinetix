@@ -38,10 +38,12 @@ import { cleanupTestRedisPrefix, getTestRedisPrefix, resetTestDatabase } from ".
 import { type MockAiProvider, createMockAiProvider } from "../helpers/mock-ai-provider";
 
 const GOOD_OUTPUT = {
-  summary: "A bakery wants an ordering website.",
+  reply: "A bakery wants an ordering website.",
   questions: ["Do you need online payments?"],
+  suggestions: [],
   confidence: 0.92,
 };
+const PROJECT_ID = "prj-admin-ai";
 
 function cookieHeaders(setCookies: readonly string[]): Headers {
   const pairs = setCookies.map((entry) => entry.split(";")[0]?.trim()).filter(Boolean);
@@ -263,7 +265,11 @@ describe("Admin AI registry and job monitor (Ticket #11 / Module 10)", () => {
     expect(await db.aiConfigVersion.count({ where: { functionId: "CAP-07" } })).toBe(1);
 
     // A job submitted under v1 stays pinned to v1.
-    const earlier = await submitAiJob({ accountId: "acct-pinned", functionId: "AG-01", input: { brief: "A brief submitted under version one." } });
+    const earlier = await submitAiJob({
+      accountId: "acct-pinned",
+      functionId: "AG-01",
+      input: { projectId: PROJECT_ID, message: "A brief submitted under version one." },
+    });
     const ag01v1 = await getActiveAiConfig("AG-01");
 
     const created = await postVersion("CAP-07", admin.headers, {
@@ -310,7 +316,11 @@ describe("Admin AI registry and job monitor (Ticket #11 / Module 10)", () => {
     });
     expect(ag01v2.config.version).toBe(2);
     expect((await db.aiJob.findUniqueOrThrow({ where: { id: earlier.jobId } })).configVersionId).toBe(ag01v1?.id);
-    const later = await submitAiJob({ accountId: "acct-pinned", functionId: "AG-01", input: { brief: "A brief submitted under version two." } });
+    const later = await submitAiJob({
+      accountId: "acct-pinned",
+      functionId: "AG-01",
+      input: { projectId: PROJECT_ID, message: "A brief submitted under version two." },
+    });
     expect((await db.aiJob.findUniqueOrThrow({ where: { id: later.jobId } })).configVersionId).toBe(ag01v2.config.id);
     const agAudit = await db.auditEvent.findFirstOrThrow({ where: { targetId: ag01v2.config.id } });
     expect(agAudit.detail).toMatchObject({
@@ -393,7 +403,11 @@ describe("Admin AI registry and job monitor (Ticket #11 / Module 10)", () => {
       data: { jobId: seed.id, periodMonth: utcMonthKey(new Date()), provider: "mock", model: "m", attempt: 2, inputTokens: 0, outputTokens: 1, totalTokens: 1 },
     });
     expect((await getAiTokenBudgetStatus()).state).toBe("alert");
-    await submitAiJob({ accountId: client.id, functionId: "AG-01", input: { brief: "A brief submitted near the budget." } });
+    await submitAiJob({
+      accountId: client.id,
+      functionId: "AG-01",
+      input: { projectId: PROJECT_ID, message: "A brief submitted near the budget." },
+    });
 
     const notes = await db.notification.findMany({ orderBy: { accountId: "asc" } });
     expect(notes.map((n) => n.accountId).sort()).toEqual([first.id, second.id].sort());
@@ -403,7 +417,11 @@ describe("Admin AI registry and job monitor (Ticket #11 / Module 10)", () => {
     expect(emailCapture.sent[0]?.headers?.["X-Kinetix-Purpose"]).toBe("AiBudgetAlert");
 
     // Idempotent: further submissions, registry views and concurrent checks send nothing more.
-    await submitAiJob({ accountId: client.id, functionId: "AG-01", input: { brief: "Another brief near the budget." } });
+    await submitAiJob({
+      accountId: client.id,
+      functionId: "AG-01",
+      input: { projectId: PROJECT_ID, message: "Another brief near the budget." },
+    });
     await getAiRegistry(first.id);
     const status = await getAiTokenBudgetStatus();
     const racing = await Promise.all([alertAdminsOfAiBudget(status), alertAdminsOfAiBudget(status)]);
@@ -477,9 +495,17 @@ describe("Admin AI registry and job monitor (Ticket #11 / Module 10)", () => {
     // Give the subscription a moment before work starts.
     await new Promise((resolve) => setTimeout(resolve, 200));
     startWorker(mock);
-    const first = await submitAiJob({ accountId: "acct-monitor", functionId: "AG-01", input: { brief: "First brief for the live monitor." } });
+    const first = await submitAiJob({
+      accountId: "acct-monitor",
+      functionId: "AG-01",
+      input: { projectId: PROJECT_ID, message: "First brief for the live monitor." },
+    });
     await waitForJob(first.jobId, ["Completed"]);
-    const second = await submitAiJob({ accountId: "acct-monitor", functionId: "AG-01", input: { brief: "Second brief for the live monitor." } });
+    const second = await submitAiJob({
+      accountId: "acct-monitor",
+      functionId: "AG-01",
+      input: { projectId: PROJECT_ID, message: "Second brief for the live monitor." },
+    });
     failedJobId = second.jobId;
     await waitForJob(second.jobId, ["Failed"]);
 
@@ -517,7 +543,7 @@ describe("Admin AI registry and job monitor (Ticket #11 / Module 10)", () => {
     const submitted = await submitAiJob({
       accountId: client.id,
       functionId: "AG-01",
-      input: { brief: "A brief whose worker completion crosses eighty percent." },
+      input: { projectId: PROJECT_ID, message: "A brief whose worker completion crosses eighty percent." },
     });
     expect(submitted.budget.state).toBe("ok");
 

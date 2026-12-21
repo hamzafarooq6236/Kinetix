@@ -33,12 +33,17 @@
   --color-accent-hover: #5a4bd6;
   --color-accent-ink: #4a3fc0;
   --color-accent-soft: #efedfd;
+  --color-accent-line: #d9d4fa;
+  --color-neutral-surface: #f0f1f5;
   --color-ok: #17694d;
   --color-ok-surface: #e4f4ec;
+  --color-ok-line: #b9decb;
   --color-warn: #875400;
   --color-warn-surface: #fff3d9;
+  --color-warn-line: #f0d9a6;
   --color-fail: #a8261b;
   --color-fail-surface: #fdecea;
+  --color-fail-line: #f0c6cc;
 }
 
 :root {
@@ -90,6 +95,14 @@ li {
 
 a {
   text-underline-offset: 3px;
+}
+
+/* Albert Sans is the only family: identifiers stay in the sans, set apart by weight. */
+code,
+kbd,
+samp {
+  font-family: inherit;
+  font-size: 0.95em;
 }
 
 ::selection {

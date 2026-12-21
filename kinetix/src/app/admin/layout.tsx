@@ -27,6 +27,9 @@ export default async function AdminLayout({
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink)] md:flex-row">
+      <a href="#admin-main" className="skip-link">
+        Skip to main content
+      </a>
       <AdminNav />
       <div className="flex min-w-0 flex-1 flex-col md:flex-row">{children}</div>
     </div>

@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { ArrowRight, ArrowRightLeft, Briefcase, PlusCircle, User } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowRightLeft,
+  Briefcase,
+  PlusCircle,
+  User,
+} from "lucide-react";
 import type { RoleProfileStatus } from "@/generated/prisma/client";
 import type { MarketplaceRole } from "@/server/rules/onboarding";
 
@@ -90,11 +97,11 @@ export function RoleSwitcher({
     return (
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.08em] text-[var(--color-muted)] uppercase">
-            <ArrowRightLeft className="h-3 w-3" aria-hidden="true" />
-            Active roles
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-slate)]">
+            <ArrowRightLeft className="h-3.5 w-3.5 text-[var(--color-muted)]" aria-hidden="true" />
+            Workspace roles
           </span>
-          <span className="text-[11px] text-[var(--color-muted)]">
+          <span className="text-xs text-[var(--color-muted)] tabular-nums">
             {activeRoles.length}/2 active
           </span>
         </div>
@@ -115,18 +122,18 @@ export function RoleSwitcher({
                   onClick={() => handleSwitch(role)}
                   disabled={isBusy}
                   aria-pressed={selected}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     selected
                       ? "bg-[var(--color-rail)] text-white"
-                      : "border border-[#D7D9E3] bg-white text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
-                  } disabled:opacity-60`}
+                      : "border border-[var(--color-line-strong)] bg-white text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
+                  } disabled:cursor-not-allowed disabled:opacity-60`}
                 >
                   {role === "Client" ? (
-                    <Briefcase className="h-3 w-3" aria-hidden="true" />
+                    <Briefcase className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   ) : (
-                    <User className="h-3 w-3" aria-hidden="true" />
+                    <User className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   )}
-                  <span>{busy ? "Switching…" : role}</span>
+                  <span className="truncate">{busy ? "Switching…" : role}</span>
                 </button>
               );
             })}
@@ -140,22 +147,27 @@ export function RoleSwitcher({
         {inactiveSecondRole && secondRoleActionLabel ? (
           <Link
             href={`/onboarding?role=${inactiveSecondRole}`}
-            className="inline-flex w-full items-center justify-between gap-1.5 rounded-lg border border-dashed border-[#C7C2F4] bg-[var(--color-accent-soft)]/70 px-2.5 py-1.5 text-xs font-medium text-[var(--color-rail)] transition-colors hover:bg-[var(--color-accent-soft)]"
+            className="inline-flex min-h-[38px] w-full items-center justify-between gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-2.5 py-1.5 text-xs font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
           >
-            <span className="inline-flex items-center gap-1.5 truncate">
+            <span className="inline-flex min-w-0 items-center gap-1.5">
               <PlusCircle
                 className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]"
                 aria-hidden="true"
               />
               <span className="truncate">{secondRoleActionLabel}</span>
             </span>
-            <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
         ) : null}
 
         {errorMessage ? (
-          <p role="alert" className="text-xs text-[var(--color-fail)]">
-            {errorMessage}
+          <p
+            role="alert"
+            aria-live="polite"
+            className="flex items-start gap-1.5 text-xs text-[var(--color-fail)]"
+          >
+            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{errorMessage}</span>
           </p>
         ) : null}
       </div>
@@ -169,7 +181,7 @@ export function RoleSwitcher({
           <div
             role="group"
             aria-label="Switch active marketplace role"
-            className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-1"
+            className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-1"
           >
             {activeRoles.map((role) => {
               const selected = displayedRole === role;
@@ -181,24 +193,24 @@ export function RoleSwitcher({
                   onClick={() => handleSwitch(role)}
                   disabled={isBusy}
                   aria-pressed={selected}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-[36px] ${
                     selected
                       ? "bg-[var(--color-rail)] text-white"
                       : "text-[var(--color-ink)] hover:bg-white"
-                  } disabled:opacity-60`}
+                  } disabled:cursor-not-allowed disabled:opacity-60`}
                 >
                   {role === "Client" ? (
-                    <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Briefcase className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   ) : (
-                    <User className="h-3.5 w-3.5" aria-hidden="true" />
+                    <User className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   )}
-                  <span>{busy ? `Switching to ${role}…` : role}</span>
+                  <span>{busy ? "Switching…" : role}</span>
                 </button>
               );
             })}
           </div>
         ) : (
-          <span className="inline-flex items-center rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] px-3 py-1.5 text-xs text-[var(--color-muted)]">
+          <span className="inline-flex min-h-[40px] items-center rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] px-3 py-1.5 text-xs text-[var(--color-muted)]">
             No active role yet
           </span>
         )}
@@ -206,18 +218,23 @@ export function RoleSwitcher({
         {inactiveSecondRole && secondRoleActionLabel ? (
           <Link
             href={`/onboarding?role=${inactiveSecondRole}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9D4FA] bg-[var(--color-accent-soft)] px-3 py-1.5 text-xs font-medium text-[var(--color-accent)] transition-colors hover:bg-[#E4E0FC]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-xs font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)] sm:min-h-[38px]"
           >
-            <PlusCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            <PlusCircle className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
             <span>{secondRoleActionLabel}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
         ) : null}
       </div>
 
       {errorMessage ? (
-        <p role="alert" className="text-xs text-[var(--color-fail)]">
-          {errorMessage}
+        <p
+          role="alert"
+          aria-live="polite"
+          className="flex items-start gap-1.5 text-xs text-[var(--color-fail)]"
+        >
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{errorMessage}</span>
         </p>
       ) : null}
     </div>

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -19,6 +20,10 @@ import { getCurrentSession } from "@/server/auth-service";
 import { getDashboardGateState } from "@/server/onboarding-service";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Dashboard · Kinetix",
+};
 
 function initialsFromName(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -88,6 +93,15 @@ export default async function DashboardPage() {
         ? { label: "Matching active", tone: "ok" as const }
         : { label: "Matching locked", tone: "warn" as const };
 
+  const identityToneClass =
+    account.identityStatus === "Approved"
+      ? "bg-[var(--color-ok-surface)] text-[var(--color-ok)]"
+      : account.identityStatus === "Rejected"
+        ? "bg-[var(--color-fail-surface)] text-[var(--color-fail)]"
+        : account.identityStatus === "Pending"
+          ? "bg-[var(--color-warn-surface)] text-[var(--color-warn)]"
+          : "bg-[#F0F1F5] text-[var(--color-slate)]";
+
   return (
     <GateSpineShell
       activeNav="home"
@@ -118,7 +132,7 @@ export default async function DashboardPage() {
               inactiveSecondRole={inactiveSecondRole}
             />
             <div className="space-y-3 border-t border-[var(--color-hairline)] pt-4">
-              <p className="text-xs leading-relaxed text-[var(--color-muted)]">
+              <p className="text-xs leading-relaxed text-[var(--color-slate)]">
                 {isClient
                   ? prdGate.allowed
                     ? "Client setup and email confirmation are complete. ScopeScribe PRD drafting is unlocked."
@@ -133,9 +147,11 @@ export default async function DashboardPage() {
                     ? `/onboarding?role=${activeMarketplaceRole}`
                     : "/onboarding"
                 }
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
+                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
               >
-                {roleStatus === "Active" ? "Update profile setup" : "Continue setup"}
+                {roleStatus === "Active"
+                  ? "Update profile setup"
+                  : "Continue setup"}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -147,16 +163,23 @@ export default async function DashboardPage() {
         {!account.emailVerified ? (
           <VerifyEmailBanner email={account.email} />
         ) : (
-          <section className="flex items-center gap-3 rounded-xl border border-[#b9decb] bg-[var(--color-ok-surface)] px-4 py-3 text-sm text-[var(--color-ok)]">
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              Email confirmed ({account.email}). Verification requirement is satisfied.
+          <div
+            role="status"
+            className="flex items-start gap-3 rounded-xl border border-[#B9DECB] bg-[var(--color-ok-surface)] px-4 py-3 text-sm text-[var(--color-ok)]"
+          >
+            <CheckCircle2
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+            <span className="min-w-0 break-words">
+              Email confirmed ({account.email}). Verification requirement is
+              satisfied.
             </span>
-          </section>
+          </div>
         )}
 
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline)] pb-5">
-          <div className="flex items-center gap-3.5">
+          <div className="flex min-w-0 items-center gap-3.5">
             {account.avatarUrl ? (
               <Image
                 src={account.avatarUrl}
@@ -164,37 +187,40 @@ export default async function DashboardPage() {
                 width={44}
                 height={44}
                 unoptimized
-                className="h-11 w-11 rounded-full border border-[var(--color-hairline)] object-cover"
+                className="h-11 w-11 shrink-0 rounded-full border border-[var(--color-hairline)] object-cover"
               />
             ) : (
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-sm font-medium text-[var(--color-accent)]">
+              <div
+                aria-hidden="true"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-sm font-medium text-[var(--color-accent-ink)]"
+              >
                 {initialsFromName(account.displayName)}
               </div>
             )}
-            <div>
-              <p className="text-xs font-medium tracking-[0.12em] text-[var(--color-accent)] uppercase">
-                {activeRoleLabel} workspace
-              </p>
-              <h1 className="mt-0.5 text-2xl font-medium tracking-tight text-[var(--color-rail)]">
+            <div className="min-w-0">
+              <h1 className="break-words text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
                 Welcome, {account.displayName}
               </h1>
+              <p className="mt-0.5 text-sm text-[var(--color-slate)]">
+                {activeRoleLabel} workspace
+              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             {freelancerProfileStatus === "Active" ? (
               <Link
                 href="/passport"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9D4FA] bg-[var(--color-accent-soft)] px-3 py-2 text-xs font-medium text-[var(--color-accent)] transition-colors hover:bg-[#E4E0FC]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-3.5 py-2 text-xs font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[#E4E0FC]"
               >
-                <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Reputation Passport</span>
               </Link>
             ) : null}
             {isFreelancer ? (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-rail)]">
+              <div className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-medium text-[var(--color-ink)] tabular-nums">
                 <Coins
-                  className="h-3.5 w-3.5 text-[var(--color-accent)]"
+                  className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
                   aria-hidden="true"
                 />
                 <span>{creditBalance} / 20 credits</span>
@@ -215,24 +241,24 @@ export default async function DashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
-          {/* Primary role action & soft-gate explanation card */}
-          <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
+          {/* Primary role action & soft-gate status plate */}
+          <section className="min-w-0 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-5 sm:p-6">
             {isClient ? (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <FolderKanban
-                      className="h-4 w-4 text-[var(--color-accent)]"
+                      className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
                       aria-hidden="true"
                     />
-                    <h2 className="text-base font-medium text-[var(--color-rail)]">
+                    <h2 className="text-base font-medium text-[var(--color-ink)]">
                       Projects
                     </h2>
                   </div>
 
                   {prdGate.allowed ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white">
-                      <Sparkles className="h-4 w-4" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-ok-surface)] px-3 py-1 text-xs font-medium text-[var(--color-ok)]">
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                       Draft PRD unlocked
                     </span>
                   ) : (
@@ -241,7 +267,7 @@ export default async function DashboardPage() {
                       disabled
                       aria-disabled="true"
                       title={prdGate.message}
-                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg bg-[var(--color-accent)]/55 px-3.5 py-2 text-sm font-medium text-white"
+                      className="inline-flex min-h-[40px] cursor-not-allowed items-center gap-1.5 rounded-lg border border-[var(--color-line-strong)] bg-[#F0F1F5] px-3.5 py-2 text-sm font-medium text-[var(--color-slate)]"
                     >
                       <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                       Draft PRD
@@ -249,63 +275,70 @@ export default async function DashboardPage() {
                   )}
                 </div>
 
-                <div className="mt-4 rounded-xl border border-dashed border-[#D7D9E3] bg-[var(--color-canvas)]/60 p-5">
-                  {prdGate.allowed ? (
-                    <div className="space-y-2">
-                      <p className="text-sm font-medium text-[var(--color-ok)]">
-                        All Client setup gates satisfied ({progress.completedSteps}/{progress.totalSteps})
-                      </p>
-                      <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                        Your email is verified and your Client profile is active.
-                        ScopeScribe PRD authoring and publication checks are unlocked
-                        for your account.
-                      </p>
+                {prdGate.allowed ? (
+                  <div className="mt-4 space-y-3 border-t border-[var(--color-hairline)] pt-4">
+                    <p className="text-sm font-medium text-[var(--color-ok)] tabular-nums">
+                      All Client setup gates satisfied ({progress.completedSteps}
+                      /{progress.totalSteps})
+                    </p>
+                    <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--color-slate)]">
+                      Your email is verified and your Client profile is active.
+                      ScopeScribe PRD authoring and publication checks are
+                      unlocked for your account.
+                    </p>
+                    <div className="pt-1">
+                      <Link
+                        href="/onboarding?role=Client"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
+                      >
+                        Update Client profile
+                      </Link>
                     </div>
-                  ) : (
-                    <div className="space-y-3">
-                      <p className="text-sm font-medium text-[var(--color-rail)]">
-                        Draft PRD is currently locked
-                      </p>
-                      <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                        Complete the remaining gate requirement
-                        {lockedReasons.length > 1 ? "s" : ""} below to unlock
-                        project scoping and publication:
-                      </p>
-                      <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--color-ink)]">
-                        {lockedReasons.map((reason) => (
-                          <li key={reason.code}>{reason.message}</li>
-                        ))}
-                      </ul>
-                      <div className="flex flex-wrap gap-2.5 pt-2">
+                  </div>
+                ) : (
+                  <div className="mt-4 space-y-3 rounded-lg border border-dashed border-[var(--color-line-strong)] bg-[var(--color-canvas)]/60 p-4 sm:p-5">
+                    <p className="text-sm font-medium text-[var(--color-ink)]">
+                      Draft PRD is currently locked
+                    </p>
+                    <p className="text-sm leading-relaxed text-[var(--color-slate)]">
+                      Complete the remaining gate requirement
+                      {lockedReasons.length > 1 ? "s" : ""} below to unlock
+                      project scoping and publication:
+                    </p>
+                    <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--color-ink)]">
+                      {lockedReasons.map((reason) => (
+                        <li key={reason.code}>{reason.message}</li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap gap-2.5 pt-2">
+                      <Link
+                        href="/onboarding?role=Client"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+                      >
+                        Continue setup
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                      {!account.emailVerified ? (
                         <Link
-                          href="/onboarding"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                          href="/verify-email"
+                          className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--color-accent)] bg-white px-4 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
                         >
-                          Continue setup
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          Confirmation help
                         </Link>
-                        {!account.emailVerified ? (
-                          <Link
-                            href="/verify-email"
-                            className="inline-flex items-center rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
-                          >
-                            Confirmation help
-                          </Link>
-                        ) : null}
-                      </div>
+                      ) : null}
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </>
             ) : isFreelancer ? (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Sparkles
-                      className="h-4 w-4 text-[var(--color-accent)]"
+                      className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
                       aria-hidden="true"
                     />
-                    <h2 className="text-base font-medium text-[var(--color-rail)]">
+                    <h2 className="text-base font-medium text-[var(--color-ink)]">
                       Talent matching eligibility
                     </h2>
                   </div>
@@ -316,138 +349,157 @@ export default async function DashboardPage() {
                         : "bg-[var(--color-warn-surface)] text-[var(--color-warn)]"
                     }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-current"
+                    />
                     {matchingGate.allowed ? "Eligible" : "Locked"}
                   </span>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-dashed border-[#D7D9E3] bg-[var(--color-canvas)]/60 p-5">
-                  {matchingGate.allowed ? (
-                    <div className="space-y-2">
-                      <p className="text-sm font-medium text-[var(--color-ok)]">
-                        Active Freelancer profile · {creditBalance} / 20 credits
-                      </p>
-                      <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                        Your skills, categories, PKR minimum budget, and availability
-                        are active. You are eligible to appear in transparent 5-axis
-                        talent matching runs.
-                      </p>
-                      <div className="pt-2">
-                        <Link
-                          href="/onboarding"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)]"
-                        >
-                          Update skills or availability
-                        </Link>
-                      </div>
+                {matchingGate.allowed ? (
+                  <div className="mt-4 space-y-3 border-t border-[var(--color-hairline)] pt-4">
+                    <p className="text-sm font-medium text-[var(--color-ok)] tabular-nums">
+                      Active Freelancer profile · {creditBalance} / 20 credits
+                    </p>
+                    <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--color-slate)]">
+                      Your skills, categories, PKR minimum budget, and
+                      availability are active. You are eligible to appear in
+                      transparent 5-axis talent matching runs.
+                    </p>
+                    <div className="pt-1">
+                      <Link
+                        href="/onboarding?role=Freelancer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
+                      >
+                        Update skills or availability
+                      </Link>
                     </div>
-                  ) : (
-                    <div className="space-y-3">
-                      <p className="text-sm font-medium text-[var(--color-rail)]">
-                        Matching eligibility is currently locked
-                      </p>
-                      <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                        Finish the remaining requirement
-                        {lockedReasons.length > 1 ? "s" : ""} to appear in talent
-                        matching{roleStatus !== "Active" ? " and claim your +10 starting credits" : ""}:
-                      </p>
-                      <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--color-ink)]">
-                        {lockedReasons.map((reason) => (
-                          <li key={reason.code}>{reason.message}</li>
-                        ))}
-                      </ul>
-                      <div className="flex flex-wrap gap-2.5 pt-2">
-                        <Link
-                          href="/onboarding"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                        >
-                          {roleStatus === "Active" ? "Update availability" : "Continue setup"}
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      </div>
+                  </div>
+                ) : (
+                  <div className="mt-4 space-y-3 rounded-lg border border-dashed border-[var(--color-line-strong)] bg-[var(--color-canvas)]/60 p-4 sm:p-5">
+                    <p className="text-sm font-medium text-[var(--color-ink)]">
+                      Matching eligibility is currently locked
+                    </p>
+                    <p className="text-sm leading-relaxed text-[var(--color-slate)]">
+                      Finish the remaining requirement
+                      {lockedReasons.length > 1 ? "s" : ""} to appear in talent
+                      matching
+                      {roleStatus !== "Active"
+                        ? " and claim your +10 starting credits"
+                        : ""}
+                      :
+                    </p>
+                    <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--color-ink)]">
+                      {lockedReasons.map((reason) => (
+                        <li key={reason.code}>{reason.message}</li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap gap-2.5 pt-2">
+                      <Link
+                        href="/onboarding?role=Freelancer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+                      >
+                        {roleStatus === "Active"
+                          ? "Update availability"
+                          : "Continue setup"}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </>
             ) : (
               <div className="space-y-2">
-                <h2 className="text-base font-medium text-[var(--color-rail)]">
+                <h2 className="text-base font-medium text-[var(--color-ink)]">
                   Admin governance account
                 </h2>
-                <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                  Private Admin accounts do not hold Client or Freelancer marketplace
-                  roles and cannot draft PRDs or appear in talent matching.
+                <p className="text-sm leading-relaxed text-[var(--color-slate)]">
+                  Private Admin accounts do not hold Client or Freelancer
+                  marketplace roles and cannot draft PRDs or appear in talent
+                  matching.
                 </p>
               </div>
             )}
           </section>
 
-          {/* Account summary & recent activity card */}
-          <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-medium text-[var(--color-rail)]">
+          {/* Account summary & recent activity plate */}
+          <section className="min-w-0 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-medium text-[var(--color-ink)]">
                 Account &amp; activity
               </h2>
               <Link
                 href="/profile"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-accent)] hover:underline"
+                className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[var(--color-accent-ink)] hover:underline"
               >
                 <UserCog className="h-3.5 w-3.5" aria-hidden="true" />
                 Profile &amp; sessions
               </Link>
             </div>
             <dl className="mt-3 divide-y divide-[var(--color-hairline)] text-sm">
-              <div className="flex items-center justify-between py-2">
+              <div className="flex items-center justify-between gap-3 py-2.5">
                 <dt className="text-[var(--color-muted)]">Email</dt>
-                <dd
-                  className={`font-medium ${
-                    account.emailVerified
-                      ? "text-[var(--color-ok)]"
-                      : "text-[var(--color-warn)]"
-                  }`}
-                >
-                  {account.emailVerified ? "Confirmed" : "Unconfirmed"}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between py-2">
-                <dt className="text-[var(--color-muted)]">Profile status</dt>
-                <dd
-                  className={`font-medium ${
-                    roleStatus === "Active"
-                      ? "text-[var(--color-ok)]"
-                      : "text-[var(--color-ink)]"
-                  }`}
-                >
-                  {roleStatus ?? "Admin"}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between py-2">
-                <dt className="text-[var(--color-muted)]">Synthetic identity</dt>
-                <dd className="flex items-center gap-2">
+                <dd>
                   <span
-                    className={`font-medium ${
-                      account.identityStatus === "Approved"
-                        ? "text-[var(--color-ok)]"
-                        : account.identityStatus === "Rejected"
-                          ? "text-[var(--color-fail)]"
-                          : account.identityStatus === "Pending"
-                            ? "text-[var(--color-warn)]"
-                            : "text-[var(--color-muted)]"
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      account.emailVerified
+                        ? "bg-[var(--color-ok-surface)] text-[var(--color-ok)]"
+                        : "bg-[var(--color-warn-surface)] text-[var(--color-warn)]"
                     }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-current"
+                    />
+                    {account.emailVerified ? "Confirmed" : "Unconfirmed"}
+                  </span>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-3 py-2.5">
+                <dt className="text-[var(--color-muted)]">Profile status</dt>
+                <dd>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      roleStatus === "Active"
+                        ? "bg-[var(--color-ok-surface)] text-[var(--color-ok)]"
+                        : "bg-[#F0F1F5] text-[var(--color-slate)]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-current"
+                    />
+                    {roleStatus ?? "Admin"}
+                  </span>
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                <dt className="text-[var(--color-muted)]">
+                  Synthetic identity
+                </dt>
+                <dd className="flex items-center gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${identityToneClass}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-current"
+                    />
                     {account.identityStatus}
                   </span>
                   <Link
                     href="/verification"
-                    className="text-xs font-medium text-[var(--color-accent)] hover:underline"
+                    className="text-xs font-medium text-[var(--color-accent-ink)] hover:underline"
                   >
                     Manage
                   </Link>
                 </dd>
               </div>
               {isFreelancer ? (
-                <div className="flex items-center justify-between py-2">
+                <div className="flex items-center justify-between gap-3 py-2.5">
                   <dt className="text-[var(--color-muted)]">Credits</dt>
-                  <dd className="font-medium text-[var(--color-rail)]">
+                  <dd className="font-medium text-[var(--color-ink)] tabular-nums">
                     {creditBalance} / 20
                   </dd>
                 </div>
@@ -457,7 +509,7 @@ export default async function DashboardPage() {
             <div className="mt-4">
               <Link
                 href="/verification"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-xs font-medium text-[var(--color-rail)] transition-colors hover:bg-[var(--color-canvas)]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-xs font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
               >
                 {isFreelancer
                   ? "Identity & competence evidence"
@@ -466,17 +518,17 @@ export default async function DashboardPage() {
               </Link>
             </div>
 
-            <div className="mt-4 border-t border-[var(--color-hairline)] pt-4">
-              <p className="text-xs font-medium text-[var(--color-muted)] uppercase">
+            <div className="mt-5 border-t border-[var(--color-hairline)] pt-4">
+              <h3 className="text-sm font-medium text-[var(--color-ink)]">
                 Recent milestones
-              </p>
+              </h3>
               <ul className="mt-2.5 divide-y divide-[var(--color-hairline)]">
                 {activity.map((item) => (
-                  <li key={item.id} className="py-2 first:pt-0 last:pb-0">
+                  <li key={item.id} className="py-2.5 first:pt-0 last:pb-0">
                     <p className="text-sm font-medium text-[var(--color-ink)]">
                       {item.title}
                     </p>
-                    <p className="text-xs text-[var(--color-muted)]">
+                    <p className="mt-0.5 text-xs text-[var(--color-muted)] tabular-nums">
                       {item.detail} · {formatActivityDate(item.timestamp)}
                     </p>
                   </li>

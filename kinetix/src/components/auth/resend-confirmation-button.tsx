@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 interface ResendConfirmationButtonProps {
   variant?: "primary" | "outline";
@@ -62,8 +63,8 @@ export function ResendConfirmationButton({
 
   const buttonClasses =
     variant === "primary"
-      ? "rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-      : "rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)] disabled:cursor-not-allowed disabled:opacity-60";
+      ? "inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+      : "inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--color-accent)] bg-[var(--color-surface)] px-3.5 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)] disabled:cursor-not-allowed disabled:opacity-60";
 
   return (
     <div className="flex flex-col items-start gap-2">
@@ -77,15 +78,20 @@ export function ResendConfirmationButton({
       </button>
       {feedback ? (
         <p
-          role="status"
+          role={feedback.tone === "fail" ? "alert" : "status"}
           aria-live="polite"
-          className={`text-xs ${
+          className={`flex items-start gap-1.5 text-xs ${
             feedback.tone === "ok"
               ? "text-[var(--color-ok)]"
               : "text-[var(--color-fail)]"
           }`}
         >
-          {feedback.text}
+          {feedback.tone === "ok" ? (
+            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          ) : (
+            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          )}
+          <span>{feedback.text}</span>
         </p>
       ) : null}
     </div>

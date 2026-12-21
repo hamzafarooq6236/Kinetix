@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 interface RecoverResponse {
   accepted?: boolean;
@@ -50,7 +50,9 @@ export function RecoverForm() {
           "If an account matches that email address, a single-use password reset link has been sent.",
       );
     } catch {
-      setErrorMessage("Network error while requesting recovery. Please try again.");
+      setErrorMessage(
+        "Network error while requesting recovery. Please try again.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -62,13 +64,13 @@ export function RecoverForm() {
         <div
           role="status"
           aria-live="polite"
-          className="flex items-start gap-3 rounded-lg bg-[var(--color-ok-surface)] p-4 text-sm text-[var(--color-ok)]"
+          className="flex items-start gap-3 rounded-lg border border-[#B9DECB] bg-[var(--color-ok-surface)] p-4 text-sm text-[var(--color-ok)]"
         >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1">
             <p className="font-medium">Recovery request received</p>
             <p className="text-[var(--color-ink)]">{submittedMessage}</p>
-            <p className="text-xs text-[var(--color-muted)]">
+            <p className="text-xs text-[var(--color-slate)]">
               Reset links are single-use and valid for 30 minutes.
             </p>
           </div>
@@ -80,13 +82,15 @@ export function RecoverForm() {
             setSubmittedMessage(null);
             setEmail("");
           }}
-          className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)]"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--color-accent)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
         >
           Try a different email address
         </button>
       </div>
     );
   }
+
+  const hasError = Boolean(errorMessage);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -102,13 +106,23 @@ export function RecoverForm() {
           name="email"
           type="email"
           autoComplete="email"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
           required
+          aria-invalid={hasError || undefined}
+          aria-describedby={
+            hasError ? "recover-email-hint recover-error" : "recover-email-hint"
+          }
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (errorMessage) setErrorMessage(null);
+          }}
           placeholder="amina@studio.pk"
-          className="w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+          className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
         />
-        <p className="text-xs text-[var(--color-muted)]">
+        <p id="recover-email-hint" className="text-xs text-[var(--color-muted)]">
           For your privacy, we show the same confirmation whether or not an
           account exists for this address.
         </p>
@@ -116,18 +130,20 @@ export function RecoverForm() {
 
       {errorMessage ? (
         <div
+          id="recover-error"
           role="alert"
           aria-live="polite"
-          className="rounded-lg bg-[var(--color-fail-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fail)]"
+          className="flex items-start gap-2.5 rounded-lg border border-[#F3C7C1] bg-[var(--color-fail-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fail)]"
         >
-          {errorMessage}
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{errorMessage}</span>
         </div>
       ) : null}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-[44px] w-full rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "Sending reset link…" : "Send passphrase reset link"}
       </button>

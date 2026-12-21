@@ -22,27 +22,118 @@
   --color-surface: #ffffff;
   --color-rail: #1b1547;
   --color-rail-muted: #c9c4ee;
-  --color-ink: #181728;
-  --color-muted: #5a5c72;
+  --color-ink: #1b1547;
+  --color-slate: #4b5165;
+  --color-muted: #575e75;
   --color-hairline: #e6e7ee;
+  --color-line-strong: #d7d9e3;
+  --color-field-border: #8f94aa;
   --color-track: #ecedf3;
   --color-accent: #6b5ce7;
+  --color-accent-hover: #5a4bd6;
+  --color-accent-ink: #4a3fc0;
   --color-accent-soft: #efedfd;
-  --color-ok: #1b6b4b;
-  --color-ok-surface: #e9f6ef;
-  --color-warn: #9a5b13;
-  --color-warn-surface: #fef6e7;
-  --color-fail: #a62639;
-  --color-fail-surface: #fdecef;
+  --color-ok: #17694d;
+  --color-ok-surface: #e4f4ec;
+  --color-warn: #875400;
+  --color-warn-surface: #fff3d9;
+  --color-fail: #a8261b;
+  --color-fail-surface: #fdecea;
 }
 
 :root {
   color-scheme: light;
+  accent-color: var(--color-accent);
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
+  overflow-wrap: break-word;
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+b,
+strong,
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+[data-surface="rail"] :focus-visible {
+  outline: 2px solid var(--color-rail-muted);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  transform: translateY(-200%);
+  border-radius: 8px;
+  background-color: var(--color-rail);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(27, 21, 71, 0.22);
+}
+
+.skip-link:focus-visible,
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 120ms !important;
+  }
 }

@@ -3,11 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import {
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from "react";
+import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Building2,
+  Check,
   CheckCircle2,
   Coins,
   Plus,
@@ -98,6 +106,7 @@ function fieldLabel(field: string): string {
 export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const stepHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   const [state, setState] = useState<OnboardingStateResult>(initialState);
   const role = state.role;
@@ -110,8 +119,12 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
 
   // Shared account fields
   const [displayName, setDisplayName] = useState(state.account.displayName);
-  const [timezone, setTimezone] = useState(state.account.timezone || "Asia/Karachi");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(state.account.avatarUrl);
+  const [timezone, setTimezone] = useState(
+    state.account.timezone || "Asia/Karachi",
+  );
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(
+    state.account.avatarUrl,
+  );
   const [avatarVersion, setAvatarVersion] = useState(1);
 
   // Client fields
@@ -176,6 +189,13 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
     return pool.filter((item) => item.toLowerCase().includes(q));
   }, [skillQuery, skills]);
 
+  function transitionToStep(targetStep: number) {
+    setStep(targetStep);
+    requestAnimationFrame(() => {
+      stepHeadingRef.current?.focus();
+    });
+  }
+
   function buildDraftPayload(targetStep: number) {
     if (role === "Client") {
       return {
@@ -227,7 +247,8 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
         ApiErrorPayload;
       if (!response.ok) {
         setErrorMessage(
-          payload.error?.message ?? "Unable to save your progress. Please check your inputs.",
+          payload.error?.message ??
+            "Unable to save your progress. Please check your inputs.",
         );
         return false;
       }
@@ -245,7 +266,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
     const nextStep = Math.min(4, step + 1);
     const ok = await persistDraft(nextStep);
     if (ok) {
-      setStep(nextStep);
+      transitionToStep(nextStep);
     }
   }
 
@@ -368,7 +389,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
   }
 
   function handleSkillKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && !event.nativeEvent.isComposing) {
       event.preventDefault();
       addCustomSkill();
     }
@@ -393,6 +414,8 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
       ? { label: "Active", tone: "ok" as const }
       : { label: `Step ${step} of 4`, tone: "accent" as const };
 
+  const currentStepTitle = state.progress.steps[step - 1]?.label ?? "Setup";
+
   return (
     <GateSpineShell
       activeNav="onboarding"
@@ -409,19 +432,19 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
       progressPercent={progressPercent}
       onStepClick={(index) => {
         setErrorMessage(null);
-        setStep(index + 1);
+        transitionToStep(index + 1);
       }}
       spineFooter={
         <div className="space-y-3 border-t border-[var(--color-hairline)] pt-4">
-          <p className="text-xs leading-relaxed text-[var(--color-muted)]">
+          <p className="text-xs leading-relaxed text-[var(--color-slate)]">
             {role === "Freelancer"
               ? "Save progress at any step. Activating your Freelancer profile grants +10 Earn-to-Bid credits once."
               : "Save progress at any step. PRD creation unlocks once profile setup and email confirmation are complete."}
           </p>
           {role === "Freelancer" ? (
             <div className="flex items-center justify-between rounded-lg bg-[var(--color-canvas)] px-3 py-2 text-xs">
-              <span className="text-[var(--color-muted)]">Credit balance</span>
-              <span className="font-medium text-[var(--color-rail)]">
+              <span className="text-[var(--color-slate)]">Credit balance</span>
+              <span className="font-medium text-[var(--color-ink)] tabular-nums">
                 {state.creditBalance} / 20
               </span>
             </div>
@@ -435,7 +458,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
         ) : null}
 
         {state.isSecondRoleOnboarding && state.account.activeRole ? (
-          <div className="rounded-xl border border-[#D9D4FA] bg-[var(--color-accent-soft)] px-4 py-3 text-sm text-[var(--color-rail)]">
+          <div className="rounded-xl border border-[#D9D4FA] bg-[var(--color-accent-soft)] px-4 py-3 text-sm text-[var(--color-ink)]">
             <span className="font-medium">Second-role activation:</span> your{" "}
             <span className="font-medium">{state.account.activeRole}</span> role
             stays active while you draft your {role} profile. Your active role
@@ -444,18 +467,22 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
         ) : null}
 
         <header className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium tracking-[0.12em] text-[var(--color-accent)] uppercase">
-              {role} onboarding · step {step} of 4
-            </p>
-            <h1 className="mt-1 text-2xl font-medium tracking-tight text-[var(--color-rail)]">
-              {state.progress.steps[step - 1]?.label}
+          <div className="min-w-0">
+            <h1
+              ref={stepHeadingRef}
+              tabIndex={-1}
+              className="text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink)]"
+            >
+              {currentStepTitle}
             </h1>
+            <p className="mt-1 text-sm text-[var(--color-slate)] tabular-nums">
+              {role} setup · Step {step} of 4
+            </p>
           </div>
 
           <Link
             href="/dashboard"
-            className="text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+            className="inline-flex min-h-[36px] items-center text-xs font-medium text-[var(--color-accent-ink)] hover:underline"
           >
             View dashboard
           </Link>
@@ -465,9 +492,13 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
           <div
             role="alert"
             aria-live="polite"
-            className="rounded-xl border border-[#f0c6cc] bg-[var(--color-fail-surface)] px-4 py-3 text-sm text-[var(--color-fail)]"
+            className="flex items-start gap-2.5 rounded-xl border border-[#F3C7C1] bg-[var(--color-fail-surface)] px-4 py-3 text-sm text-[var(--color-fail)]"
           >
-            {errorMessage}
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+            <span>{errorMessage}</span>
           </div>
         ) : null}
 
@@ -475,33 +506,40 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-2.5 rounded-xl border border-[#b9decb] bg-[var(--color-ok-surface)] px-4 py-3 text-sm text-[var(--color-ok)]"
+            className="flex items-start gap-2.5 rounded-xl border border-[#B9DECB] bg-[var(--color-ok-surface)] px-4 py-3 text-sm text-[var(--color-ok)]"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <CheckCircle2
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
             <span>{statusMessage}</span>
           </div>
         ) : null}
 
-        {/* Celebratory activation summary */}
+        {/* Activation summary plate */}
         {activationResult ? (
-          <section className="rounded-xl border border-[#b9decb] bg-[var(--color-surface)] p-6">
+          <section className="rounded-xl border border-[#B9DECB] bg-[var(--color-surface)] p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-ok-surface)] text-[var(--color-ok)]">
+              <div className="flex min-w-0 items-start gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--color-ok-surface)] text-[var(--color-ok)]">
                   <Sparkles className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-ok-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-ok)]">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-current"
+                    />
                     {role} profile active
                   </span>
-                  <h2 className="mt-2 text-lg font-medium text-[var(--color-rail)]">
+                  <h2 className="mt-2 text-lg font-medium text-[var(--color-ink)] tabular-nums">
                     {role === "Freelancer"
                       ? activationResult.creditsGranted > 0
                         ? `Welcome aboard — +${activationResult.creditsGranted} credits granted`
                         : "Your Freelancer profile is active"
                       : "Your Client profile is active"}
                   </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">
+                  <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-[var(--color-slate)]">
                     {role === "Freelancer"
                       ? `Your Earn-to-Bid ledger now holds ${activationResult.creditBalance} of 20 maximum credits. ${
                           state.account.emailVerified
@@ -516,8 +554,8 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
               </div>
 
               {role === "Freelancer" ? (
-                <div className="flex items-center gap-2 rounded-lg bg-[var(--color-accent-soft)] px-3.5 py-2 text-sm font-medium text-[var(--color-rail)]">
-                  <Coins className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
+                <div className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent-soft)] px-3.5 py-2 text-sm font-medium text-[var(--color-accent-ink)] tabular-nums">
+                  <Coins className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{activationResult.creditBalance} / 20 credits</span>
                 </div>
               ) : null}
@@ -526,7 +564,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
               >
                 Go to dashboard
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -534,7 +572,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
               {role === "Freelancer" ? (
                 <Link
                   href="/passport"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#D7D9E3] bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-rail)] hover:bg-[var(--color-canvas)]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--color-accent)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
                 >
                   View Reputation Passport
                 </Link>
@@ -543,8 +581,8 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
           </section>
         ) : null}
 
-        {/* Main step card */}
-        <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
+        {/* Main step plate */}
+        <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-5 sm:p-6">
           {/* CLIENT STEPS */}
           {role === "Client" && step === 1 ? (
             <div className="space-y-5">
@@ -557,11 +595,13 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                 </label>
                 <input
                   id="client-display-name"
+                  name="displayName"
                   type="text"
+                  autoComplete="name"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Hira Saeed"
-                  className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                 />
               </div>
 
@@ -576,10 +616,10 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                     return (
                       <label
                         key={option}
-                        className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                        className={`flex min-h-[44px] cursor-pointer items-start justify-between gap-3 rounded-lg border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-accent)] ${
                           selected
                             ? "border-[var(--color-accent)] bg-[var(--color-accent-soft)]"
-                            : "border-[var(--color-hairline)] bg-white hover:bg-[var(--color-canvas)]"
+                            : "border-[var(--color-line-strong)] bg-white hover:bg-[var(--color-canvas)]"
                         }`}
                       >
                         <input
@@ -590,20 +630,32 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                           onChange={() => setClassification(option)}
                           className="sr-only"
                         />
-                        <Icon
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]"
+                        <span className="flex min-w-0 items-start gap-3">
+                          <Icon
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]"
+                            aria-hidden="true"
+                          />
+                          <span className="min-w-0">
+                            <span className="block text-sm font-medium text-[var(--color-ink)]">
+                              {option}
+                            </span>
+                            <span className="mt-0.5 block text-xs leading-relaxed text-[var(--color-slate)]">
+                              {option === "Organization"
+                                ? "Hiring on behalf of a company, studio, or product team."
+                                : "Independent founder or solo client commissioning projects."}
+                            </span>
+                          </span>
+                        </span>
+                        <span
                           aria-hidden="true"
-                        />
-                        <div>
-                          <span className="block text-sm font-medium text-[var(--color-rail)]">
-                            {option}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
-                            {option === "Organization"
-                              ? "Hiring on behalf of a company, studio, or product team."
-                              : "Independent founder or solo client commissioning projects."}
-                          </span>
-                        </div>
+                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                            selected
+                              ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-white"
+                              : "border-[var(--color-field-border)] bg-white"
+                          }`}
+                        >
+                          {selected ? <Check className="h-2.5 w-2.5" /> : null}
+                        </span>
                       </label>
                     );
                   })}
@@ -616,15 +668,24 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                     htmlFor="client-org-name"
                     className="block text-sm font-medium text-[var(--color-ink)]"
                   >
-                    Organization name <span className="text-[var(--color-fail)]">*</span>
+                    Organization name{" "}
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--color-fail)]"
+                    >
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>
                   </label>
                   <input
                     id="client-org-name"
+                    name="organizationName"
                     type="text"
+                    autoComplete="organization"
                     value={organizationName}
                     onChange={(e) => setOrganizationName(e.target.value)}
                     placeholder="Indus Retail Labs"
-                    className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                   />
                 </div>
               ) : null}
@@ -639,9 +700,10 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   </label>
                   <select
                     id="client-timezone"
+                    name="timezone"
                     value={timezone}
                     onChange={(e) => setTimezone(e.target.value)}
-                    className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] transition-colors focus:border-[var(--color-accent)]"
                   >
                     {TIMEZONE_OPTIONS.map((tz) => (
                       <option key={tz} value={tz}>
@@ -664,11 +726,12 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                 </label>
                 <textarea
                   id="client-bio"
+                  name="organizationBio"
                   rows={3}
                   value={organizationBio}
                   onChange={(e) => setOrganizationBio(e.target.value)}
                   placeholder="Briefly describe your product domain or typical project scope."
-                  className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                 />
               </div>
             </div>
@@ -682,15 +745,24 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                     htmlFor="client-contact-name"
                     className="block text-sm font-medium text-[var(--color-ink)]"
                   >
-                    Primary contact name <span className="text-[var(--color-fail)]">*</span>
+                    Primary contact name{" "}
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--color-fail)]"
+                    >
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>
                   </label>
                   <input
                     id="client-contact-name"
+                    name="contactName"
                     type="text"
+                    autoComplete="name"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Hira Saeed"
-                    className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                   />
                 </div>
 
@@ -706,11 +778,13 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   </label>
                   <input
                     id="client-contact-phone"
+                    name="contactPhone"
                     type="tel"
+                    autoComplete="tel"
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
                     placeholder="+92-300-5550199"
-                    className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                   />
                 </div>
               </div>
@@ -730,29 +804,37 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                       width={64}
                       height={64}
                       unoptimized
-                      className="h-16 w-16 rounded-full border border-[var(--color-hairline)] object-cover"
+                      className="h-16 w-16 shrink-0 rounded-full border border-[var(--color-hairline)] object-cover"
                     />
                   ) : (
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-base font-medium text-[var(--color-accent)]">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-base font-medium text-[var(--color-accent-ink)]"
+                    >
                       {initialsFromName(displayName)}
                     </div>
                   )}
 
-                  <div>
+                  <div className="min-w-0">
                     <input
                       ref={fileInputRef}
                       type="file"
                       accept="image/png,image/jpeg"
                       onChange={handleAvatarChange}
-                      className="sr-only"
+                      className="peer sr-only"
                       id="client-avatar-input"
                     />
                     <label
                       htmlFor="client-avatar-input"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)]"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--color-accent)]"
                     >
-                      <Upload className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
-                      {uploadingAvatar ? "Verifying & uploading…" : "Upload PNG or JPEG"}
+                      <Upload
+                        className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+                        aria-hidden="true"
+                      />
+                      {uploadingAvatar
+                        ? "Verifying & uploading…"
+                        : "Upload PNG or JPEG"}
                     </label>
                     <p className="mt-1.5 text-xs text-[var(--color-muted)]">
                       File format is verified by magic bytes before storage.
@@ -765,7 +847,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
 
           {role === "Client" && step === 3 ? (
             <div className="space-y-5">
-              <div className="flex items-start gap-3 rounded-lg bg-[var(--color-canvas)] p-4">
+              <div className="flex items-start gap-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-4">
                 <ShieldCheck
                   className={`mt-0.5 h-5 w-5 shrink-0 ${
                     state.account.emailVerified
@@ -774,13 +856,16 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   }`}
                   aria-hidden="true"
                 />
-                <div className="text-sm leading-relaxed">
-                  <p className="font-medium text-[var(--color-rail)]">
+                <div className="min-w-0 text-sm leading-relaxed">
+                  <p className="font-medium text-[var(--color-ink)]">
                     {state.account.emailVerified
-                      ? `Email verified (${state.account.email})`
-                      : `Email verification pending (${state.account.email})`}
+                      ? "Email verified"
+                      : "Email verification pending"}{" "}
+                    <span className="break-words font-normal text-[var(--color-slate)]">
+                      ({state.account.email})
+                    </span>
                   </p>
-                  <p className="mt-1 text-[var(--color-muted)]">
+                  <p className="mt-1 text-[var(--color-slate)]">
                     {state.account.emailVerified
                       ? "Your email address is confirmed. Activating your Client profile in the next step unlocks PRD creation and publication."
                       : "You can finish onboarding now, then click the 24-hour confirmation link in your inbox before creating or publishing a PRD."}
@@ -788,18 +873,20 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#D9D4FA] bg-[var(--color-accent-soft)] p-4 text-sm text-[var(--color-rail)]">
+              <div className="rounded-lg border border-[#D9D4FA] bg-[var(--color-accent-soft)] p-4 text-sm text-[var(--color-ink)]">
                 <p className="font-medium">Optional synthetic identity check</p>
-                <p className="mt-1 leading-relaxed text-[var(--color-muted)]">
+                <p className="mt-1 leading-relaxed text-[var(--color-slate)]">
                   Synthetic identity references (
-                  <code className="font-medium text-[var(--color-rail)]">MOCK-*</code>)
-                  are optional during setup and can be skipped now or submitted
-                  anytime from the verification hub.
+                  <code className="font-medium text-[var(--color-ink)]">
+                    MOCK-*
+                  </code>
+                  ) are optional during setup and can be skipped now or
+                  submitted anytime from the verification hub.
                 </p>
                 <div className="mt-3">
                   <Link
                     href="/verification"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-xs font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
                   >
                     Open identity verification
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -812,43 +899,57 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
           {role === "Client" && step === 4 ? (
             <div className="space-y-5">
               <dl className="divide-y divide-[var(--color-hairline)] text-sm">
-                <div className="flex items-center justify-between py-2.5">
-                  <dt className="text-[var(--color-muted)]">Account name</dt>
-                  <dd className="font-medium text-[var(--color-ink)]">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Account name
+                  </dt>
+                  <dd className="min-w-0 break-words font-medium text-[var(--color-ink)] sm:text-right">
                     {displayName || "—"}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
-                  <dt className="text-[var(--color-muted)]">Classification</dt>
-                  <dd className="font-medium text-[var(--color-ink)]">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Classification
+                  </dt>
+                  <dd className="min-w-0 break-words font-medium text-[var(--color-ink)] sm:text-right">
                     {classification}
                     {classification === "Organization" && organizationName
                       ? ` · ${organizationName}`
                       : ""}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
-                  <dt className="text-[var(--color-muted)]">Primary contact</dt>
-                  <dd className="font-medium text-[var(--color-ink)]">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Primary contact
+                  </dt>
+                  <dd className="min-w-0 break-words font-medium text-[var(--color-ink)] sm:text-right">
                     {contactName || "Missing"}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
-                  <dt className="text-[var(--color-muted)]">Email confirmation</dt>
-                  <dd
-                    className={`font-medium ${
-                      state.account.emailVerified
-                        ? "text-[var(--color-ok)]"
-                        : "text-[var(--color-warn)]"
-                    }`}
-                  >
-                    {state.account.emailVerified ? "Confirmed" : "Pending"}
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Email confirmation
+                  </dt>
+                  <dd className="sm:text-right">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                        state.account.emailVerified
+                          ? "bg-[var(--color-ok-surface)] text-[var(--color-ok)]"
+                          : "bg-[var(--color-warn-surface)] text-[var(--color-warn)]"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-current"
+                      />
+                      {state.account.emailVerified ? "Confirmed" : "Pending"}
+                    </span>
                   </dd>
                 </div>
               </dl>
 
               {state.progress.missingFields.length > 0 ? (
-                <div className="rounded-lg bg-[var(--color-warn-surface)] p-4 text-sm text-[var(--color-warn)]">
+                <div className="rounded-lg border border-[#F0D9A6] bg-[var(--color-warn-surface)] p-4 text-sm text-[var(--color-warn)]">
                   <p className="font-medium">
                     Complete these required fields before activation:
                   </p>
@@ -875,11 +976,13 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   </label>
                   <input
                     id="freelancer-display-name"
+                    name="displayName"
                     type="text"
+                    autoComplete="name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Bilal Ahmed"
-                    className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                   />
                 </div>
 
@@ -892,9 +995,10 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   </label>
                   <select
                     id="freelancer-timezone"
+                    name="timezone"
                     value={timezone}
                     onChange={(e) => setTimezone(e.target.value)}
-                    className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3 py-2.5 text-sm text-[var(--color-ink)] transition-colors focus:border-[var(--color-accent)]"
                   >
                     {TIMEZONE_OPTIONS.map((tz) => (
                       <option key={tz} value={tz}>
@@ -906,60 +1010,92 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="freelancer-headline"
                     className="block text-sm font-medium text-[var(--color-ink)]"
                   >
-                    Professional headline <span className="text-[var(--color-fail)]">*</span>
+                    Professional headline{" "}
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--color-fail)]"
+                    >
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>
                   </label>
                   <span
-                    className={`text-xs ${
+                    id="freelancer-headline-count"
+                    aria-live="off"
+                    className={`text-xs font-medium tabular-nums ${
                       headline.trim().length >= FREELANCER_HEADLINE_MIN_LENGTH
                         ? "text-[var(--color-ok)]"
                         : "text-[var(--color-muted)]"
                     }`}
                   >
-                    {headline.trim().length} / {FREELANCER_HEADLINE_MIN_LENGTH}+ chars
+                    {headline.trim().length} / {FREELANCER_HEADLINE_MIN_LENGTH}+
+                    chars
+                    {headline.trim().length >= FREELANCER_HEADLINE_MIN_LENGTH
+                      ? " · Ready"
+                      : ""}
                   </span>
                 </div>
                 <input
                   id="freelancer-headline"
+                  name="headline"
                   type="text"
                   maxLength={140}
+                  aria-describedby="freelancer-headline-count"
                   value={headline}
                   onChange={(e) => setHeadline(e.target.value)}
                   placeholder="Full-Stack Next.js & PostgreSQL Engineer"
-                  className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="freelancer-description"
                     className="block text-sm font-medium text-[var(--color-ink)]"
                   >
-                    Bio & delivery focus <span className="text-[var(--color-fail)]">*</span>
+                    Bio &amp; delivery focus{" "}
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--color-fail)]"
+                    >
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>
                   </label>
                   <span
-                    className={`text-xs ${
-                      description.trim().length >= FREELANCER_DESCRIPTION_MIN_LENGTH
+                    id="freelancer-description-count"
+                    aria-live="off"
+                    className={`text-xs font-medium tabular-nums ${
+                      description.trim().length >=
+                      FREELANCER_DESCRIPTION_MIN_LENGTH
                         ? "text-[var(--color-ok)]"
                         : "text-[var(--color-muted)]"
                     }`}
                   >
-                    {description.trim().length} / {FREELANCER_DESCRIPTION_MIN_LENGTH}+ chars
+                    {description.trim().length} /{" "}
+                    {FREELANCER_DESCRIPTION_MIN_LENGTH}+ chars
+                    {description.trim().length >=
+                    FREELANCER_DESCRIPTION_MIN_LENGTH
+                      ? " · Ready"
+                      : ""}
                   </span>
                 </div>
                 <textarea
                   id="freelancer-description"
+                  name="description"
                   rows={4}
                   maxLength={2000}
+                  aria-describedby="freelancer-description-count"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe the systems you build, key engineering domains, and how you deliver milestone-based work."
-                  className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                 />
               </div>
             </div>
@@ -974,34 +1110,45 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                     htmlFor="skill-search-input"
                     className="text-sm font-medium text-[var(--color-ink)]"
                   >
-                    Skills <span className="text-[var(--color-fail)]">*</span>{" "}
-                    <span className="text-xs font-normal text-[var(--color-muted)]">
+                    Skills{" "}
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--color-fail)]"
+                    >
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>{" "}
+                    <span className="text-xs font-normal text-[var(--color-muted)] tabular-nums">
                       ({skills.length} selected · max {MAX_SKILLS})
                     </span>
                   </label>
                 </div>
 
                 <div className="flex gap-2">
-                  <div className="relative flex-1">
+                  <div className="relative min-w-0 flex-1">
                     <Search
                       className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--color-muted)]"
                       aria-hidden="true"
                     />
                     <input
                       id="skill-search-input"
-                      type="text"
+                      name="skillSearch"
+                      type="search"
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
                       value={skillQuery}
                       onChange={(e) => setSkillQuery(e.target.value)}
                       onKeyDown={handleSkillKeyDown}
-                      placeholder="Filter skills or type a custom skill and press Enter"
-                      className="w-full rounded-lg border border-[#D7D9E3] bg-white py-2 pr-3 pl-9 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                      placeholder="Filter skills or add a custom skill"
+                      className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white py-2 pr-3 pl-9 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={addCustomSkill}
                     disabled={!skillQuery.trim() || skills.length >= MAX_SKILLS}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)] disabled:opacity-50"
+                    className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     Add
@@ -1015,10 +1162,11 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                         key={`selected-${skill}`}
                         type="button"
                         onClick={() => toggleSkill(skill)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-3 py-1 text-xs font-medium text-[var(--color-rail)]"
+                        aria-label={`Remove skill ${skill}`}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-3 py-1 text-xs font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[#E4E0FC]"
                       >
                         <span>{skill}</span>
-                        <X className="h-3 w-3" aria-hidden="true" />
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     ))}
                   </div>
@@ -1035,7 +1183,8 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                         key={skill}
                         type="button"
                         onClick={() => toggleSkill(skill)}
-                        className="inline-flex items-center rounded-full border border-[#D7D9E3] bg-white px-3 py-1 text-xs text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]/50"
+                        aria-label={`Add skill ${skill}`}
+                        className="inline-flex min-h-[36px] items-center rounded-full border border-[var(--color-line-strong)] bg-white px-3 py-1 text-xs text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]/50"
                       >
                         {skill}
                       </button>
@@ -1044,11 +1193,15 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                 </div>
               </div>
 
-              {/* Selectable category cards */}
+              {/* Selectable category tiles */}
               <div className="space-y-2.5 border-t border-[var(--color-hairline)] pt-5">
                 <p className="text-sm font-medium text-[var(--color-ink)]">
-                  Project categories <span className="text-[var(--color-fail)]">*</span>{" "}
-                  <span className="text-xs font-normal text-[var(--color-muted)]">
+                  Project categories{" "}
+                  <span aria-hidden="true" className="text-[var(--color-fail)]">
+                    *
+                  </span>
+                  <span className="sr-only"> (required)</span>{" "}
+                  <span className="text-xs font-normal text-[var(--color-muted)] tabular-nums">
                     ({categories.length} selected · max {MAX_CATEGORIES})
                   </span>
                 </p>
@@ -1061,16 +1214,30 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => toggleCategory(category.id)}
-                        className={`rounded-xl border p-3 text-left transition-colors ${
+                        className={`flex min-h-[64px] flex-col justify-between rounded-lg border p-3 text-left transition-colors ${
                           selected
                             ? "border-[var(--color-accent)] bg-[var(--color-accent-soft)]"
-                            : "border-[var(--color-hairline)] bg-white hover:bg-[var(--color-canvas)]"
+                            : "border-[var(--color-line-strong)] bg-white hover:bg-[var(--color-canvas)]"
                         }`}
                       >
-                        <span className="block text-sm font-medium text-[var(--color-rail)]">
-                          {category.label}
+                        <span className="flex items-start justify-between gap-2">
+                          <span className="text-sm font-medium text-[var(--color-ink)]">
+                            {category.label}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                              selected
+                                ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-white"
+                                : "border-[var(--color-field-border)] bg-white"
+                            }`}
+                          >
+                            {selected ? (
+                              <Check className="h-2.5 w-2.5" />
+                            ) : null}
+                          </span>
                         </span>
-                        <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
+                        <span className="mt-1 block text-xs text-[var(--color-muted)] tabular-nums">
                           {category.medianHint}
                         </span>
                       </button>
@@ -1086,24 +1253,36 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   className="block text-sm font-medium text-[var(--color-ink)]"
                 >
                   Minimum project budget (PKR){" "}
-                  <span className="text-[var(--color-fail)]">*</span>
+                  <span aria-hidden="true" className="text-[var(--color-fail)]">
+                    *
+                  </span>
+                  <span className="sr-only"> (required)</span>
                 </label>
                 <div className="relative max-w-xs">
-                  <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-xs font-medium text-[var(--color-muted)]">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-xs font-medium text-[var(--color-muted)]"
+                  >
                     PKR
                   </span>
                   <input
                     id="freelancer-min-budget"
+                    name="minBudget"
                     type="number"
+                    inputMode="numeric"
                     min={1}
                     step={1000}
+                    aria-describedby="freelancer-min-budget-hint"
                     value={minBudget}
                     onChange={(e) => setMinBudget(e.target.value)}
                     placeholder="150000"
-                    className="w-full rounded-lg border border-[#D7D9E3] bg-white py-2.5 pr-3.5 pl-12 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white py-2.5 pr-3.5 pl-12 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] tabular-nums transition-colors focus:border-[var(--color-accent)]"
                   />
                 </div>
-                <p className="text-xs text-[var(--color-muted)]">
+                <p
+                  id="freelancer-min-budget-hint"
+                  className="text-xs text-[var(--color-muted)]"
+                >
                   Matching filters out projects below your minimum PKR budget.
                 </p>
               </div>
@@ -1122,10 +1301,10 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                     return (
                       <label
                         key={option}
-                        className={`flex cursor-pointer flex-col gap-1 rounded-xl border p-3.5 transition-colors ${
+                        className={`flex min-h-[44px] cursor-pointer flex-col gap-1.5 rounded-lg border p-3.5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-accent)] ${
                           selected
                             ? "border-[var(--color-accent)] bg-[var(--color-accent-soft)]"
-                            : "border-[var(--color-hairline)] bg-white hover:bg-[var(--color-canvas)]"
+                            : "border-[var(--color-line-strong)] bg-white hover:bg-[var(--color-canvas)]"
                         }`}
                       >
                         <input
@@ -1136,10 +1315,24 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                           onChange={() => setAvailability(option)}
                           className="sr-only"
                         />
-                        <span className="text-sm font-medium text-[var(--color-rail)]">
-                          {option}
+                        <span className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-medium text-[var(--color-ink)]">
+                            {option}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                              selected
+                                ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-white"
+                                : "border-[var(--color-field-border)] bg-white"
+                            }`}
+                          >
+                            {selected ? (
+                              <Check className="h-2.5 w-2.5" />
+                            ) : null}
+                          </span>
                         </span>
-                        <span className="text-xs leading-relaxed text-[var(--color-muted)]">
+                        <span className="text-xs leading-relaxed text-[var(--color-slate)]">
                           {AVAILABILITY_DESCRIPTIONS[option]}
                         </span>
                       </label>
@@ -1163,32 +1356,41 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                       width={64}
                       height={64}
                       unoptimized
-                      className="h-16 w-16 rounded-full border border-[var(--color-hairline)] object-cover"
+                      className="h-16 w-16 shrink-0 rounded-full border border-[var(--color-hairline)] object-cover"
                     />
                   ) : (
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-base font-medium text-[var(--color-accent)]">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-base font-medium text-[var(--color-accent-ink)]"
+                    >
                       {initialsFromName(displayName)}
                     </div>
                   )}
 
-                  <div>
+                  <div className="min-w-0">
                     <input
                       ref={fileInputRef}
                       type="file"
                       accept="image/png,image/jpeg"
                       onChange={handleAvatarChange}
-                      className="sr-only"
+                      className="peer sr-only"
                       id="freelancer-avatar-input"
                     />
                     <label
                       htmlFor="freelancer-avatar-input"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)]"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--color-accent)]"
                     >
-                      <Upload className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
-                      {uploadingAvatar ? "Verifying & uploading…" : "Upload PNG or JPEG"}
+                      <Upload
+                        className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+                        aria-hidden="true"
+                      />
+                      {uploadingAvatar
+                        ? "Verifying & uploading…"
+                        : "Upload PNG or JPEG"}
                     </label>
                     <p className="mt-1.5 text-xs text-[var(--color-muted)]">
-                      Magic bytes are verified server-side before saving to object storage.
+                      Magic bytes are verified server-side before saving to
+                      object storage.
                     </p>
                   </div>
                 </div>
@@ -1206,29 +1408,46 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                 </label>
                 <input
                   id="freelancer-portfolio-url"
+                  name="portfolioUrl"
                   type="url"
+                  autoComplete="url"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   value={portfolioUrl}
                   onChange={(e) => setPortfolioUrl(e.target.value)}
                   placeholder="https://portfolio.example.pk"
-                  className="w-full rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] transition-colors focus:border-[var(--color-accent)]"
                 />
               </div>
 
-              <div className="flex items-start gap-3 rounded-lg border border-[#D9D4FA] bg-[var(--color-accent-soft)] p-4 text-sm text-[var(--color-rail)]">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-                <div>
-                  <p className="leading-relaxed">
-                    Synthetic identity (<code className="font-medium">MOCK-*</code>) and
-                    competence certificates (PDF/PNG/JPEG, up to 10 MB) are optional here
-                    and can be skipped or submitted from your verification hub. Activating
-                    grants <strong className="font-medium">+10 Earn-to-Bid credits</strong>{" "}
-                    (plus <strong className="font-medium">+2 credits</strong> once your
-                    identity is approved).
+              <div className="flex items-start gap-3 rounded-lg border border-[#D9D4FA] bg-[var(--color-accent-soft)] p-4 text-sm text-[var(--color-ink)]">
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent-ink)]"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <p className="leading-relaxed text-[var(--color-slate)]">
+                    Synthetic identity (
+                    <code className="font-medium text-[var(--color-ink)]">
+                      MOCK-*
+                    </code>
+                    ) and competence certificates (PDF/PNG/JPEG, up to 10 MB)
+                    are optional here and can be skipped or submitted from your
+                    verification hub. Activating grants{" "}
+                    <strong className="text-[var(--color-ink)]">
+                      +10 Earn-to-Bid credits
+                    </strong>{" "}
+                    (plus{" "}
+                    <strong className="text-[var(--color-ink)]">
+                      +2 credits
+                    </strong>{" "}
+                    once your identity is approved).
                   </p>
-                  <div className="mt-2.5">
+                  <div className="mt-3">
                     <Link
                       href="/verification"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-white px-3.5 py-2 text-xs font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)]"
                     >
                       Submit identity or evidence
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1242,41 +1461,53 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
           {role === "Freelancer" && step === 4 ? (
             <div className="space-y-5">
               <dl className="divide-y divide-[var(--color-hairline)] text-sm">
-                <div className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-[var(--color-muted)]">Headline</dt>
-                  <dd className="text-right font-medium text-[var(--color-ink)]">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Headline
+                  </dt>
+                  <dd className="min-w-0 break-words font-medium text-[var(--color-ink)] sm:text-right">
                     {headline.trim() || "Missing"}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-[var(--color-muted)]">Skills</dt>
-                  <dd className="text-right font-medium text-[var(--color-ink)]">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">Skills</dt>
+                  <dd className="min-w-0 break-words font-medium text-[var(--color-ink)] sm:text-right">
                     {skills.length > 0 ? skills.join(", ") : "None selected"}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-[var(--color-muted)]">Categories</dt>
-                  <dd className="text-right font-medium text-[var(--color-ink)]">
-                    {categories.length > 0 ? categories.join(", ") : "None selected"}
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Categories
+                  </dt>
+                  <dd className="min-w-0 break-words font-medium text-[var(--color-ink)] sm:text-right">
+                    {categories.length > 0
+                      ? categories.join(", ")
+                      : "None selected"}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-[var(--color-muted)]">Minimum budget</dt>
-                  <dd className="font-medium text-[var(--color-ink)]">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Minimum budget
+                  </dt>
+                  <dd className="font-medium text-[var(--color-ink)] tabular-nums sm:text-right">
                     {minBudget.trim() && Number(minBudget) > 0
                       ? `PKR ${Number(minBudget).toLocaleString("en-PK")}`
                       : "Missing"}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-[var(--color-muted)]">Availability</dt>
-                  <dd className="font-medium text-[var(--color-ink)]">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Availability
+                  </dt>
+                  <dd className="font-medium text-[var(--color-ink)] sm:text-right">
                     {availability}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-2.5">
-                  <dt className="text-[var(--color-muted)]">Activation grant</dt>
-                  <dd className="font-medium text-[var(--color-accent)]">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="shrink-0 text-[var(--color-muted)]">
+                    Activation grant
+                  </dt>
+                  <dd className="font-medium text-[var(--color-accent-ink)] tabular-nums sm:text-right">
                     {state.profileStatus === "Active"
                       ? `Granted (${state.creditBalance} / 20 credits)`
                       : "+10 Earn-to-Bid credits (one-time)"}
@@ -1285,7 +1516,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
               </dl>
 
               {state.progress.missingFields.length > 0 ? (
-                <div className="rounded-lg bg-[var(--color-warn-surface)] p-4 text-sm text-[var(--color-warn)]">
+                <div className="rounded-lg border border-[#F0D9A6] bg-[var(--color-warn-surface)] p-4 text-sm text-[var(--color-warn)]">
                   <p className="font-medium">
                     Complete these required fields before activation:
                   </p>
@@ -1300,26 +1531,26 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
           ) : null}
 
           {/* Wizard footer controls */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-hairline)] pt-5">
+          <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[var(--color-hairline)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={handleSaveAndFinishLater}
               disabled={saving || activating}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--color-accent)] transition-colors hover:bg-[var(--color-accent-soft)] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 py-2 text-sm font-medium text-[var(--color-accent-ink)] transition-colors hover:bg-[var(--color-accent-soft)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? "Saving…" : "Save & finish later"}
             </button>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
               {step > 1 ? (
                 <button
                   type="button"
                   onClick={() => {
                     setErrorMessage(null);
-                    setStep((prev) => Math.max(1, prev - 1));
+                    transitionToStep(Math.max(1, step - 1));
                   }}
                   disabled={saving || activating}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D7D9E3] bg-white px-3.5 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas)] disabled:opacity-60"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-line-strong)] bg-white px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-initial"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   Back
@@ -1331,7 +1562,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   type="button"
                   onClick={handleContinue}
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-initial"
                 >
                   {saving ? "Saving…" : "Continue"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1341,7 +1572,7 @@ export function OnboardingWizard({ initialState }: OnboardingWizardProps) {
                   type="button"
                   onClick={handleActivate}
                   disabled={activating}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-initial"
                 >
                   {activating
                     ? "Activating…"

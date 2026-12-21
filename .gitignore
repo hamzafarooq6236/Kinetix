@@ -1,15 +1,30 @@
-# Rebuilt by npm install and npm run build
+# Node / Next.js build & dependencies
 node_modules/
 .next/
 *.tsbuildinfo
-# Local settings with passwords; .env.example documents them
+
+# Local environment files with credentials (.env.example documents them)
 .env
 .env.*
 !.env.example
-# Local test output and uploaded files
+
+# Local runtime uploads & test artifacts
 storage/
 storage-test/
 test-results/
 playwright-report/
-# Office lock files
+coverage/
+
+# Python bytecode, virtualenvs & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local Word/PDF scratch renders & Office lock files
+fyp/phase6/render/
 ~$*
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db

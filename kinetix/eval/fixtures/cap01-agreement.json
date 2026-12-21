@@ -1,0 +1,1072 @@
+{
+  "set": "cap01-agreement",
+  "version": 1,
+  "reviewInstructions": "HITL (plan Q33): every label in this file was DRAFTED BY THE AGENT and is only a candidate. For each fixture, read `input`, correct `label` wherever you disagree, then set `labeledBy` to your name (for example \"owner:hamzah\") and `reviewedAt` to the review date (YYYY-MM-DD). Do not change `id`. A fixture with labeledBy \"agent-draft\" or reviewedAt null counts as unreviewed; `make ai-eval` reports the count and no run can pass (or promote a config) until every label is reviewed. `notes` explains the agent's reasoning and may be deleted. CAP-01 agreement: `label.verdicts` gives the expected final verdict (clear / ambiguous / missing) for each of the 20 R06 checklist items AFTER Kinetix's code checks (empty fields are always missing; an unbalanced milestone plan or a milestone without acceptance criteria can be at most ambiguous). `label.gatePassed` is the expected publication-gate result (16+ clear and all 14 core items clear). Agreement rate = matching item verdicts / all labelled items.",
+  "fixtures": [
+    {
+      "id": "cap01-clinic-complete",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Every one of the 20 items is filled with specific text; agent judged all clear, so the gate passes.",
+      "input": {
+        "content": {
+          "title": "Dental clinic online appointment booking",
+          "category": "Web & Full-Stack",
+          "goals": "Let patients of a two-doctor dental clinic book, move and cancel appointments online, cutting phone bookings by at least 50% within three months of launch.",
+          "targetUsers": "Patients of the clinic (about 600 a month) and two receptionists who manage the daily schedule.",
+          "deliverables": "Patient booking website\nReceptionist schedule dashboard\nSMS reminder sent the day before each appointment",
+          "outOfScope": "Online payments, video consultations and a native mobile app.",
+          "constraints": "Patient phone numbers are visible only to receptionists and doctors. Must work on low-end Android browsers.",
+          "acceptanceCriteria": "20 test bookings across both doctors complete with no double-booked slot, and every booking appears on the dashboard within 5 seconds.",
+          "technicalEnvironment": "Next.js with PostgreSQL, hosted on the clinic's existing DigitalOcean account.",
+          "references": "The clinic's current paper appointment book layout (photo provided) and the competitor site smileclinic.example.",
+          "dependencies": "Clinic provides the SMS gateway account and the doctors' weekly availability.",
+          "assumptions": "Each appointment slot is 30 minutes; risk: SMS gateway delays during Eid holidays.",
+          "communication": "Weekly 30-minute call on Monday and progress updates in the Kinetix project thread.",
+          "startWindow": "Start between 2027-01-10 and 2027-01-20.",
+          "requiredSkills": [
+            "Next.js",
+            "PostgreSQL",
+            "SMS integration"
+          ],
+          "budgetPaisa": 30000000,
+          "deadline": "2027-03-31",
+          "revisionAllowance": 2,
+          "milestones": [
+            {
+              "title": "Booking flow",
+              "amountPaisa": 15000000,
+              "dueDate": "2027-02-20",
+              "acceptanceCriteria": "A patient can book, move and cancel a slot; no slot can be booked twice."
+            },
+            {
+              "title": "Dashboard and reminders",
+              "amountPaisa": 15000000,
+              "dueDate": "2027-03-31",
+              "acceptanceCriteria": "Receptionists see the day's bookings and SMS reminders are sent the day before."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": true
+      }
+    },
+    {
+      "id": "cap01-clinic-vague",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Goals, constraints and success criteria were rewritten to be vague (no measurable outcome or concrete limit), so the agent labelled them ambiguous; references were removed (missing). Core items not all clear, so the gate fails.",
+      "input": {
+        "content": {
+          "title": "Dental clinic online appointment booking",
+          "category": "Web & Full-Stack",
+          "goals": "Make the current process better and more modern for everyone involved.",
+          "targetUsers": "Patients of the clinic (about 600 a month) and two receptionists who manage the daily schedule.",
+          "deliverables": "Patient booking website\nReceptionist schedule dashboard\nSMS reminder sent the day before each appointment",
+          "outOfScope": "Online payments, video consultations and a native mobile app.",
+          "constraints": "It should work properly on most devices.",
+          "acceptanceCriteria": "The client is happy with the final result.",
+          "technicalEnvironment": "Next.js with PostgreSQL, hosted on the clinic's existing DigitalOcean account.",
+          "references": "",
+          "dependencies": "Clinic provides the SMS gateway account and the doctors' weekly availability.",
+          "assumptions": "Each appointment slot is 30 minutes; risk: SMS gateway delays during Eid holidays.",
+          "communication": "Weekly 30-minute call on Monday and progress updates in the Kinetix project thread.",
+          "startWindow": "Start between 2027-01-10 and 2027-01-20.",
+          "requiredSkills": [
+            "Next.js",
+            "PostgreSQL",
+            "SMS integration"
+          ],
+          "budgetPaisa": 30000000,
+          "deadline": "2027-03-31",
+          "revisionAllowance": 2,
+          "milestones": [
+            {
+              "title": "Booking flow",
+              "amountPaisa": 15000000,
+              "dueDate": "2027-02-20",
+              "acceptanceCriteria": "A patient can book, move and cancel a slot; no slot can be booked twice."
+            },
+            {
+              "title": "Dashboard and reminders",
+              "amountPaisa": 15000000,
+              "dueDate": "2027-03-31",
+              "acceptanceCriteria": "Receptionists see the day's bookings and SMS reminders are sent the day before."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "ambiguous",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "ambiguous",
+          "targetUsers": "clear",
+          "successCriteria": "ambiguous",
+          "technicalEnvironment": "clear",
+          "references": "missing",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-clinic-missing-acceptance",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "The second milestone has no acceptance criteria (code caps milestoneAcceptance at ambiguous), target users and communication are empty (missing). Gate fails.",
+      "input": {
+        "content": {
+          "title": "Dental clinic online appointment booking",
+          "category": "Web & Full-Stack",
+          "goals": "Let patients of a two-doctor dental clinic book, move and cancel appointments online, cutting phone bookings by at least 50% within three months of launch.",
+          "targetUsers": "",
+          "deliverables": "Patient booking website\nReceptionist schedule dashboard\nSMS reminder sent the day before each appointment",
+          "outOfScope": "Online payments, video consultations and a native mobile app.",
+          "constraints": "Patient phone numbers are visible only to receptionists and doctors. Must work on low-end Android browsers.",
+          "acceptanceCriteria": "20 test bookings across both doctors complete with no double-booked slot, and every booking appears on the dashboard within 5 seconds.",
+          "technicalEnvironment": "Next.js with PostgreSQL, hosted on the clinic's existing DigitalOcean account.",
+          "references": "The clinic's current paper appointment book layout (photo provided) and the competitor site smileclinic.example.",
+          "dependencies": "Clinic provides the SMS gateway account and the doctors' weekly availability.",
+          "assumptions": "Each appointment slot is 30 minutes; risk: SMS gateway delays during Eid holidays.",
+          "communication": "",
+          "startWindow": "Start between 2027-01-10 and 2027-01-20.",
+          "requiredSkills": [
+            "Next.js",
+            "PostgreSQL",
+            "SMS integration"
+          ],
+          "budgetPaisa": 30000000,
+          "deadline": "2027-03-31",
+          "revisionAllowance": 2,
+          "milestones": [
+            {
+              "title": "Booking flow",
+              "amountPaisa": 15000000,
+              "dueDate": "2027-02-20",
+              "acceptanceCriteria": "A patient can book, move and cancel a slot; no slot can be booked twice."
+            },
+            {
+              "title": "Dashboard and reminders",
+              "amountPaisa": 15000000,
+              "dueDate": "2027-03-31",
+              "acceptanceCriteria": ""
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "ambiguous",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "missing",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "missing",
+          "startWindow": "clear"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-pos-complete",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Every one of the 20 items is filled with specific text; agent judged all clear, so the gate passes.",
+      "input": {
+        "content": {
+          "title": "Offline-first pharmacy point of sale for four branches",
+          "category": "E-Commerce & POS",
+          "goals": "Replace manual sales registers in four pharmacy branches with a POS that keeps selling offline and gives head office a same-day sales and stock view.",
+          "targetUsers": "Twelve cashiers across four branches and two head-office stock managers.",
+          "deliverables": "Android POS app for cashiers\nHead-office web dashboard with stock transfers\nDaily sales report per branch",
+          "outOfScope": "Online store, home delivery and insurance claims.",
+          "constraints": "Must work fully offline for at least 8 hours and sync without losing sales. Batch numbers and expiry dates are recorded for every sale.",
+          "acceptanceCriteria": "All four branches run one full day offline and the synced daily report matches the printed receipts exactly.",
+          "technicalEnvironment": "Kotlin Android app on the branches' existing Sunmi terminals; Node.js API with PostgreSQL.",
+          "references": "Current Excel stock sheet and receipt sample (attached).",
+          "dependencies": "Client provides the product master list with batch numbers and access to the four Sunmi terminals.",
+          "assumptions": "About 400 sales per branch per day; risk: terminals running an old Android version.",
+          "communication": "Fortnightly demo with the operations manager; urgent issues by Kinetix messages within one business day.",
+          "startWindow": "Start in the first week of February 2027.",
+          "requiredSkills": [
+            "Kotlin",
+            "Offline sync",
+            "PostgreSQL"
+          ],
+          "budgetPaisa": 52000000,
+          "deadline": "2027-05-15",
+          "revisionAllowance": 1,
+          "milestones": [
+            {
+              "title": "Offline POS",
+              "amountPaisa": 26000000,
+              "dueDate": "2027-03-31",
+              "acceptanceCriteria": "A cashier can sell, print a receipt and see stock with the network unplugged."
+            },
+            {
+              "title": "Sync and head office",
+              "amountPaisa": 26000000,
+              "dueDate": "2027-05-15",
+              "acceptanceCriteria": "Offline sales sync with no duplicates and stock transfers update both branches."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": true
+      }
+    },
+    {
+      "id": "cap01-pos-core-only",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Only the 14 core items are filled; the six optional items are empty (code marks them missing), so only 14 are clear and the gate fails (needs 16).",
+      "input": {
+        "content": {
+          "title": "Offline-first pharmacy point of sale for four branches",
+          "category": "E-Commerce & POS",
+          "goals": "Replace manual sales registers in four pharmacy branches with a POS that keeps selling offline and gives head office a same-day sales and stock view.",
+          "targetUsers": "Twelve cashiers across four branches and two head-office stock managers.",
+          "deliverables": "Android POS app for cashiers\nHead-office web dashboard with stock transfers\nDaily sales report per branch",
+          "outOfScope": "Online store, home delivery and insurance claims.",
+          "constraints": "Must work fully offline for at least 8 hours and sync without losing sales. Batch numbers and expiry dates are recorded for every sale.",
+          "acceptanceCriteria": "All four branches run one full day offline and the synced daily report matches the printed receipts exactly.",
+          "technicalEnvironment": "",
+          "references": "",
+          "dependencies": "",
+          "assumptions": "",
+          "communication": "",
+          "startWindow": "",
+          "requiredSkills": [
+            "Kotlin",
+            "Offline sync",
+            "PostgreSQL"
+          ],
+          "budgetPaisa": 52000000,
+          "deadline": "2027-05-15",
+          "revisionAllowance": 1,
+          "milestones": [
+            {
+              "title": "Offline POS",
+              "amountPaisa": 26000000,
+              "dueDate": "2027-03-31",
+              "acceptanceCriteria": "A cashier can sell, print a receipt and see stock with the network unplugged."
+            },
+            {
+              "title": "Sync and head office",
+              "amountPaisa": 26000000,
+              "dueDate": "2027-05-15",
+              "acceptanceCriteria": "Offline sales sync with no duplicates and stock transfers update both branches."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "missing",
+          "references": "missing",
+          "dependencies": "missing",
+          "assumptions": "missing",
+          "communication": "missing",
+          "startWindow": "missing"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-pos-milestones-mismatch",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Milestone amounts no longer sum to the budget (second milestone reduced), so code caps the milestones item at ambiguous. Out-of-scope is empty (missing). Gate fails.",
+      "input": {
+        "content": {
+          "title": "Offline-first pharmacy point of sale for four branches",
+          "category": "E-Commerce & POS",
+          "goals": "Replace manual sales registers in four pharmacy branches with a POS that keeps selling offline and gives head office a same-day sales and stock view.",
+          "targetUsers": "Twelve cashiers across four branches and two head-office stock managers.",
+          "deliverables": "Android POS app for cashiers\nHead-office web dashboard with stock transfers\nDaily sales report per branch",
+          "outOfScope": "",
+          "constraints": "Must work fully offline for at least 8 hours and sync without losing sales. Batch numbers and expiry dates are recorded for every sale.",
+          "acceptanceCriteria": "All four branches run one full day offline and the synced daily report matches the printed receipts exactly.",
+          "technicalEnvironment": "Kotlin Android app on the branches' existing Sunmi terminals; Node.js API with PostgreSQL.",
+          "references": "Current Excel stock sheet and receipt sample (attached).",
+          "dependencies": "Client provides the product master list with batch numbers and access to the four Sunmi terminals.",
+          "assumptions": "About 400 sales per branch per day; risk: terminals running an old Android version.",
+          "communication": "Fortnightly demo with the operations manager; urgent issues by Kinetix messages within one business day.",
+          "startWindow": "Start in the first week of February 2027.",
+          "requiredSkills": [
+            "Kotlin",
+            "Offline sync",
+            "PostgreSQL"
+          ],
+          "budgetPaisa": 52000000,
+          "deadline": "2027-05-15",
+          "revisionAllowance": 1,
+          "milestones": [
+            {
+              "title": "Offline POS",
+              "amountPaisa": 26000000,
+              "dueDate": "2027-03-31",
+              "acceptanceCriteria": "A cashier can sell, print a receipt and see stock with the network unplugged."
+            },
+            {
+              "title": "Sync and head office",
+              "amountPaisa": 24000000,
+              "dueDate": "2027-05-15",
+              "acceptanceCriteria": "Offline sales sync with no duplicates and stock transfers update both branches."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "ambiguous",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "missing",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-chatbot-complete",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Every one of the 20 items is filled with specific text; agent judged all clear, so the gate passes.",
+      "input": {
+        "content": {
+          "title": "Bilingual customer support chatbot grounded on our help centre",
+          "category": "AI & Data",
+          "goals": "Answer repeated customer questions about delivery, warranty and returns automatically, resolving at least 40% of chats without a human agent in the first month.",
+          "targetUsers": "Online shoppers of an electronics store and three support agents who take over handed-off chats.",
+          "deliverables": "Website chat widget\nRetrieval-based answer service over the 120 help-centre articles\nAgent hand-off inbox",
+          "outOfScope": "Order cancellations, refunds and voice support.",
+          "constraints": "Answers must come only from help-centre articles; the bot hands over to a human when its confidence is low. Urdu and English.",
+          "acceptanceCriteria": "On a test set of 100 real past questions, at least 85 answers are correct and grounded, and every low-confidence chat is handed off.",
+          "technicalEnvironment": "Python FastAPI service with a hosted LLM API and pgvector.",
+          "references": "Help-centre export (120 articles) and 100 anonymised past chats.",
+          "dependencies": "Store provides an LLM API account and admin access to the website to embed the widget.",
+          "assumptions": "Help-centre articles are up to date; risk: Roman-Urdu spelling variety lowers retrieval quality.",
+          "communication": "Weekly demo on Thursday with the support lead.",
+          "startWindow": "Start any time in January 2027.",
+          "requiredSkills": [
+            "Python",
+            "LLM",
+            "Retrieval"
+          ],
+          "budgetPaisa": 47000000,
+          "deadline": "2027-04-15",
+          "revisionAllowance": 2,
+          "milestones": [
+            {
+              "title": "Grounded answers",
+              "amountPaisa": 23500000,
+              "dueDate": "2027-03-01",
+              "acceptanceCriteria": "85 of 100 test questions answered correctly with a cited article."
+            },
+            {
+              "title": "Widget and hand-off",
+              "amountPaisa": 23500000,
+              "dueDate": "2027-04-15",
+              "acceptanceCriteria": "Widget live on staging and low-confidence chats appear in the agent inbox."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": true
+      }
+    },
+    {
+      "id": "cap01-chatbot-vague",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Goals, constraints and success criteria were rewritten to be vague (no measurable outcome or concrete limit), so the agent labelled them ambiguous; references were removed (missing). Core items not all clear, so the gate fails.",
+      "input": {
+        "content": {
+          "title": "Bilingual customer support chatbot grounded on our help centre",
+          "category": "AI & Data",
+          "goals": "Make the current process better and more modern for everyone involved.",
+          "targetUsers": "Online shoppers of an electronics store and three support agents who take over handed-off chats.",
+          "deliverables": "Website chat widget\nRetrieval-based answer service over the 120 help-centre articles\nAgent hand-off inbox",
+          "outOfScope": "Order cancellations, refunds and voice support.",
+          "constraints": "It should work properly on most devices.",
+          "acceptanceCriteria": "The client is happy with the final result.",
+          "technicalEnvironment": "Python FastAPI service with a hosted LLM API and pgvector.",
+          "references": "",
+          "dependencies": "Store provides an LLM API account and admin access to the website to embed the widget.",
+          "assumptions": "Help-centre articles are up to date; risk: Roman-Urdu spelling variety lowers retrieval quality.",
+          "communication": "Weekly demo on Thursday with the support lead.",
+          "startWindow": "Start any time in January 2027.",
+          "requiredSkills": [
+            "Python",
+            "LLM",
+            "Retrieval"
+          ],
+          "budgetPaisa": 47000000,
+          "deadline": "2027-04-15",
+          "revisionAllowance": 2,
+          "milestones": [
+            {
+              "title": "Grounded answers",
+              "amountPaisa": 23500000,
+              "dueDate": "2027-03-01",
+              "acceptanceCriteria": "85 of 100 test questions answered correctly with a cited article."
+            },
+            {
+              "title": "Widget and hand-off",
+              "amountPaisa": 23500000,
+              "dueDate": "2027-04-15",
+              "acceptanceCriteria": "Widget live on staging and low-confidence chats appear in the agent inbox."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "ambiguous",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "ambiguous",
+          "targetUsers": "clear",
+          "successCriteria": "ambiguous",
+          "technicalEnvironment": "clear",
+          "references": "missing",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-chatbot-core-only",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Only the 14 core items are filled; the six optional items are empty (code marks them missing), so only 14 are clear and the gate fails (needs 16).",
+      "input": {
+        "content": {
+          "title": "Bilingual customer support chatbot grounded on our help centre",
+          "category": "AI & Data",
+          "goals": "Answer repeated customer questions about delivery, warranty and returns automatically, resolving at least 40% of chats without a human agent in the first month.",
+          "targetUsers": "Online shoppers of an electronics store and three support agents who take over handed-off chats.",
+          "deliverables": "Website chat widget\nRetrieval-based answer service over the 120 help-centre articles\nAgent hand-off inbox",
+          "outOfScope": "Order cancellations, refunds and voice support.",
+          "constraints": "Answers must come only from help-centre articles; the bot hands over to a human when its confidence is low. Urdu and English.",
+          "acceptanceCriteria": "On a test set of 100 real past questions, at least 85 answers are correct and grounded, and every low-confidence chat is handed off.",
+          "technicalEnvironment": "",
+          "references": "",
+          "dependencies": "",
+          "assumptions": "",
+          "communication": "",
+          "startWindow": "",
+          "requiredSkills": [
+            "Python",
+            "LLM",
+            "Retrieval"
+          ],
+          "budgetPaisa": 47000000,
+          "deadline": "2027-04-15",
+          "revisionAllowance": 2,
+          "milestones": [
+            {
+              "title": "Grounded answers",
+              "amountPaisa": 23500000,
+              "dueDate": "2027-03-01",
+              "acceptanceCriteria": "85 of 100 test questions answered correctly with a cited article."
+            },
+            {
+              "title": "Widget and hand-off",
+              "amountPaisa": 23500000,
+              "dueDate": "2027-04-15",
+              "acceptanceCriteria": "Widget live on staging and low-confidence chats appear in the agent inbox."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "missing",
+          "references": "missing",
+          "dependencies": "missing",
+          "assumptions": "missing",
+          "communication": "missing",
+          "startWindow": "missing"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-brand-complete",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Every one of the 20 items is filled with specific text; agent judged all clear, so the gate passes.",
+      "input": {
+        "content": {
+          "title": "Brand refresh for a textile exporter before a German trade fair",
+          "category": "Design & Product",
+          "goals": "Modernise the company's visual identity so it looks credible to European buyers at the Heimtextil trade fair while staying recognisable to existing buyers.",
+          "targetUsers": "European and existing international buyers, and the company's in-house marketing team who will apply the brand.",
+          "deliverables": "Refined logo in colour, mono and reversed versions\nColour palette and typography\n12-page brand guide with business card, website header and banner examples",
+          "outOfScope": "Company renaming, website build and product photography.",
+          "constraints": "Logo must keep the existing loom symbol. Print files in CMYK and screen files in RGB.",
+          "acceptanceCriteria": "Leadership signs off the final logo and the printer confirms the brand guide files are print-ready.",
+          "technicalEnvironment": "Figma for design; deliver AI, PDF, SVG and PNG files.",
+          "references": "Current logo files and three competitor brands the client admires (links provided).",
+          "dependencies": "Client shares the current logo source files and the trade-fair banner sizes.",
+          "assumptions": "Leadership gives consolidated feedback within 3 working days per round.",
+          "communication": "Review call after each concept round; feedback in the Kinetix thread.",
+          "startWindow": "Start no later than 2026-12-28.",
+          "requiredSkills": [
+            "Brand identity",
+            "Logo design",
+            "Figma"
+          ],
+          "budgetPaisa": 18000000,
+          "deadline": "2027-01-31",
+          "revisionAllowance": 3,
+          "milestones": [
+            {
+              "title": "Logo concepts",
+              "amountPaisa": 9000000,
+              "dueDate": "2027-01-12",
+              "acceptanceCriteria": "Three logo directions presented and one chosen by leadership."
+            },
+            {
+              "title": "Brand guide",
+              "amountPaisa": 9000000,
+              "dueDate": "2027-01-31",
+              "acceptanceCriteria": "Final logo pack and 12-page guide delivered in print and screen formats."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": true
+      }
+    },
+    {
+      "id": "cap01-brand-missing-acceptance",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "The second milestone has no acceptance criteria (code caps milestoneAcceptance at ambiguous), target users and communication are empty (missing). Gate fails.",
+      "input": {
+        "content": {
+          "title": "Brand refresh for a textile exporter before a German trade fair",
+          "category": "Design & Product",
+          "goals": "Modernise the company's visual identity so it looks credible to European buyers at the Heimtextil trade fair while staying recognisable to existing buyers.",
+          "targetUsers": "",
+          "deliverables": "Refined logo in colour, mono and reversed versions\nColour palette and typography\n12-page brand guide with business card, website header and banner examples",
+          "outOfScope": "Company renaming, website build and product photography.",
+          "constraints": "Logo must keep the existing loom symbol. Print files in CMYK and screen files in RGB.",
+          "acceptanceCriteria": "Leadership signs off the final logo and the printer confirms the brand guide files are print-ready.",
+          "technicalEnvironment": "Figma for design; deliver AI, PDF, SVG and PNG files.",
+          "references": "Current logo files and three competitor brands the client admires (links provided).",
+          "dependencies": "Client shares the current logo source files and the trade-fair banner sizes.",
+          "assumptions": "Leadership gives consolidated feedback within 3 working days per round.",
+          "communication": "",
+          "startWindow": "Start no later than 2026-12-28.",
+          "requiredSkills": [
+            "Brand identity",
+            "Logo design",
+            "Figma"
+          ],
+          "budgetPaisa": 18000000,
+          "deadline": "2027-01-31",
+          "revisionAllowance": 3,
+          "milestones": [
+            {
+              "title": "Logo concepts",
+              "amountPaisa": 9000000,
+              "dueDate": "2027-01-12",
+              "acceptanceCriteria": "Three logo directions presented and one chosen by leadership."
+            },
+            {
+              "title": "Brand guide",
+              "amountPaisa": 9000000,
+              "dueDate": "2027-01-31",
+              "acceptanceCriteria": ""
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "ambiguous",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "missing",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "missing",
+          "startWindow": "clear"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-brand-milestones-mismatch",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Milestone amounts no longer sum to the budget (second milestone reduced), so code caps the milestones item at ambiguous. Out-of-scope is empty (missing). Gate fails.",
+      "input": {
+        "content": {
+          "title": "Brand refresh for a textile exporter before a German trade fair",
+          "category": "Design & Product",
+          "goals": "Modernise the company's visual identity so it looks credible to European buyers at the Heimtextil trade fair while staying recognisable to existing buyers.",
+          "targetUsers": "European and existing international buyers, and the company's in-house marketing team who will apply the brand.",
+          "deliverables": "Refined logo in colour, mono and reversed versions\nColour palette and typography\n12-page brand guide with business card, website header and banner examples",
+          "outOfScope": "",
+          "constraints": "Logo must keep the existing loom symbol. Print files in CMYK and screen files in RGB.",
+          "acceptanceCriteria": "Leadership signs off the final logo and the printer confirms the brand guide files are print-ready.",
+          "technicalEnvironment": "Figma for design; deliver AI, PDF, SVG and PNG files.",
+          "references": "Current logo files and three competitor brands the client admires (links provided).",
+          "dependencies": "Client shares the current logo source files and the trade-fair banner sizes.",
+          "assumptions": "Leadership gives consolidated feedback within 3 working days per round.",
+          "communication": "Review call after each concept round; feedback in the Kinetix thread.",
+          "startWindow": "Start no later than 2026-12-28.",
+          "requiredSkills": [
+            "Brand identity",
+            "Logo design",
+            "Figma"
+          ],
+          "budgetPaisa": 18000000,
+          "deadline": "2027-01-31",
+          "revisionAllowance": 3,
+          "milestones": [
+            {
+              "title": "Logo concepts",
+              "amountPaisa": 9000000,
+              "dueDate": "2027-01-12",
+              "acceptanceCriteria": "Three logo directions presented and one chosen by leadership."
+            },
+            {
+              "title": "Brand guide",
+              "amountPaisa": 7000000,
+              "dueDate": "2027-01-31",
+              "acceptanceCriteria": "Final logo pack and 12-page guide delivered in print and screen formats."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "ambiguous",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "missing",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-devops-core-only",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Only the 14 core items are filled; the six optional items are empty (code marks them missing), so only 14 are clear and the gate fails (needs 16).",
+      "input": {
+        "content": {
+          "title": "CI/CD pipelines for a Node.js API and React app",
+          "category": "Cloud & DevOps",
+          "goals": "Stop broken manual deployments by automating tests, builds and deployments, so a merged pull request reaches staging in under 15 minutes.",
+          "targetUsers": "A team of six developers and the CTO who approves production releases.",
+          "deliverables": "GitHub Actions workflows for tests, Docker builds and deployments\nStaging auto-deploy and production deploy with manual approval\nRunbook for rollbacks",
+          "outOfScope": "Kubernetes migration, infrastructure-as-code rewrite and monitoring setup.",
+          "constraints": "Keep the existing two DigitalOcean droplets; secrets stay in GitHub encrypted secrets.",
+          "acceptanceCriteria": "Ten consecutive merges reach staging in under 15 minutes each, and a production rollback completes in under 5 minutes using the runbook.",
+          "technicalEnvironment": "",
+          "references": "",
+          "dependencies": "",
+          "assumptions": "",
+          "communication": "",
+          "startWindow": "",
+          "requiredSkills": [
+            "GitHub Actions",
+            "Docker",
+            "Linux"
+          ],
+          "budgetPaisa": 22000000,
+          "deadline": "2027-02-15",
+          "revisionAllowance": 1,
+          "milestones": [
+            {
+              "title": "CI and staging",
+              "amountPaisa": 11000000,
+              "dueDate": "2027-01-31",
+              "acceptanceCriteria": "Every pull request runs tests and merges auto-deploy to staging."
+            },
+            {
+              "title": "Production and runbook",
+              "amountPaisa": 11000000,
+              "dueDate": "2027-02-15",
+              "acceptanceCriteria": "Production deploys after approval and a rollback drill succeeds."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "missing",
+          "references": "missing",
+          "dependencies": "missing",
+          "assumptions": "missing",
+          "communication": "missing",
+          "startWindow": "missing"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-devops-vague",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Goals, constraints and success criteria were rewritten to be vague (no measurable outcome or concrete limit), so the agent labelled them ambiguous; references were removed (missing). Core items not all clear, so the gate fails.",
+      "input": {
+        "content": {
+          "title": "CI/CD pipelines for a Node.js API and React app",
+          "category": "Cloud & DevOps",
+          "goals": "Make the current process better and more modern for everyone involved.",
+          "targetUsers": "A team of six developers and the CTO who approves production releases.",
+          "deliverables": "GitHub Actions workflows for tests, Docker builds and deployments\nStaging auto-deploy and production deploy with manual approval\nRunbook for rollbacks",
+          "outOfScope": "Kubernetes migration, infrastructure-as-code rewrite and monitoring setup.",
+          "constraints": "It should work properly on most devices.",
+          "acceptanceCriteria": "The client is happy with the final result.",
+          "technicalEnvironment": "GitHub Actions, Docker, Node.js 22, React, Ubuntu droplets.",
+          "references": "",
+          "dependencies": "Admin access to the GitHub organisation and SSH access to both droplets.",
+          "assumptions": "Existing test suite passes; risk: flaky end-to-end tests slow the pipeline.",
+          "communication": "Async updates in the Kinetix thread, one handover call at the end.",
+          "startWindow": "Start between 2027-01-05 and 2027-01-12.",
+          "requiredSkills": [
+            "GitHub Actions",
+            "Docker",
+            "Linux"
+          ],
+          "budgetPaisa": 22000000,
+          "deadline": "2027-02-15",
+          "revisionAllowance": 1,
+          "milestones": [
+            {
+              "title": "CI and staging",
+              "amountPaisa": 11000000,
+              "dueDate": "2027-01-31",
+              "acceptanceCriteria": "Every pull request runs tests and merges auto-deploy to staging."
+            },
+            {
+              "title": "Production and runbook",
+              "amountPaisa": 11000000,
+              "dueDate": "2027-02-15",
+              "acceptanceCriteria": "Production deploys after approval and a rollback drill succeeds."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "ambiguous",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "ambiguous",
+          "targetUsers": "clear",
+          "successCriteria": "ambiguous",
+          "technicalEnvironment": "clear",
+          "references": "missing",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": false
+      }
+    },
+    {
+      "id": "cap01-devops-complete",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Every one of the 20 items is filled with specific text; agent judged all clear, so the gate passes.",
+      "input": {
+        "content": {
+          "title": "CI/CD pipelines for a Node.js API and React app",
+          "category": "Cloud & DevOps",
+          "goals": "Stop broken manual deployments by automating tests, builds and deployments, so a merged pull request reaches staging in under 15 minutes.",
+          "targetUsers": "A team of six developers and the CTO who approves production releases.",
+          "deliverables": "GitHub Actions workflows for tests, Docker builds and deployments\nStaging auto-deploy and production deploy with manual approval\nRunbook for rollbacks",
+          "outOfScope": "Kubernetes migration, infrastructure-as-code rewrite and monitoring setup.",
+          "constraints": "Keep the existing two DigitalOcean droplets; secrets stay in GitHub encrypted secrets.",
+          "acceptanceCriteria": "Ten consecutive merges reach staging in under 15 minutes each, and a production rollback completes in under 5 minutes using the runbook.",
+          "technicalEnvironment": "GitHub Actions, Docker, Node.js 22, React, Ubuntu droplets.",
+          "references": "Current deployment shell script and README.",
+          "dependencies": "Admin access to the GitHub organisation and SSH access to both droplets.",
+          "assumptions": "Existing test suite passes; risk: flaky end-to-end tests slow the pipeline.",
+          "communication": "Async updates in the Kinetix thread, one handover call at the end.",
+          "startWindow": "Start between 2027-01-05 and 2027-01-12.",
+          "requiredSkills": [
+            "GitHub Actions",
+            "Docker",
+            "Linux"
+          ],
+          "budgetPaisa": 22000000,
+          "deadline": "2027-02-15",
+          "revisionAllowance": 1,
+          "milestones": [
+            {
+              "title": "CI and staging",
+              "amountPaisa": 11000000,
+              "dueDate": "2027-01-31",
+              "acceptanceCriteria": "Every pull request runs tests and merges auto-deploy to staging."
+            },
+            {
+              "title": "Production and runbook",
+              "amountPaisa": 11000000,
+              "dueDate": "2027-02-15",
+              "acceptanceCriteria": "Production deploys after approval and a rollback drill succeeds."
+            }
+          ]
+        }
+      },
+      "label": {
+        "verdicts": {
+          "title": "clear",
+          "category": "clear",
+          "goals": "clear",
+          "budget": "clear",
+          "deadline": "clear",
+          "deliverables": "clear",
+          "requiredSkills": "clear",
+          "milestones": "clear",
+          "milestoneAcceptance": "clear",
+          "revisionAllowance": "clear",
+          "outOfScope": "clear",
+          "constraints": "clear",
+          "targetUsers": "clear",
+          "successCriteria": "clear",
+          "technicalEnvironment": "clear",
+          "references": "clear",
+          "dependencies": "clear",
+          "assumptions": "clear",
+          "communication": "clear",
+          "startWindow": "clear"
+        },
+        "gatePassed": true
+      }
+    }
+  ]
+}

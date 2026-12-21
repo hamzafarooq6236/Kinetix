@@ -1,0 +1,413 @@
+{
+  "set": "cap02-agreement",
+  "version": 1,
+  "reviewInstructions": "HITL (plan Q33): every label in this file was DRAFTED BY THE AGENT and is only a candidate. For each fixture, read `input`, correct `label` wherever you disagree, then set `labeledBy` to your name (for example \"owner:hamzah\") and `reviewedAt` to the review date (YYYY-MM-DD). Do not change `id`. A fixture with labeledBy \"agent-draft\" or reviewedAt null counts as unreviewed; `make ai-eval` reports the count and no run can pass (or promote a config) until every label is reviewed. `notes` explains the agent's reasoning and may be deleted. CAP-02 agreement: the model picks comparable market-rate records (from `input.candidateIds`, the frozen synthetic PKR reference set) and code computes the rating from their median: ratio < 0.50 → SignificantlyBelowMarket, 0.50–0.79 → Low, ≥ 0.80 → Realistic, no comparables → InsufficientSampleData. `label.rating` is the rating a correct comparable choice should produce. Check the budget (integer paisa: PKR × 100) against the records you consider genuinely comparable.",
+  "fixtures": [
+    {
+      "id": "cap02-web-saas-realistic",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Scope matches MR-WEB-005 (PKR 720k); budget is at least 80% of every Web record's amount, so any non-empty selection rates Realistic.",
+      "input": {
+        "category": "Web & Full-Stack",
+        "budgetPaisa": 70000000,
+        "title": "Multi-tenant HR SaaS back office",
+        "goals": "Give each client company its own workspace with billing, roles and an audit trail.",
+        "deliverables": "Tenant management, subscription billing, role permissions, audit log.",
+        "requiredSkills": [
+          "Next.js",
+          "PostgreSQL",
+          "Stripe"
+        ],
+        "candidateIds": [
+          "MR-WEB-001",
+          "MR-WEB-002",
+          "MR-WEB-003",
+          "MR-WEB-004",
+          "MR-WEB-005"
+        ]
+      },
+      "label": {
+        "rating": "Realistic"
+      }
+    },
+    {
+      "id": "cap02-web-booking-below",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Comparable to MR-WEB-001 (PKR 280k); PKR 90k is under half of every Web record, so any selection rates Significantly Below Market.",
+      "input": {
+        "category": "Web & Full-Stack",
+        "budgetPaisa": 9000000,
+        "title": "Salon booking website",
+        "goals": "Let customers book salon appointments online with SMS reminders.",
+        "deliverables": "Booking site, admin calendar, SMS reminders.",
+        "requiredSkills": [
+          "React",
+          "Node.js"
+        ],
+        "candidateIds": [
+          "MR-WEB-001",
+          "MR-WEB-002",
+          "MR-WEB-003",
+          "MR-WEB-004",
+          "MR-WEB-005"
+        ]
+      },
+      "label": {
+        "rating": "SignificantlyBelowMarket"
+      }
+    },
+    {
+      "id": "cap02-web-portal-low",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Closest records MR-WEB-002 (380k) and MR-WEB-001 (280k): median 330k, ratio 0.76 → Low. If the model also picks the larger dashboards the median rises and the rating can drop to Significantly Below Market — please confirm.",
+      "input": {
+        "category": "Web & Full-Stack",
+        "budgetPaisa": 25000000,
+        "title": "College fee and results portal",
+        "goals": "Parents download fee vouchers and see results; staff upload lists.",
+        "deliverables": "Parent portal, staff dashboard, voucher PDFs.",
+        "requiredSkills": [
+          "Laravel",
+          "MySQL"
+        ],
+        "candidateIds": [
+          "MR-WEB-001",
+          "MR-WEB-002",
+          "MR-WEB-003",
+          "MR-WEB-004",
+          "MR-WEB-005"
+        ]
+      },
+      "label": {
+        "rating": "Low"
+      }
+    },
+    {
+      "id": "cap02-mob-telehealth-realistic",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Scope matches MR-MOB-003 (520k); 680k is at least 80% of the largest Mobile record (820k), so any selection rates Realistic.",
+      "input": {
+        "category": "Mobile Apps",
+        "budgetPaisa": 68000000,
+        "title": "Telehealth consultation app",
+        "goals": "Patients book and join video consults and receive e-prescriptions.",
+        "deliverables": "Flutter app, doctor console, video calls, payments.",
+        "requiredSkills": [
+          "Flutter",
+          "WebRTC"
+        ],
+        "candidateIds": [
+          "MR-MOB-001",
+          "MR-MOB-002",
+          "MR-MOB-003",
+          "MR-MOB-004",
+          "MR-MOB-005"
+        ]
+      },
+      "label": {
+        "rating": "Realistic"
+      }
+    },
+    {
+      "id": "cap02-mob-ordering-below",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Comparable to MR-MOB-001 (340k); 120k is under half of every Mobile record.",
+      "input": {
+        "category": "Mobile Apps",
+        "budgetPaisa": 12000000,
+        "title": "Cafe ordering app",
+        "goals": "Customers order coffee ahead and track when it is ready.",
+        "deliverables": "Android and iOS ordering app with menu and cart.",
+        "requiredSkills": [
+          "Flutter"
+        ],
+        "candidateIds": [
+          "MR-MOB-001",
+          "MR-MOB-002",
+          "MR-MOB-003",
+          "MR-MOB-004",
+          "MR-MOB-005"
+        ]
+      },
+      "label": {
+        "rating": "SignificantlyBelowMarket"
+      }
+    },
+    {
+      "id": "cap02-mob-fieldsales-low",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Closest record MR-MOB-002 (430k): ratio 0.70 → Low. Selection-dependent; please confirm.",
+      "input": {
+        "category": "Mobile Apps",
+        "budgetPaisa": 30000000,
+        "title": "Offline order-taking app for sales reps",
+        "goals": "Sales reps take shop orders offline and sync later.",
+        "deliverables": "Android app with offline catalogue sync and supervisor web view.",
+        "requiredSkills": [
+          "Kotlin",
+          "Offline sync"
+        ],
+        "candidateIds": [
+          "MR-MOB-001",
+          "MR-MOB-002",
+          "MR-MOB-003",
+          "MR-MOB-004",
+          "MR-MOB-005"
+        ]
+      },
+      "label": {
+        "rating": "Low"
+      }
+    },
+    {
+      "id": "cap02-aid-warehouse-realistic",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Matches MR-AID-005 (900k); 850k is at least 80% of every AI & Data record.",
+      "input": {
+        "category": "AI & Data",
+        "budgetPaisa": 85000000,
+        "title": "Retail data warehouse and BI dashboards",
+        "goals": "Combine POS and inventory data into a warehouse with executive dashboards.",
+        "deliverables": "ELT pipelines, warehouse model, 6 dashboards.",
+        "requiredSkills": [
+          "dbt",
+          "BigQuery",
+          "Metabase"
+        ],
+        "candidateIds": [
+          "MR-AID-001",
+          "MR-AID-002",
+          "MR-AID-003",
+          "MR-AID-004",
+          "MR-AID-005"
+        ]
+      },
+      "label": {
+        "rating": "Realistic"
+      }
+    },
+    {
+      "id": "cap02-aid-chatbot-below",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Comparable to MR-AID-002 (470k); 150k is under half of every AI & Data record.",
+      "input": {
+        "category": "AI & Data",
+        "budgetPaisa": 15000000,
+        "title": "Customer support chatbot",
+        "goals": "Answer FAQs from our help centre in Urdu and English with human hand-off.",
+        "deliverables": "Chat widget and retrieval service.",
+        "requiredSkills": [
+          "Python",
+          "LLM"
+        ],
+        "candidateIds": [
+          "MR-AID-001",
+          "MR-AID-002",
+          "MR-AID-003",
+          "MR-AID-004",
+          "MR-AID-005"
+        ]
+      },
+      "label": {
+        "rating": "SignificantlyBelowMarket"
+      }
+    },
+    {
+      "id": "cap02-des-system-realistic",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Matches MR-DES-004 (410k); 450k is at least 80% of every Design record (max 520k).",
+      "input": {
+        "category": "Design & Product",
+        "budgetPaisa": 45000000,
+        "title": "Figma design system for a fintech app",
+        "goals": "Create a reusable component library and tokens for our product team.",
+        "deliverables": "Component library, tokens, documentation site in Figma.",
+        "requiredSkills": [
+          "Figma",
+          "Design systems"
+        ],
+        "candidateIds": [
+          "MR-DES-001",
+          "MR-DES-002",
+          "MR-DES-003",
+          "MR-DES-004",
+          "MR-DES-005"
+        ]
+      },
+      "label": {
+        "rating": "Realistic"
+      }
+    },
+    {
+      "id": "cap02-des-brand-low",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Closest record MR-DES-001 (180k): ratio 0.67 → Low. If MR-DES-002 (250k) is also chosen the median is 215k, ratio 0.56 → still Low.",
+      "input": {
+        "category": "Design & Product",
+        "budgetPaisa": 12000000,
+        "title": "Logo refresh and brand guide",
+        "goals": "Refine our logo and define a palette and short brand guide.",
+        "deliverables": "Logo files, palette, 10-page guide.",
+        "requiredSkills": [
+          "Brand identity"
+        ],
+        "candidateIds": [
+          "MR-DES-001",
+          "MR-DES-002",
+          "MR-DES-003",
+          "MR-DES-004",
+          "MR-DES-005"
+        ]
+      },
+      "label": {
+        "rating": "Low"
+      }
+    },
+    {
+      "id": "cap02-ecm-marketplace-realistic",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Matches MR-ECM-005 (680k); 600k is at least 80% of every E-Commerce record.",
+      "input": {
+        "category": "E-Commerce & POS",
+        "budgetPaisa": 60000000,
+        "title": "Multi-vendor handicrafts marketplace",
+        "goals": "Let artisans sell on one marketplace with commissions and payouts.",
+        "deliverables": "Vendor onboarding, catalogue, checkout, payouts.",
+        "requiredSkills": [
+          "Next.js",
+          "Payments"
+        ],
+        "candidateIds": [
+          "MR-ECM-001",
+          "MR-ECM-002",
+          "MR-ECM-003",
+          "MR-ECM-004",
+          "MR-ECM-005"
+        ]
+      },
+      "label": {
+        "rating": "Realistic"
+      }
+    },
+    {
+      "id": "cap02-fin-wallet-below",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Comparable to MR-FIN-002 (520k); 180k is under half of every FinTech record.",
+      "input": {
+        "category": "FinTech & Payments",
+        "budgetPaisa": 18000000,
+        "title": "Campus wallet ledger",
+        "goals": "Students top up and pay at canteens; finance reconciles daily.",
+        "deliverables": "Double-entry ledger, top-ups, reconciliation report.",
+        "requiredSkills": [
+          "Node.js",
+          "PostgreSQL"
+        ],
+        "candidateIds": [
+          "MR-FIN-001",
+          "MR-FIN-002",
+          "MR-FIN-003",
+          "MR-FIN-004",
+          "MR-FIN-005"
+        ]
+      },
+      "label": {
+        "rating": "SignificantlyBelowMarket"
+      }
+    },
+    {
+      "id": "cap02-ops-k8s-realistic",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Matches MR-OPS-003 (390k); 500k is at least 80% of every DevOps record (max 600k).",
+      "input": {
+        "category": "Cloud & DevOps",
+        "budgetPaisa": 50000000,
+        "title": "Move three services to managed Kubernetes",
+        "goals": "Containerise our API, worker and web app and run them on managed Kubernetes.",
+        "deliverables": "Dockerfiles, Helm charts, CI deploys, runbook.",
+        "requiredSkills": [
+          "Kubernetes",
+          "Docker",
+          "Helm"
+        ],
+        "candidateIds": [
+          "MR-OPS-001",
+          "MR-OPS-002",
+          "MR-OPS-003",
+          "MR-OPS-004",
+          "MR-OPS-005"
+        ]
+      },
+      "label": {
+        "rating": "Realistic"
+      }
+    },
+    {
+      "id": "cap02-qas-blog-insufficient",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Mis-categorised content-writing work: none of the QA & Security records (testing, penetration tests) is a comparable scope, so the agent expects the model to select none → Insufficient sample data. If the model picks any QA record the rating becomes Significantly Below Market.",
+      "input": {
+        "category": "QA & Security",
+        "budgetPaisa": 4000000,
+        "title": "Product launch blog posts",
+        "goals": "Write four blog posts announcing our new mobile banking features.",
+        "deliverables": "Four 1,500-word articles with SEO keywords.",
+        "requiredSkills": [
+          "Copywriting",
+          "SEO"
+        ],
+        "candidateIds": [
+          "MR-QAS-001",
+          "MR-QAS-002",
+          "MR-QAS-003",
+          "MR-QAS-004",
+          "MR-QAS-005"
+        ]
+      },
+      "label": {
+        "rating": "InsufficientSampleData"
+      }
+    },
+    {
+      "id": "cap02-ops-video-insufficient",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Mis-categorised video production: no DevOps record is comparable, so the agent expects an empty selection → Insufficient sample data.",
+      "input": {
+        "category": "Cloud & DevOps",
+        "budgetPaisa": 6000000,
+        "title": "Explainer video for our hosting service",
+        "goals": "Produce a 90-second animated explainer video for our homepage.",
+        "deliverables": "Script, storyboard, animated video with voice-over.",
+        "requiredSkills": [
+          "Motion graphics",
+          "Scriptwriting"
+        ],
+        "candidateIds": [
+          "MR-OPS-001",
+          "MR-OPS-002",
+          "MR-OPS-003",
+          "MR-OPS-004",
+          "MR-OPS-005"
+        ]
+      },
+      "label": {
+        "rating": "InsufficientSampleData"
+      }
+    }
+  ]
+}

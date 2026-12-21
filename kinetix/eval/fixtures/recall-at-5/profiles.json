@@ -1,0 +1,865 @@
+{
+  "set": "recall-at-5-profiles",
+  "version": 1,
+  "profiles": [
+    {
+      "id": "evalp-01",
+      "displayName": "Ayesha Khan",
+      "headline": "Full-stack Next.js engineer",
+      "categories": [
+        "Web & Full-Stack"
+      ],
+      "skills": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma"
+      ],
+      "minBudgetPaisa": 15000000,
+      "availability": "Available",
+      "bio": "Builds booking and portal web apps for clinics and schools."
+    },
+    {
+      "id": "evalp-02",
+      "displayName": "Bilal Ahmed",
+      "headline": "Laravel and Vue developer",
+      "categories": [
+        "Web & Full-Stack",
+        "E-Commerce & POS"
+      ],
+      "skills": [
+        "Laravel",
+        "PHP",
+        "Vue.js",
+        "MySQL"
+      ],
+      "minBudgetPaisa": 10000000,
+      "availability": "Available",
+      "bio": "Five years of Laravel portals and small online stores."
+    },
+    {
+      "id": "evalp-03",
+      "displayName": "Sana Malik",
+      "headline": "React front-end specialist",
+      "categories": [
+        "Web & Full-Stack",
+        "Design & Product"
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Figma"
+      ],
+      "minBudgetPaisa": 12000000,
+      "availability": "Available",
+      "bio": "Turns Figma designs into accessible React interfaces."
+    },
+    {
+      "id": "evalp-04",
+      "displayName": "Hamza Qureshi",
+      "headline": "Node.js API engineer",
+      "categories": [
+        "Web & Full-Stack",
+        "FinTech & Payments"
+      ],
+      "skills": [
+        "Node.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis",
+        "REST APIs"
+      ],
+      "minBudgetPaisa": 20000000,
+      "availability": "Available",
+      "bio": "Designs reliable APIs and background job systems."
+    },
+    {
+      "id": "evalp-05",
+      "displayName": "Fatima Raza",
+      "headline": "Django web developer",
+      "categories": [
+        "Web & Full-Stack",
+        "AI & Data"
+      ],
+      "skills": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "React"
+      ],
+      "minBudgetPaisa": 14000000,
+      "availability": "Limited",
+      "bio": "Data-heavy Django dashboards and admin tools."
+    },
+    {
+      "id": "evalp-06",
+      "displayName": "Usman Tariq",
+      "headline": "MERN stack developer",
+      "categories": [
+        "Web & Full-Stack"
+      ],
+      "skills": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js"
+      ],
+      "minBudgetPaisa": 9000000,
+      "availability": "Available",
+      "bio": "Fast MERN builds for startups."
+    },
+    {
+      "id": "evalp-07",
+      "displayName": "Zainab Hussain",
+      "headline": "Next.js and Stripe SaaS builder",
+      "categories": [
+        "Web & Full-Stack",
+        "FinTech & Payments"
+      ],
+      "skills": [
+        "Next.js",
+        "Stripe",
+        "PostgreSQL",
+        "TypeScript",
+        "Multi-tenancy"
+      ],
+      "minBudgetPaisa": 30000000,
+      "availability": "Available",
+      "bio": "Multi-tenant SaaS billing and permissions."
+    },
+    {
+      "id": "evalp-08",
+      "displayName": "Ali Raza",
+      "headline": "WordPress developer",
+      "categories": [
+        "Web & Full-Stack",
+        "E-Commerce & POS"
+      ],
+      "skills": [
+        "WordPress",
+        "PHP",
+        "WooCommerce"
+      ],
+      "minBudgetPaisa": 5000000,
+      "availability": "Available",
+      "bio": "Brochure sites and WooCommerce stores."
+    },
+    {
+      "id": "evalp-09",
+      "displayName": "Mahnoor Iqbal",
+      "headline": "Flutter mobile engineer",
+      "categories": [
+        "Mobile Apps"
+      ],
+      "skills": [
+        "Flutter",
+        "Dart",
+        "Firebase",
+        "REST APIs"
+      ],
+      "minBudgetPaisa": 15000000,
+      "availability": "Available",
+      "bio": "Cross-platform ordering and delivery apps."
+    },
+    {
+      "id": "evalp-10",
+      "displayName": "Omar Farooq",
+      "headline": "Native Android developer",
+      "categories": [
+        "Mobile Apps"
+      ],
+      "skills": [
+        "Kotlin",
+        "Android",
+        "Room",
+        "Offline sync"
+      ],
+      "minBudgetPaisa": 16000000,
+      "availability": "Available",
+      "bio": "Offline-first Android apps for field teams."
+    },
+    {
+      "id": "evalp-11",
+      "displayName": "Hira Shah",
+      "headline": "iOS Swift developer",
+      "categories": [
+        "Mobile Apps"
+      ],
+      "skills": [
+        "Swift",
+        "SwiftUI",
+        "iOS",
+        "Firebase"
+      ],
+      "minBudgetPaisa": 18000000,
+      "availability": "Limited",
+      "bio": "Polished iOS apps with SwiftUI."
+    },
+    {
+      "id": "evalp-12",
+      "displayName": "Saad Javed",
+      "headline": "React Native developer",
+      "categories": [
+        "Mobile Apps",
+        "Web & Full-Stack"
+      ],
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Firebase",
+        "React"
+      ],
+      "minBudgetPaisa": 13000000,
+      "availability": "Available",
+      "bio": "Shared-code mobile apps for startups."
+    },
+    {
+      "id": "evalp-13",
+      "displayName": "Noor Fatima",
+      "headline": "Flutter and WebRTC engineer",
+      "categories": [
+        "Mobile Apps"
+      ],
+      "skills": [
+        "Flutter",
+        "Dart",
+        "WebRTC",
+        "Firebase"
+      ],
+      "minBudgetPaisa": 25000000,
+      "availability": "Available",
+      "bio": "Video-call and telehealth apps."
+    },
+    {
+      "id": "evalp-14",
+      "displayName": "Kamran Ali",
+      "headline": "Android POS developer",
+      "categories": [
+        "Mobile Apps",
+        "E-Commerce & POS"
+      ],
+      "skills": [
+        "Kotlin",
+        "Android",
+        "Offline sync",
+        "Bluetooth printing"
+      ],
+      "minBudgetPaisa": 14000000,
+      "availability": "Available",
+      "bio": "POS apps on Sunmi and other Android terminals."
+    },
+    {
+      "id": "evalp-15",
+      "displayName": "Rabia Anwar",
+      "headline": "Flutter developer",
+      "categories": [
+        "Mobile Apps"
+      ],
+      "skills": [
+        "Flutter",
+        "Dart",
+        "Firebase"
+      ],
+      "minBudgetPaisa": 8000000,
+      "availability": "Unavailable",
+      "bio": "Booked until March; Flutter MVPs."
+    },
+    {
+      "id": "evalp-16",
+      "displayName": "Imran Siddiqui",
+      "headline": "Machine learning engineer",
+      "categories": [
+        "AI & Data"
+      ],
+      "skills": [
+        "Python",
+        "PyTorch",
+        "scikit-learn",
+        "Forecasting"
+      ],
+      "minBudgetPaisa": 25000000,
+      "availability": "Available",
+      "bio": "Demand forecasting and recommendation models."
+    },
+    {
+      "id": "evalp-17",
+      "displayName": "Mehwish Butt",
+      "headline": "LLM and retrieval engineer",
+      "categories": [
+        "AI & Data"
+      ],
+      "skills": [
+        "Python",
+        "LLM",
+        "Retrieval",
+        "pgvector",
+        "FastAPI"
+      ],
+      "minBudgetPaisa": 30000000,
+      "availability": "Available",
+      "bio": "Grounded chatbots and RAG systems, Urdu and English."
+    },
+    {
+      "id": "evalp-18",
+      "displayName": "Faisal Mirza",
+      "headline": "Data engineer",
+      "categories": [
+        "AI & Data",
+        "Cloud & DevOps"
+      ],
+      "skills": [
+        "dbt",
+        "BigQuery",
+        "Airflow",
+        "SQL"
+      ],
+      "minBudgetPaisa": 28000000,
+      "availability": "Available",
+      "bio": "ELT pipelines and warehouse modelling."
+    },
+    {
+      "id": "evalp-19",
+      "displayName": "Sadia Noor",
+      "headline": "BI and dashboard analyst",
+      "categories": [
+        "AI & Data"
+      ],
+      "skills": [
+        "SQL",
+        "Metabase",
+        "Power BI",
+        "Excel"
+      ],
+      "minBudgetPaisa": 12000000,
+      "availability": "Available",
+      "bio": "Sales and stock dashboards for retail chains."
+    },
+    {
+      "id": "evalp-20",
+      "displayName": "Adeel Hassan",
+      "headline": "Computer vision engineer",
+      "categories": [
+        "AI & Data"
+      ],
+      "skills": [
+        "Python",
+        "OCR",
+        "OpenCV",
+        "PyTorch"
+      ],
+      "minBudgetPaisa": 26000000,
+      "availability": "Limited",
+      "bio": "Document extraction and OCR pipelines."
+    },
+    {
+      "id": "evalp-21",
+      "displayName": "Maria Saleem",
+      "headline": "NLP engineer",
+      "categories": [
+        "AI & Data"
+      ],
+      "skills": [
+        "Python",
+        "LLM",
+        "Retrieval",
+        "Urdu NLP"
+      ],
+      "minBudgetPaisa": 22000000,
+      "availability": "Available",
+      "bio": "Urdu text classification and chatbots."
+    },
+    {
+      "id": "evalp-22",
+      "displayName": "Tahir Mehmood",
+      "headline": "Data scientist",
+      "categories": [
+        "AI & Data"
+      ],
+      "skills": [
+        "Python",
+        "Pandas",
+        "Forecasting",
+        "SQL"
+      ],
+      "minBudgetPaisa": 15000000,
+      "availability": "Unavailable",
+      "bio": "Time-series forecasting; currently unavailable."
+    },
+    {
+      "id": "evalp-23",
+      "displayName": "Iqra Javaid",
+      "headline": "Brand identity designer",
+      "categories": [
+        "Design & Product"
+      ],
+      "skills": [
+        "Brand identity",
+        "Logo design",
+        "Illustrator",
+        "Figma"
+      ],
+      "minBudgetPaisa": 8000000,
+      "availability": "Available",
+      "bio": "Logos and brand guides for exporters and startups."
+    },
+    {
+      "id": "evalp-24",
+      "displayName": "Waleed Akhtar",
+      "headline": "Product designer",
+      "categories": [
+        "Design & Product"
+      ],
+      "skills": [
+        "Figma",
+        "UX research",
+        "Prototyping",
+        "Design systems"
+      ],
+      "minBudgetPaisa": 15000000,
+      "availability": "Available",
+      "bio": "Mobile app UX from research to hi-fi."
+    },
+    {
+      "id": "evalp-25",
+      "displayName": "Amna Rauf",
+      "headline": "Design systems designer",
+      "categories": [
+        "Design & Product",
+        "Web & Full-Stack"
+      ],
+      "skills": [
+        "Figma",
+        "Design systems",
+        "Design tokens",
+        "Storybook"
+      ],
+      "minBudgetPaisa": 20000000,
+      "availability": "Available",
+      "bio": "Component libraries and tokens for product teams."
+    },
+    {
+      "id": "evalp-26",
+      "displayName": "Shahzad Gill",
+      "headline": "Graphic designer",
+      "categories": [
+        "Design & Product"
+      ],
+      "skills": [
+        "Illustrator",
+        "Photoshop",
+        "Logo design",
+        "Print design"
+      ],
+      "minBudgetPaisa": 4000000,
+      "availability": "Available",
+      "bio": "Print collateral and logos."
+    },
+    {
+      "id": "evalp-27",
+      "displayName": "Kiran Aslam",
+      "headline": "UX researcher",
+      "categories": [
+        "Design & Product"
+      ],
+      "skills": [
+        "UX research",
+        "Usability testing",
+        "Prototyping"
+      ],
+      "minBudgetPaisa": 12000000,
+      "availability": "Limited",
+      "bio": "Discovery sprints and usability tests."
+    },
+    {
+      "id": "evalp-28",
+      "displayName": "Daniyal Shaikh",
+      "headline": "Brand strategist and designer",
+      "categories": [
+        "Design & Product"
+      ],
+      "skills": [
+        "Brand identity",
+        "Logo design",
+        "Figma"
+      ],
+      "minBudgetPaisa": 25000000,
+      "availability": "Available",
+      "bio": "Premium rebrands; minimum project size is high."
+    },
+    {
+      "id": "evalp-29",
+      "displayName": "Asad Nawaz",
+      "headline": "Shopify store developer",
+      "categories": [
+        "E-Commerce & POS"
+      ],
+      "skills": [
+        "Shopify",
+        "Liquid",
+        "Payments"
+      ],
+      "minBudgetPaisa": 7000000,
+      "availability": "Available",
+      "bio": "Shopify stores with local payment gateways."
+    },
+    {
+      "id": "evalp-30",
+      "displayName": "Mariam Zafar",
+      "headline": "E-commerce full-stack developer",
+      "categories": [
+        "E-Commerce & POS",
+        "Web & Full-Stack"
+      ],
+      "skills": [
+        "Next.js",
+        "Payments",
+        "PostgreSQL",
+        "Inventory"
+      ],
+      "minBudgetPaisa": 18000000,
+      "availability": "Available",
+      "bio": "Custom stores, grocery slots and inventory."
+    },
+    {
+      "id": "evalp-31",
+      "displayName": "Junaid Abbasi",
+      "headline": "Marketplace engineer",
+      "categories": [
+        "E-Commerce & POS",
+        "FinTech & Payments"
+      ],
+      "skills": [
+        "Node.js",
+        "Payments",
+        "Marketplace payouts",
+        "PostgreSQL"
+      ],
+      "minBudgetPaisa": 30000000,
+      "availability": "Available",
+      "bio": "Multi-vendor marketplaces with commissions and payouts."
+    },
+    {
+      "id": "evalp-32",
+      "displayName": "Saba Yousaf",
+      "headline": "POS and inventory developer",
+      "categories": [
+        "E-Commerce & POS"
+      ],
+      "skills": [
+        "Offline sync",
+        "Inventory",
+        "Kotlin",
+        "SQLite"
+      ],
+      "minBudgetPaisa": 15000000,
+      "availability": "Available",
+      "bio": "Multi-branch POS with stock transfers."
+    },
+    {
+      "id": "evalp-33",
+      "displayName": "Nadeem Akram",
+      "headline": "WooCommerce developer",
+      "categories": [
+        "E-Commerce & POS"
+      ],
+      "skills": [
+        "WooCommerce",
+        "WordPress",
+        "Payments"
+      ],
+      "minBudgetPaisa": 6000000,
+      "availability": "Limited",
+      "bio": "WooCommerce stores and plugins."
+    },
+    {
+      "id": "evalp-34",
+      "displayName": "Hassan Raza",
+      "headline": "Payments integration engineer",
+      "categories": [
+        "FinTech & Payments"
+      ],
+      "skills": [
+        "Payments",
+        "Webhooks",
+        "Node.js",
+        "Reconciliation"
+      ],
+      "minBudgetPaisa": 20000000,
+      "availability": "Available",
+      "bio": "Payment links, webhooks and reconciliation."
+    },
+    {
+      "id": "evalp-35",
+      "displayName": "Aliza Khan",
+      "headline": "Ledger and wallet engineer",
+      "categories": [
+        "FinTech & Payments"
+      ],
+      "skills": [
+        "Double-entry ledger",
+        "PostgreSQL",
+        "Go",
+        "Reconciliation"
+      ],
+      "minBudgetPaisa": 35000000,
+      "availability": "Available",
+      "bio": "Wallet ledgers and settlement engines."
+    },
+    {
+      "id": "evalp-36",
+      "displayName": "Shoaib Malik",
+      "headline": "Lending platform developer",
+      "categories": [
+        "FinTech & Payments"
+      ],
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Loan schedules"
+      ],
+      "minBudgetPaisa": 30000000,
+      "availability": "Limited",
+      "bio": "Loan origination and collections back offices."
+    },
+    {
+      "id": "evalp-37",
+      "displayName": "Huma Ashraf",
+      "headline": "Fintech mobile developer",
+      "categories": [
+        "FinTech & Payments",
+        "Mobile Apps"
+      ],
+      "skills": [
+        "Flutter",
+        "Biometrics",
+        "Payments",
+        "Security"
+      ],
+      "minBudgetPaisa": 28000000,
+      "availability": "Available",
+      "bio": "Banking companion and remittance apps."
+    },
+    {
+      "id": "evalp-38",
+      "displayName": "Rizwan Ahmed",
+      "headline": "Settlement systems engineer",
+      "categories": [
+        "FinTech & Payments"
+      ],
+      "skills": [
+        "Go",
+        "Reconciliation",
+        "Kafka",
+        "PostgreSQL"
+      ],
+      "minBudgetPaisa": 40000000,
+      "availability": "Unavailable",
+      "bio": "Merchant settlement; fully booked."
+    },
+    {
+      "id": "evalp-39",
+      "displayName": "Talha Pervez",
+      "headline": "DevOps engineer",
+      "categories": [
+        "Cloud & DevOps"
+      ],
+      "skills": [
+        "GitHub Actions",
+        "Docker",
+        "Linux",
+        "Terraform"
+      ],
+      "minBudgetPaisa": 12000000,
+      "availability": "Available",
+      "bio": "CI/CD pipelines and Docker deployments."
+    },
+    {
+      "id": "evalp-40",
+      "displayName": "Ammar Yasin",
+      "headline": "Kubernetes engineer",
+      "categories": [
+        "Cloud & DevOps"
+      ],
+      "skills": [
+        "Kubernetes",
+        "Helm",
+        "Docker",
+        "AWS"
+      ],
+      "minBudgetPaisa": 25000000,
+      "availability": "Available",
+      "bio": "Migrations to managed Kubernetes."
+    },
+    {
+      "id": "evalp-41",
+      "displayName": "Sara Imtiaz",
+      "headline": "Cloud cost and AWS architect",
+      "categories": [
+        "Cloud & DevOps"
+      ],
+      "skills": [
+        "AWS",
+        "Cost optimisation",
+        "Terraform"
+      ],
+      "minBudgetPaisa": 20000000,
+      "availability": "Available",
+      "bio": "AWS rightsizing and cost reviews."
+    },
+    {
+      "id": "evalp-42",
+      "displayName": "Bilal Haider",
+      "headline": "Observability engineer",
+      "categories": [
+        "Cloud & DevOps"
+      ],
+      "skills": [
+        "Prometheus",
+        "Grafana",
+        "OpenTelemetry",
+        "Kubernetes"
+      ],
+      "minBudgetPaisa": 22000000,
+      "availability": "Limited",
+      "bio": "Metrics, logs, tracing and alerting."
+    },
+    {
+      "id": "evalp-43",
+      "displayName": "Zoya Rehman",
+      "headline": "Site reliability engineer",
+      "categories": [
+        "Cloud & DevOps"
+      ],
+      "skills": [
+        "Linux",
+        "Backups",
+        "Disaster recovery",
+        "AWS"
+      ],
+      "minBudgetPaisa": 26000000,
+      "availability": "Available",
+      "bio": "DR plans and restore drills."
+    },
+    {
+      "id": "evalp-44",
+      "displayName": "Arslan Chaudhry",
+      "headline": "CI/CD and Docker consultant",
+      "categories": [
+        "Cloud & DevOps",
+        "Web & Full-Stack"
+      ],
+      "skills": [
+        "GitHub Actions",
+        "Docker",
+        "Node.js"
+      ],
+      "minBudgetPaisa": 9000000,
+      "availability": "Available",
+      "bio": "Pipelines for small Node.js teams."
+    },
+    {
+      "id": "evalp-45",
+      "displayName": "Nida Farhan",
+      "headline": "Manual QA tester",
+      "categories": [
+        "QA & Security"
+      ],
+      "skills": [
+        "Manual testing",
+        "Test plans",
+        "Regression testing"
+      ],
+      "minBudgetPaisa": 5000000,
+      "availability": "Available",
+      "bio": "Regression passes for web apps."
+    },
+    {
+      "id": "evalp-46",
+      "displayName": "Owais Latif",
+      "headline": "Penetration tester",
+      "categories": [
+        "QA & Security"
+      ],
+      "skills": [
+        "OWASP",
+        "Burp Suite",
+        "Penetration testing"
+      ],
+      "minBudgetPaisa": 15000000,
+      "availability": "Available",
+      "bio": "Authorised web penetration tests with fix reports."
+    },
+    {
+      "id": "evalp-47",
+      "displayName": "Samina Bashir",
+      "headline": "Test automation engineer",
+      "categories": [
+        "QA & Security"
+      ],
+      "skills": [
+        "Playwright",
+        "Cypress",
+        "API testing",
+        "CI"
+      ],
+      "minBudgetPaisa": 12000000,
+      "availability": "Available",
+      "bio": "Browser E2E and API test suites."
+    },
+    {
+      "id": "evalp-48",
+      "displayName": "Yasir Hameed",
+      "headline": "Mobile security reviewer",
+      "categories": [
+        "QA & Security",
+        "Mobile Apps"
+      ],
+      "skills": [
+        "Mobile security",
+        "OWASP",
+        "Android",
+        "Frida"
+      ],
+      "minBudgetPaisa": 20000000,
+      "availability": "Available",
+      "bio": "Static and dynamic Android app reviews."
+    },
+    {
+      "id": "evalp-49",
+      "displayName": "Erum Naveed",
+      "headline": "API test automation engineer",
+      "categories": [
+        "QA & Security"
+      ],
+      "skills": [
+        "API testing",
+        "Postman",
+        "CI"
+      ],
+      "minBudgetPaisa": 8000000,
+      "availability": "Limited",
+      "bio": "Automated API suites wired into CI."
+    },
+    {
+      "id": "evalp-50",
+      "displayName": "Fahad Sultan",
+      "headline": "Security engineer",
+      "categories": [
+        "QA & Security",
+        "Cloud & DevOps"
+      ],
+      "skills": [
+        "OWASP",
+        "Penetration testing",
+        "AWS",
+        "Security"
+      ],
+      "minBudgetPaisa": 30000000,
+      "availability": "Available",
+      "bio": "Cloud and web security assessments."
+    }
+  ]
+}

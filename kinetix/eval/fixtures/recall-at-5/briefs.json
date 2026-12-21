@@ -1,0 +1,458 @@
+{
+  "set": "recall-at-5",
+  "version": 1,
+  "reviewInstructions": "HITL (plan Q33): every label in this file was DRAFTED BY THE AGENT and is only a candidate. For each fixture, read `input`, correct `label` wherever you disagree, then set `labeledBy` to your name (for example \"owner:hamzah\") and `reviewedAt` to the review date (YYYY-MM-DD). Do not change `id`. A fixture with labeledBy \"agent-draft\" or reviewedAt null counts as unreviewed; `make ai-eval` reports the count and no run can pass (or promote a config) until every label is reviewed. `notes` explains the agent's reasoning and may be deleted. recall@5 (NFR-REL-09, scored after #18 lands): `label.relevantProfileIds` lists the evaluation profiles (profiles.json) a good matcher should rank in its top 5. recall@5 = |top-5 ∩ relevant| / min(5, |relevant|), averaged over briefs; target 0.80. These profiles are evaluation-only and separate from the demo seed.",
+  "fixtures": [
+    {
+      "id": "recall-clinic-booking",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (3 found). Category alone was not required.",
+      "input": {
+        "title": "Clinic booking website",
+        "category": "Web & Full-Stack",
+        "requiredSkills": [
+          "Next.js",
+          "PostgreSQL"
+        ],
+        "goals": "Patients book appointments online with reminders.",
+        "deliverables": "Booking site and receptionist dashboard.",
+        "budgetPaisa": 30000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-01",
+          "evalp-07",
+          "evalp-30"
+        ]
+      }
+    },
+    {
+      "id": "recall-school-portal",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "School fee portal",
+        "category": "Web & Full-Stack",
+        "requiredSkills": [
+          "Laravel",
+          "MySQL"
+        ],
+        "goals": "Parents download fee vouchers.",
+        "deliverables": "Parent portal and staff dashboard.",
+        "budgetPaisa": 25000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-02"
+        ]
+      }
+    },
+    {
+      "id": "recall-saas-billing",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Multi-tenant SaaS billing",
+        "category": "Web & Full-Stack",
+        "requiredSkills": [
+          "Next.js",
+          "Stripe"
+        ],
+        "goals": "Tenant workspaces with subscription billing.",
+        "deliverables": "Billing, roles and audit log.",
+        "budgetPaisa": 70000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-07"
+        ]
+      }
+    },
+    {
+      "id": "recall-react-frontend",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (3 found). Category alone was not required.",
+      "input": {
+        "title": "React dashboard front end",
+        "category": "Web & Full-Stack",
+        "requiredSkills": [
+          "React",
+          "TypeScript"
+        ],
+        "goals": "Rebuild an analytics dashboard UI.",
+        "deliverables": "React front end wired to an existing API.",
+        "budgetPaisa": 20000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-01",
+          "evalp-03",
+          "evalp-12"
+        ]
+      }
+    },
+    {
+      "id": "recall-food-app",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (2 found). Category alone was not required.",
+      "input": {
+        "title": "Restaurant ordering app",
+        "category": "Mobile Apps",
+        "requiredSkills": [
+          "Flutter",
+          "Firebase"
+        ],
+        "goals": "Customers order food from the nearest branch.",
+        "deliverables": "Android and iOS app with branch tablet screen.",
+        "budgetPaisa": 40000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-09",
+          "evalp-13"
+        ]
+      }
+    },
+    {
+      "id": "recall-field-sales",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (3 found). Category alone was not required.",
+      "input": {
+        "title": "Offline field sales app",
+        "category": "Mobile Apps",
+        "requiredSkills": [
+          "Kotlin",
+          "Offline sync"
+        ],
+        "goals": "Reps take orders offline.",
+        "deliverables": "Android app and supervisor view.",
+        "budgetPaisa": 43000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-10",
+          "evalp-14",
+          "evalp-32"
+        ]
+      }
+    },
+    {
+      "id": "recall-telehealth",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Telehealth consult app",
+        "category": "Mobile Apps",
+        "requiredSkills": [
+          "Flutter",
+          "WebRTC"
+        ],
+        "goals": "Video consults and e-prescriptions.",
+        "deliverables": "Patient app and doctor console.",
+        "budgetPaisa": 60000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-13"
+        ]
+      }
+    },
+    {
+      "id": "recall-support-bot",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (2 found). Category alone was not required.",
+      "input": {
+        "title": "Grounded support chatbot",
+        "category": "AI & Data",
+        "requiredSkills": [
+          "Python",
+          "LLM",
+          "Retrieval"
+        ],
+        "goals": "Answer FAQs from the help centre.",
+        "deliverables": "Chat widget and retrieval service.",
+        "budgetPaisa": 47000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-17",
+          "evalp-21"
+        ]
+      }
+    },
+    {
+      "id": "recall-forecasting",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Sales forecasting model",
+        "category": "AI & Data",
+        "requiredSkills": [
+          "Python",
+          "Forecasting"
+        ],
+        "goals": "Weekly demand forecast per store.",
+        "deliverables": "Model and weekly report pipeline.",
+        "budgetPaisa": 36000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-16"
+        ]
+      }
+    },
+    {
+      "id": "recall-warehouse",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Data warehouse and dashboards",
+        "category": "AI & Data",
+        "requiredSkills": [
+          "dbt",
+          "SQL"
+        ],
+        "goals": "Executive dashboards from POS data.",
+        "deliverables": "ELT, warehouse and dashboards.",
+        "budgetPaisa": 90000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-18"
+        ]
+      }
+    },
+    {
+      "id": "recall-invoice-ocr",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Invoice extraction service",
+        "category": "AI & Data",
+        "requiredSkills": [
+          "Python",
+          "OCR"
+        ],
+        "goals": "Extract invoice fields with review.",
+        "deliverables": "OCR service and review screen.",
+        "budgetPaisa": 58000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-20"
+        ]
+      }
+    },
+    {
+      "id": "recall-brand-refresh",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Brand refresh",
+        "category": "Design & Product",
+        "requiredSkills": [
+          "Brand identity",
+          "Logo design"
+        ],
+        "goals": "Refine logo and brand guide.",
+        "deliverables": "Logo pack and guide.",
+        "budgetPaisa": 18000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-23"
+        ]
+      }
+    },
+    {
+      "id": "recall-design-system",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (2 found). Category alone was not required.",
+      "input": {
+        "title": "Figma design system",
+        "category": "Design & Product",
+        "requiredSkills": [
+          "Figma",
+          "Design systems"
+        ],
+        "goals": "Reusable components and tokens.",
+        "deliverables": "Component library and docs.",
+        "budgetPaisa": 41000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-24",
+          "evalp-25"
+        ]
+      }
+    },
+    {
+      "id": "recall-pharmacy-pos",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Multi-branch pharmacy POS",
+        "category": "E-Commerce & POS",
+        "requiredSkills": [
+          "Offline sync",
+          "Inventory"
+        ],
+        "goals": "Offline POS with stock transfers.",
+        "deliverables": "POS app and head-office dashboard.",
+        "budgetPaisa": 52000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-32"
+        ]
+      }
+    },
+    {
+      "id": "recall-marketplace",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Vendor marketplace with payouts",
+        "category": "E-Commerce & POS",
+        "requiredSkills": [
+          "Payments",
+          "Marketplace payouts"
+        ],
+        "goals": "Multi-vendor sales with commissions.",
+        "deliverables": "Marketplace and payout engine.",
+        "budgetPaisa": 68000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-31"
+        ]
+      }
+    },
+    {
+      "id": "recall-payment-links",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Payment link integration",
+        "category": "FinTech & Payments",
+        "requiredSkills": [
+          "Payments",
+          "Webhooks"
+        ],
+        "goals": "Payment links and webhooks for a store.",
+        "deliverables": "Integration and reconciliation report.",
+        "budgetPaisa": 38000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-34"
+        ]
+      }
+    },
+    {
+      "id": "recall-wallet-ledger",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Wallet ledger",
+        "category": "FinTech & Payments",
+        "requiredSkills": [
+          "Reconciliation",
+          "PostgreSQL"
+        ],
+        "goals": "Top-ups, payments and daily reconciliation.",
+        "deliverables": "Ledger service and reports.",
+        "budgetPaisa": 52000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-35"
+        ]
+      }
+    },
+    {
+      "id": "recall-ci-pipeline",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (2 found). Category alone was not required.",
+      "input": {
+        "title": "CI/CD pipeline setup",
+        "category": "Cloud & DevOps",
+        "requiredSkills": [
+          "GitHub Actions",
+          "Docker"
+        ],
+        "goals": "Automated tests and deployments.",
+        "deliverables": "Workflows and runbook.",
+        "budgetPaisa": 22000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-39",
+          "evalp-44"
+        ]
+      }
+    },
+    {
+      "id": "recall-k8s-migration",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Kubernetes migration",
+        "category": "Cloud & DevOps",
+        "requiredSkills": [
+          "Kubernetes",
+          "Docker"
+        ],
+        "goals": "Move three services to managed Kubernetes.",
+        "deliverables": "Charts, pipelines and runbook.",
+        "budgetPaisa": 39000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-40"
+        ]
+      }
+    },
+    {
+      "id": "recall-pentest",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Candidate label: available or limited evaluation profiles that declare every required skill and whose minimum budget fits (1 found). Category alone was not required.",
+      "input": {
+        "title": "Web penetration test",
+        "category": "QA & Security",
+        "requiredSkills": [
+          "OWASP",
+          "Penetration testing"
+        ],
+        "goals": "Authorised test of our own app.",
+        "deliverables": "Findings report and retest.",
+        "budgetPaisa": 28000000
+      },
+      "label": {
+        "relevantProfileIds": [
+          "evalp-46"
+        ]
+      }
+    }
+  ]
+}

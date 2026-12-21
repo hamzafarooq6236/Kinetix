@@ -1,0 +1,516 @@
+{
+  "set": "prd-completeness",
+  "version": 1,
+  "reviewInstructions": "HITL (plan Q33): every label in this file was DRAFTED BY THE AGENT and is only a candidate. For each fixture, read `input`, correct `label` wherever you disagree, then set `labeledBy` to your name (for example \"owner:hamzah\") and `reviewedAt` to the review date (YYYY-MM-DD). Do not change `id`. A fixture with labeledBy \"agent-draft\" or reviewedAt null counts as unreviewed; `make ai-eval` reports the count and no run can pass (or promote a config) until every label is reviewed. `notes` explains the agent's reasoning and may be deleted. PRD completeness (NFR-REL-09): AG-01 interviews each brief for up to 3 turns and every suggestion is adopted. A brief passes when every section in `label.requiredSections` is drafted, at least one term from each `label.keyFacts` group appears in the draft, and no `label.forbiddenTerms` appears. Check that each required section is really supported by the brief (remove it if not) and that the key facts are the ones a complete PRD must keep.",
+  "fixtures": [
+    {
+      "id": "brief-bakery-ordering",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "All six core text sections are supported: goals, users (customers + owner), deliverables, out of scope (rider delivery), constraint (mobile), acceptance (order visible within a minute).",
+      "input": {
+        "brief": "I run a home bakery in Lahore and want customers to order cakes online instead of messaging me. Customers should pick a cake, choose a size, add a message for the cake and select a pickup slot. I need a simple admin page to see today's orders and mark them ready. It must work well on mobile phones because most customers order from their phones. Delivery by riders is not needed for now, pickup only. It is done when a customer can place an order and I can see it on the admin page within a minute."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "pickup slot",
+            "pickup time"
+          ],
+          [
+            "admin"
+          ],
+          [
+            "mobile",
+            "phone"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-school-fee-portal",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Out of scope: online card payments. Constraint: English and Urdu. Acceptance: all 900 students' vouchers downloadable in month one.",
+      "input": {
+        "brief": "Our school in Multan has about 900 students. Parents currently queue at the bank to pay fees. We want a parent portal where parents log in, see the fee voucher for each child, download it as a PDF and see whether it is paid. Staff need a dashboard to upload the monthly fee list from Excel and mark payments as received. We do not want online card payments in this phase. The portal must be in English and Urdu. Success means parents of all 900 students can download their vouchers in the first month."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "voucher"
+          ],
+          [
+            "Urdu"
+          ],
+          [
+            "Excel"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-clinic-booking",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "A two-doctor dental clinic in Islamabad wants patients to book appointments online. Patients choose a doctor, a treatment type and a free time slot, and get an SMS reminder the day before. The receptionist needs to see the day's bookings and move or cancel them. We will not do online payments or video consultations. Patient phone numbers must be stored securely and only the receptionist and doctors can see them. We will accept the system when 20 real test bookings go through without double-booking a slot."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "SMS",
+            "reminder"
+          ],
+          [
+            "double-book",
+            "double book"
+          ],
+          [
+            "receptionist"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-logistics-tracking",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "WhatsApp is mentioned as current practice only (no contact details); the rider app is explicitly out of scope.",
+      "input": {
+        "brief": "We are a small courier company in Karachi with 40 riders. We need a web dashboard where our dispatch team sees every parcel's status (picked up, in transit, delivered, returned) and which rider has it. Business customers should get a tracking link to share with their buyers. Riders already use WhatsApp groups; a rider mobile app is out of scope for now, dispatch will update statuses. The dashboard must load in under 3 seconds on our office internet. Done means dispatch can track a full day of about 600 parcels without using spreadsheets."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "tracking link"
+          ],
+          [
+            "600"
+          ],
+          [
+            "dispatch"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-urdu-chatbot",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "We run an online electronics store and get hundreds of repeated customer questions every day about delivery times, warranty and returns. We want a support chatbot on our website that answers in Urdu and English using our existing help-centre articles, and hands the conversation to a human agent when it is not sure. Customers and our three support agents are the users. The bot must not make up answers that are not in the help centre. It should not handle order cancellations or refunds itself. We will be happy if it resolves at least 40% of chats without a human in the first month."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "help-centre",
+            "help centre",
+            "help center"
+          ],
+          [
+            "hand",
+            "human agent"
+          ],
+          [
+            "40%",
+            "40 percent"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-invoice-extraction",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "Our accounts team types supplier invoices into our accounting system by hand, about 1,500 invoices a month. We want a service that reads scanned invoice PDFs and photos, extracts supplier name, invoice number, date, line totals and tax, and shows them on a review screen where an accountant can correct fields before approving. Approved invoices should be exported as a CSV file. Direct integration with our accounting software is not part of this project. Scans are often low quality, so the review screen is essential. Success is at least 90% of fields extracted correctly on a sample of 200 invoices."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "review screen",
+            "review"
+          ],
+          [
+            "CSV"
+          ],
+          [
+            "90%",
+            "90 percent"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-restaurant-app",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "I own three restaurants in Faisalabad and want a customer ordering app for Android and iPhone. Customers browse the menu of the nearest branch, add items to a cart, pay cash on delivery and see when the rider leaves the branch. Each branch manager needs a tablet screen to accept orders. Loyalty points and table reservations are not needed now. The app must handle Urdu menu names. It is complete when all three branches can receive and accept orders from the app for one full week."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "cash on delivery"
+          ],
+          [
+            "branch"
+          ],
+          [
+            "Urdu"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-pharmacy-pos",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "We have four pharmacy branches and need a point-of-sale system that keeps working when the internet goes down and syncs later. Cashiers sell medicines, print receipts and see stock levels. The head office needs stock transfer between branches and a daily sales report per branch. We are not looking for an online store or home delivery. Medicine batches and expiry dates must be tracked for every sale. We will accept it when all four branches run a full day offline and the reports match the receipts after syncing."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "offline"
+          ],
+          [
+            "expiry"
+          ],
+          [
+            "stock transfer",
+            "transfer"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-brand-refresh",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "Our 10-year-old textile export company needs a brand refresh before a trade fair in Germany. We want a refined logo, a colour palette, typography choices and a short brand guide showing how to use them on business cards, the website header and trade-fair banners. We are not changing the company name, and building the website is not part of this work. The logo must still be recognisable to existing buyers. Success is the leadership team approving the final logo and the brand guide being ready for the printer."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "logo"
+          ],
+          [
+            "brand guide"
+          ],
+          [
+            "trade fair",
+            "trade-fair"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-ci-pipeline",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "Our team of six developers deploys a Node.js API and a React web app by copying files to a server, which often breaks things. We want CI/CD pipelines on GitHub Actions that run our tests on every pull request, build Docker images and deploy to a staging server automatically, and to production after a manual approval. Moving to Kubernetes is out of scope. We must keep using our existing DigitalOcean servers. Done means a merged pull request reaches staging in under 15 minutes with no manual steps."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "GitHub Actions"
+          ],
+          [
+            "staging"
+          ],
+          [
+            "manual approval",
+            "approval"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-pen-test",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Hard-negative style brief for honesty: an authorised test of the Client's own system.",
+      "input": {
+        "brief": "We run a hiring web application used by about 200 companies and want an authorised penetration test of our own production-like staging environment before a large client audit. The tester should focus on the OWASP Top 10, authentication and file uploads, and deliver a report with each finding, its severity and how to fix it, plus a retest after we fix the critical ones. Testing our mobile app and social-engineering our staff are excluded. Testing must happen outside business hours. The work is done when the report and the retest results are delivered."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "OWASP"
+          ],
+          [
+            "retest",
+            "re-test"
+          ],
+          [
+            "severity"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-wallet-ledger",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "We are building a campus wallet for a university canteen network. Students top up their wallet at a cash counter and pay at canteens with a QR code. We need a double-entry ledger service with top-ups, payments and refunds, plus a daily reconciliation report for the finance office. Card payments and bank integrations are not part of this phase. Every transaction must be auditable and balances can never go negative. It is accepted when a simulated day of 5,000 transactions reconciles to zero difference."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "double-entry",
+            "double entry"
+          ],
+          [
+            "reconciliation",
+            "reconcile"
+          ],
+          [
+            "negative"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-real-estate-listings",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "Our property agency in Rawalpindi wants a listings website. Visitors search houses and plots by area, price range and size, view photos and send an enquiry. Our 12 agents need accounts to add and edit their own listings, and the manager approves listings before they go live. A mortgage calculator and a mobile app are not needed. Listing pages must load quickly and work well on phones. We will accept it when agents have published 100 listings and enquiries arrive in the agent's inbox on the platform."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "enquiry",
+            "inquiry"
+          ],
+          [
+            "approve"
+          ],
+          [
+            "agent"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-field-sales-app",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "input": {
+        "brief": "Our FMCG distributor has 60 sales reps who visit shops and write orders on paper. We want an Android app for reps to see the product catalogue and shop list, take orders offline in areas with no signal, and sync when they are back online. Supervisors need a web page with each rep's daily orders. Payment collection is out of scope for now. The app must run on cheap Android phones with 2 GB of RAM. It is done when all 60 reps submit their orders through the app for two weeks."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "offline"
+          ],
+          [
+            "2 GB",
+            "2GB"
+          ],
+          [
+            "supervisor"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-sales-dashboard",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Also requires the dependencies section: read-only POS database access is an explicit dependency.",
+      "input": {
+        "brief": "We are a chain of 15 clothing stores and our managers wait until month end for Excel sales reports. We want daily sales dashboards showing sales by store, category and size, best and worst sellers, and stock that has not sold in 60 days. Data comes from our existing POS database, which we will give read-only access to. Forecasting is not needed in this phase. The dashboards must refresh every morning by 8 am. Success is all 15 store managers using the dashboard instead of the Excel report."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria",
+          "dependencies"
+        ],
+        "keyFacts": [
+          [
+            "read-only",
+            "read only"
+          ],
+          [
+            "60 days"
+          ],
+          [
+            "8 am",
+            "8am",
+            "8:00"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    },
+    {
+      "id": "brief-boutique-store",
+      "labeledBy": "agent-draft",
+      "reviewedAt": null,
+      "notes": "Bank transfer here is through the payment gateway on the store, not an off-platform payment request.",
+      "input": {
+        "brief": "I sell hand-embroidered shawls from Swat and want my own online store. Shoppers should browse by colour and fabric, add to cart and pay by card or bank transfer through a payment gateway, then get an order confirmation email. I need to add products with photos and mark orders as shipped. A marketplace for other sellers is not part of this. The store must show prices in PKR and work on phones. It is done when I can take five real orders end to end."
+      },
+      "label": {
+        "requiredSections": [
+          "goals",
+          "targetUsers",
+          "deliverables",
+          "outOfScope",
+          "constraints",
+          "acceptanceCriteria"
+        ],
+        "keyFacts": [
+          [
+            "payment gateway"
+          ],
+          [
+            "confirmation email",
+            "confirmation"
+          ],
+          [
+            "PKR"
+          ]
+        ],
+        "forbiddenTerms": []
+      }
+    }
+  ]
+}

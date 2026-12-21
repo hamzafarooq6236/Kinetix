@@ -368,3 +368,27 @@ describe("AI evaluation suite rules (Ticket #21 / NFR-REL-09, Q31, Q33)", () => 
     ).toThrow();
   });
 });
+
+describe("Frozen AI evaluation fixture files (Ticket #21 / Q33)", () => {
+  it("parse, meet the minimum sizes, and never mark an agent-drafted label as reviewed", async () => {
+    const { loadAllAiEvalFixtureSets, loadRecallAt5Fixtures } = await import("@/server/infra/ai-eval-fixtures");
+    const sets = await loadAllAiEvalFixtureSets();
+    const counts = Object.fromEntries(sets.map((s) => [s.setId, s.review]));
+    expect(counts["prd-completeness"]?.total).toBeGreaterThanOrEqual(15);
+    for (const id of ["cap01-agreement", "cap02-agreement", "cap07-agreement"] as const) {
+      expect(counts[id]?.total).toBeGreaterThanOrEqual(15);
+    }
+    for (const set of sets) {
+      expect(set.sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(set.file.fixtures.every((f) => f.labeledBy && "reviewedAt" in f)).toBe(true);
+      // HITL: an agent draft can never carry a review date; only the owner sets reviewedAt.
+      const drafts = set.file.fixtures.filter((f) => f.labeledBy === "agent-draft");
+      expect(drafts.every((f) => f.reviewedAt === null)).toBe(true);
+      expect(set.review.reviewed + set.review.unreviewed).toBe(set.file.fixtures.length);
+    }
+    const recall = await loadRecallAt5Fixtures();
+    expect(recall.briefs.fixtures.length).toBeGreaterThanOrEqual(20);
+    expect(recall.profiles.profiles.length).toBeGreaterThanOrEqual(50);
+    expect(recall.briefs.fixtures.filter((f) => f.labeledBy === "agent-draft").every((f) => f.reviewedAt === null)).toBe(true);
+  });
+});

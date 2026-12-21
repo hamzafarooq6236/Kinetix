@@ -1,5 +1,6 @@
 import "server-only";
 import { NextResponse } from "next/server";
+import { AiAdminServiceError } from "@/server/ai-admin-service";
 import { AuditServiceError } from "@/server/audit-service";
 import { authErrorResponse } from "@/server/auth/http";
 
@@ -37,7 +38,7 @@ export function parseAuditQueryParams(url: URL): ParsedAuditQueryParams {
 }
 
 export function adminErrorResponse(error: unknown): NextResponse {
-  if (error instanceof AuditServiceError) {
+  if (error instanceof AuditServiceError || error instanceof AiAdminServiceError) {
     return NextResponse.json(
       {
         error: {

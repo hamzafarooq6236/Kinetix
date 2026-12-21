@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, ClipboardCheck, ScrollText } from "lucide-react";
+import { Activity, ClipboardCheck, Cpu, ScrollText } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
 const NAV_ITEMS = [
@@ -10,6 +10,11 @@ const NAV_ITEMS = [
     href: "/admin/queue",
     label: "Queue",
     icon: ClipboardCheck,
+  },
+  {
+    href: "/admin/ai",
+    label: "AI",
+    icon: Cpu,
   },
   {
     href: "/admin/audit",

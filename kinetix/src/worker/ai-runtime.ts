@@ -32,6 +32,7 @@ import {
   completeScopeScribeTurnForJob,
   failScopeScribeTurnForJob,
 } from "../server/infra/scopescribe-turn-store";
+import { finalizeScreeningForAiJob } from "../server/infra/screening-store";
 import { isEmbeddingJobData, processEmbeddingJob } from "./embedding-runtime";
 
 /**
@@ -117,6 +118,8 @@ async function failJob(
   });
   if (functionId === "CAP-01") {
     await finalizeClarityAssessmentForJob(jobId);
+  } else if (functionId === "CAP-07") {
+    await finalizeScreeningForAiJob(jobId, { now: ctx.now });
   }
   await finalizeBudgetAssessmentFromAiJob(jobId);
   await failScopeScribeTurnForJob({ jobId, errorCode: code, errorMessage: message });
@@ -210,6 +213,8 @@ export async function processAiJob(
       await finalizeClarityAssessmentForJob(jobId);
     } else if (row.functionId === "CAP-02") {
       await finalizeBudgetAssessmentFromAiJob(jobId);
+    } else if (row.functionId === "CAP-07") {
+      await finalizeScreeningForAiJob(jobId, { now: ctx.now });
     } else if (row.functionId === "AG-01") {
       const parsedOutput = ag01TurnDefinition.outputSchema.safeParse(result.output);
       if (parsedOutput.success) {

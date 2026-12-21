@@ -692,3 +692,50 @@ model ScopeScribeSuggestion {
   @@unique([turnId, position])
   @@index([projectId, status])
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Ticket #16 — PRD publication & CAP-07 screening (Module 2, R09–R12).
+// Additive block; no edits to models above.
+// Migration: 20261222160000_publication_cap07
+// - `projectId`, `prdVersionId`, `aiJobId`, `configVersionId`, and `reviewerId`
+//   are plain indexed columns (no Prisma relations back to existing models) so
+//   this block stays strictly additive.
+// - Single Published PrdVersion per project is enforced by the partial unique
+//   index `PrdVersion_one_published` (Ticket #12) and per-project advisory locks.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum ScreeningOutcome {
+  Pending
+  Clear
+  Held
+  PendingRetry
+  AdminCleared
+  AdminKeptHeld
+}
+
+model PrdScreening {
+  id                 String           @id @default(cuid())
+  projectId          String
+  prdVersionId       String
+  prdVersionNumber   Int
+  aiJobId            String?          @unique
+  configVersionId    String?
+  outcome            ScreeningOutcome @default(Pending)
+  riskScore          Int?
+  confidence         Float?
+  deterministicFlags Json             @default("[]")
+  reasonCategories   String[]         @default([])
+  summary            String?
+  reviewerId         String?
+  reviewReason       String?
+  reviewedAt         DateTime?
+  publishedAt        DateTime?
+  errorCode          String?
+  errorMessage       String?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@index([projectId, createdAt])
+  @@index([prdVersionId])
+  @@index([outcome, createdAt])
+}

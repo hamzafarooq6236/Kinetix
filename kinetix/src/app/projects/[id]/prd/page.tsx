@@ -1,11 +1,13 @@
 import { notFound, redirect } from "next/navigation";
 import { BudgetRealismIndicator } from "@/components/scopescribe/budget-realism-indicator";
+import { PublicationBanner } from "@/components/scopescribe/publication-banner";
 import { ScopeScribeRail } from "@/components/scopescribe/scopescribe-rail";
 import { ScopeScribeStudio } from "@/components/scopescribe/scopescribe-studio";
 import { getCurrentSession } from "@/server/auth-service";
 import { getBudgetRealism } from "@/server/budget-realism-service";
 import { getPrdReadiness } from "@/server/clarity-service";
 import { verifyCanCreateOrPublishPrd } from "@/server/onboarding-service";
+import { getProjectPublicationState } from "@/server/publication-service";
 import { getScopeScribeConversation } from "@/server/scopescribe-chat-service";
 import { ScopingServiceError, getProjectStudio } from "@/server/scoping-service";
 
@@ -39,11 +41,12 @@ export default async function ProjectPrdPage({
     }
     throw error;
   }
-  const [gate, initialBudgetRealism, readiness, conversation] = await Promise.all([
+  const [gate, initialBudgetRealism, readiness, conversation, initialPublication] = await Promise.all([
     verifyCanCreateOrPublishPrd(accountId),
     getBudgetRealism(id, { accountId }),
     getPrdReadiness(id, { accountId }),
     getScopeScribeConversation(accountId, studio.project.id),
+    getProjectPublicationState(id, { accountId }),
   ]);
 
   return (
@@ -52,6 +55,13 @@ export default async function ProjectPrdPage({
       initialReadiness={readiness}
       canEdit={gate.allowed}
       lockedReason={gate.allowed ? null : gate.message}
+      banner={
+        <PublicationBanner
+          projectId={studio.project.id}
+          initialPublication={initialPublication}
+          canEdit={gate.allowed}
+        />
+      }
       indicators={
         <BudgetRealismIndicator
           projectId={id}

@@ -87,7 +87,7 @@ export function SignInForm({ nextPath }: SignInFormProps) {
   const hasError = Boolean(errorMessage);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form method="post" onSubmit={handleSubmit} className="space-y-5" noValidate>
       <div className="space-y-1.5">
         <label
           htmlFor="signin-email"

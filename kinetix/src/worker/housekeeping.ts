@@ -1,5 +1,6 @@
 import { DeleteObjectCommand } from "@aws-sdk/client-s3";
 import type { Queue } from "bullmq";
+import { enqueueProfileEmbeddingRefresh } from "../server/infra/ai-queue";
 import { db } from "../server/infra/db";
 import { getS3Client } from "../server/infra/storage";
 import { getUtcStartOfDay } from "../server/rules/verification";
@@ -124,6 +125,8 @@ export async function runCredentialExpirySweep(
 
     if (transitioned) {
       expiredIds.push(item.id);
+      // Ticket #17: expired certificates leave the holistic profile text → asynchronous refresh.
+      await enqueueProfileEmbeddingRefresh(item.accountId).catch(() => {});
     }
   }
 

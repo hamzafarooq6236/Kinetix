@@ -3,6 +3,7 @@ import { BudgetRealismIndicator } from "@/components/scopescribe/budget-realism-
 import { ScopeScribeStudio } from "@/components/scopescribe/scopescribe-studio";
 import { getCurrentSession } from "@/server/auth-service";
 import { getBudgetRealism } from "@/server/budget-realism-service";
+import { getPrdReadiness } from "@/server/clarity-service";
 import { verifyCanCreateOrPublishPrd } from "@/server/onboarding-service";
 import { ScopingServiceError, getProjectStudio } from "@/server/scoping-service";
 
@@ -36,14 +37,16 @@ export default async function ProjectPrdPage({
     }
     throw error;
   }
-  const [gate, initialBudgetRealism] = await Promise.all([
+  const [gate, initialBudgetRealism, readiness] = await Promise.all([
     verifyCanCreateOrPublishPrd(accountId),
     getBudgetRealism(id, { accountId }),
+    getPrdReadiness(id, { accountId }),
   ]);
 
   return (
     <ScopeScribeStudio
       initialStudio={studio}
+      initialReadiness={readiness}
       canEdit={gate.allowed}
       lockedReason={gate.allowed ? null : gate.message}
       indicators={

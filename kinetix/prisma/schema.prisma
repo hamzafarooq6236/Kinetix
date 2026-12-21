@@ -575,3 +575,51 @@ model PrdBudgetAssessment {
   @@index([projectId, draftRevision])
 }
 
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Ticket #14 — CAP-01 scope clarity & readiness assessments (Module 2).
+// Additive block; no edits to models above.
+// Migration: 20261222140000_cap01_clarity
+// - `projectId`, `prdVersionId`, `aiJobId`, and `configVersionId` are plain
+//   indexed columns (no Prisma relations to Project/PrdVersion/AiJob) so this
+//   block merges cleanly alongside parallel Module 2 tickets (#13, #15, #16).
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum PrdClarityStatus {
+  Pending
+  Completed
+  Failed
+}
+
+model PrdClarityAssessment {
+  id               String           @id @default(cuid())
+  projectId        String
+  draftRevision    Int
+  contentHash      String
+  prdVersionId     String?
+  aiJobId          String?          @unique
+  configVersionId  String?
+  configVersion    Int?
+  model            String?
+  status           PrdClarityStatus @default(Pending)
+  clarityScore     Int?
+  clearCount       Int              @default(0)
+  coreClearCount   Int              @default(0)
+  gatePassed       Boolean          @default(false)
+  creepRiskScore   Float?
+  confidence       Float?
+  needsHumanReview Boolean          @default(false)
+  errorCode        String?
+  errorMessage     String?
+  items            Json
+  creepFlags       Json
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([projectId, createdAt])
+  @@index([projectId, draftRevision])
+  @@index([projectId, prdVersionId])
+  @@index([projectId, contentHash])
+}
+

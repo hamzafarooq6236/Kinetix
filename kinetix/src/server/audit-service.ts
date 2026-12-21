@@ -12,6 +12,7 @@ import {
   validateAuditLimit,
   validateAuditPurpose,
 } from "@/server/rules/audit";
+import { MATCHING_AUDIT_ACTIONS } from "@/server/rules/matching";
 
 export const AUDIT_ACTIONS = {
   ADMIN_PROVISIONED: "ADMIN_PROVISIONED",
@@ -32,6 +33,7 @@ export const AUDIT_ACTIONS = {
   PRD_SCREENING_RETRY_PENDING: "PRD_SCREENING_RETRY_PENDING",
   PRD_SCREENING_DECIDED: "PRD_SCREENING_DECIDED",
   PRD_FORKED_FROM_HELD: "PRD_FORKED_FROM_HELD",
+  ...MATCHING_AUDIT_ACTIONS,
 } as const;
 
 export type AuditActionName = (typeof AUDIT_ACTIONS)[keyof typeof AUDIT_ACTIONS];

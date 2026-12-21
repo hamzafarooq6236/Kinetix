@@ -16,6 +16,7 @@ import {
   type AiQueueJobData,
   type AiQueuePayload,
   type EmbeddingJobData,
+  type MatchRunJobData,
 } from "../server/infra/ai-queue";
 import { finalizeBudgetAssessmentFromAiJob } from "../server/infra/budget-realism-repository";
 import {
@@ -34,6 +35,8 @@ import {
 } from "../server/infra/scopescribe-turn-store";
 import { finalizeScreeningForAiJob } from "../server/infra/screening-store";
 import { isEmbeddingJobData, processEmbeddingJob } from "./embedding-runtime";
+import { finalizeMatchExplanationForJob } from "../server/infra/match-store";
+import { isMatchRunJobData, processMatchRunJob } from "./matching-runtime";
 
 /**
  * Dedicated BullMQ AI worker (concurrency 2). Each attempt is aborted after 30 s (or the remaining
@@ -118,6 +121,8 @@ async function failJob(
   });
   if (functionId === "CAP-01") {
     await finalizeClarityAssessmentForJob(jobId);
+  } else if (functionId === "CAP-03") {
+    await finalizeMatchExplanationForJob(jobId);
   } else if (functionId === "CAP-07") {
     await finalizeScreeningForAiJob(jobId, { now: ctx.now });
   }
@@ -213,6 +218,8 @@ export async function processAiJob(
       await finalizeClarityAssessmentForJob(jobId);
     } else if (row.functionId === "CAP-02") {
       await finalizeBudgetAssessmentFromAiJob(jobId);
+    } else if (row.functionId === "CAP-03") {
+      await finalizeMatchExplanationForJob(jobId);
     } else if (row.functionId === "CAP-07") {
       await finalizeScreeningForAiJob(jobId, { now: ctx.now });
     } else if (row.functionId === "AG-01") {
@@ -284,8 +291,15 @@ export function createAiWorker(options: AiWorkerOptions): Worker<AiQueuePayload>
   return new Worker<AiQueuePayload>(
     AI_QUEUE_NAME,
     (job, _token, signal) =>
-      // Embedding refreshes (Ticket #17) share this queue so concurrency 2 caps every provider call.
-      isEmbeddingJobData(job.data)
+      // Embedding refreshes (Ticket #17) and AG-02 match runs (Ticket #18) share this queue so
+      // concurrency 2 caps every provider call.
+      isMatchRunJobData(job.data)
+        ? processMatchRunJob(
+            { provider: ctx.provider, now: ctx.now, attemptTimeoutMs: ctx.attemptTimeoutMs },
+            job as Job<MatchRunJobData>,
+            signal,
+          )
+        : isEmbeddingJobData(job.data)
         ? processEmbeddingJob(
             { provider: ctx.provider, now: ctx.now, attemptTimeoutMs: ctx.attemptTimeoutMs },
             job as Job<EmbeddingJobData>,

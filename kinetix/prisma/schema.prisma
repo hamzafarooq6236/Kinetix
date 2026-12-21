@@ -739,3 +739,164 @@ model PrdScreening {
   @@index([prdVersionId])
   @@index([outcome, createdAt])
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Ticket #18 — AG-02 matching, CAP-03 explanations, priority invitations and the
+// Talent Dossier (Module 3, SRS R07 / R14 / FR-079). Additive block; no edits above.
+// Migration: 20261222180000_matching_dossier
+// - One versioned MatchRun per publication or explicit Client re-run (`runNumber` is
+//   per-project monotonic). Candidates store the exact R14 factor breakdown; scores are
+//   computed by code and never by CAP-03 (which only writes `explanation`).
+// - PriorityInvitation is unique per (projectId, accountId): re-runs never re-send or
+//   withdraw an invitation, and rejected candidates are never invited.
+// - `projectId`, `prdVersionId`, `accountId`, `requestedById` and `explanationJobId` are
+//   plain indexed columns (no relations back to existing models) so this block stays additive.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum MatchRunTrigger {
+  Publication
+  Rerun
+}
+
+enum MatchRunStatus {
+  Queued
+  Running
+  Completed
+  Failed
+}
+
+enum MatchExplanationStatus {
+  NotRequested
+  Pending
+  Completed
+  Failed
+}
+
+enum MatchDecisionKind {
+  Shortlisted
+  Rejected
+}
+
+enum InvitationKind {
+  Priority
+  Manual
+}
+
+enum InvitationStatus {
+  Sent
+  Acknowledged
+  Declined
+}
+
+model MatchRun {
+  id                     String                 @id @default(cuid())
+  projectId              String
+  prdVersionId           String
+  prdVersionNumber       Int
+  runNumber              Int
+  trigger                MatchRunTrigger
+  status                 MatchRunStatus         @default(Queued)
+  requestedById          String?
+  formulaVersion         String
+  embeddingModel         String?
+  poolCount              Int                    @default(0)
+  eligibleCount          Int                    @default(0)
+  candidateCount         Int                    @default(0)
+  exclusions             Json                   @default("{}")
+  invitedCount           Int                    @default(0)
+  explanationStatus      MatchExplanationStatus @default(NotRequested)
+  explanationJobId       String?                @unique
+  explanationConfidence  Float?
+  explanationNeedsReview Boolean                @default(false)
+  explanationErrorCode   String?
+  errorCode              String?
+  errorMessage           String?
+  startedAt              DateTime?
+  completedAt            DateTime?
+  createdAt              DateTime               @default(now())
+  updatedAt              DateTime               @updatedAt
+
+  candidates  MatchCandidate[]
+  invitations PriorityInvitation[]
+
+  @@unique([projectId, runNumber])
+  @@index([projectId, createdAt])
+  @@index([prdVersionId, trigger])
+  @@index([status, createdAt])
+}
+
+model MatchCandidate {
+  id                      String   @id @default(cuid())
+  matchRunId              String
+  accountId               String
+  rank                    Int
+  total                   Float
+  relevance               Float
+  verification            Float
+  reputation              Float
+  availability            Float
+  budgetFit               Float
+  reputationIsDefault     Boolean
+  budgetFitIsDefault      Boolean
+  // Approved, unexpired credentials whose skills overlap the required/matched skills.
+  relevantCredentialCount Int      @default(0)
+  skillMatches            Json
+  explanation             String?
+  createdAt               DateTime @default(now())
+
+  matchRun MatchRun @relation(fields: [matchRunId], references: [id], onDelete: Cascade)
+
+  @@unique([matchRunId, accountId])
+  @@unique([matchRunId, rank])
+  @@index([accountId])
+}
+
+// The Client's current shortlist/reject decision per candidate and project.
+model MatchDecision {
+  projectId String
+  accountId String
+  decision  MatchDecisionKind
+  feedback  String?
+  decidedAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@id([projectId, accountId])
+}
+
+// Append-only log of Client shortlist / reject / invite feedback (informs later reviewed config changes).
+model MatchFeedback {
+  id         String   @id @default(cuid())
+  projectId  String
+  matchRunId String?
+  accountId  String
+  actorId    String
+  action     String
+  feedback   String?
+  createdAt  DateTime @default(now())
+
+  @@index([projectId, createdAt])
+  @@index([accountId])
+}
+
+model PriorityInvitation {
+  id            String           @id @default(cuid())
+  projectId     String
+  prdVersionId  String
+  matchRunId    String
+  accountId     String
+  kind          InvitationKind
+  creditExempt  Boolean
+  rank          Int?
+  status        InvitationStatus @default(Sent)
+  sentAt        DateTime         @default(now())
+  respondedAt   DateTime?
+  declineReason String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  matchRun MatchRun @relation(fields: [matchRunId], references: [id], onDelete: Restrict)
+
+  @@unique([projectId, accountId])
+  @@index([accountId, status])
+  @@index([matchRunId])
+}

@@ -34,7 +34,16 @@ export interface PrdEmbeddingJobData {
 }
 
 export type EmbeddingJobData = ProfileEmbeddingJobData | PrdEmbeddingJobData;
-export type AiQueuePayload = AiQueueJobData | EmbeddingJobData;
+
+/** AG-02 matching run (Ticket #18): ranks eligible Freelancers for one MatchRun row. */
+export const MATCH_RUN_JOB = "match-run";
+
+export interface MatchRunJobData {
+  kind: "match";
+  matchRunId: string;
+}
+
+export type AiQueuePayload = AiQueueJobData | EmbeddingJobData | MatchRunJobData;
 
 const globalForAiQueue = globalThis as typeof globalThis & {
   __kinetixAiQueue?: { prefix: string; queue: Queue<AiQueuePayload> };
@@ -82,6 +91,12 @@ export async function enqueuePrdEmbeddingRefresh(data: Omit<PrdEmbeddingJobData,
   await getAiQueue().add(EMBED_PRD_JOB, payload, {
     deduplication: { id: `embed-prd-${data.prdVersionId}`, keepLastIfActive: true },
   });
+}
+
+/** Queues one AG-02 MatchRun; the BullMQ job id is derived from the run id, so re-queueing is idempotent. */
+export async function enqueueMatchRun(matchRunId: string): Promise<void> {
+  const data: MatchRunJobData = { kind: "match", matchRunId };
+  await getAiQueue().add(MATCH_RUN_JOB, data, { jobId: `match-${matchRunId}` });
 }
 
 export async function closeAiQueue(): Promise<void> {

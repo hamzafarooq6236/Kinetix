@@ -5,6 +5,7 @@ import { ConfirmEmailTemplate } from "./templates/confirm-email";
 import { ConfirmEmailChangeTemplate } from "./templates/confirm-email-change";
 import { EmailChangeAlertTemplate } from "./templates/email-change-alert";
 import { PasswordResetNoticeTemplate } from "./templates/password-reset-notice";
+import { ProjectInvitationTemplate } from "./templates/project-invitation";
 import { ResetPasswordTemplate } from "./templates/reset-password";
 import {
   type ScreeningDecisionEmailOutcome,
@@ -324,6 +325,51 @@ export async function sendScreeningDecisionEmail(
     idempotencyKey: `screening-decision-${input.screeningId}-${input.decision.toLowerCase()}`,
     headers: {
       "X-Kinetix-Purpose": "ScreeningDecision",
+    },
+  });
+}
+
+export interface SendProjectInvitationEmailInput {
+  to: string;
+  displayName: string;
+  invitationId: string;
+  projectTitle: string;
+  kind: "Priority" | "Manual";
+  creditExempt: boolean;
+  rank: number | null;
+  actionUrl: string;
+}
+
+/** Ticket #18: priority (top-5, credit-exempt) and Client-initiated project invitations. */
+export async function sendProjectInvitationEmail(
+  input: SendProjectInvitationEmailInput,
+  transport: EmailTransport = getEmailTransport(),
+): Promise<EmailSendResult> {
+  const element = ProjectInvitationTemplate({
+    displayName: input.displayName,
+    projectTitle: input.projectTitle,
+    kind: input.kind,
+    creditExempt: input.creditExempt,
+    rank: input.rank,
+    actionUrl: input.actionUrl,
+  });
+
+  const [html, text] = await Promise.all([
+    render(element),
+    render(element, { plainText: true }),
+  ]);
+
+  return transport.send({
+    to: input.to,
+    subject:
+      input.kind === "Priority"
+        ? `Priority invitation: ${input.projectTitle}`
+        : `You were invited to ${input.projectTitle} on Kinetix`,
+    html,
+    text,
+    idempotencyKey: `project-invitation-${input.invitationId}`,
+    headers: {
+      "X-Kinetix-Purpose": "ProjectInvitation",
     },
   });
 }

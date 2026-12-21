@@ -27,11 +27,11 @@ export function CopyPassportLink({ publicPath }: CopyPassportLinkProps) {
   }
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="flex flex-col items-start gap-1 sm:items-end">
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
+        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
       >
         {copied ? (
           <>
@@ -45,6 +45,9 @@ export function CopyPassportLink({ publicPath }: CopyPassportLinkProps) {
           </>
         )}
       </button>
+      <span role="status" className="sr-only">
+        {copied ? "Public Passport link copied to clipboard" : ""}
+      </span>
       {copyError ? (
         <span role="alert" className="text-[11px] text-[var(--color-fail)]">
           {copyError}

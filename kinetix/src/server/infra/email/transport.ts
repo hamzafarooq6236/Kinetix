@@ -1,4 +1,4 @@
-import "server-only";
+// No `server-only`: imported by the BullMQ worker for budget alerts.
 import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { getEnv } from "@/server/infra/env";

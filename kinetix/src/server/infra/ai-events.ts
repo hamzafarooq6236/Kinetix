@@ -32,6 +32,15 @@ function sequenceKey(prefix: string, jobId: string): string {
   return `${prefix}:ai:job:${jobId}:seq`;
 }
 
+/** Fan-in channel for the Admin live job monitor (every job's lifecycle events, never token chunks). */
+export function aiMonitorChannel(prefix: string): string {
+  return `${prefix}:ai:monitor`;
+}
+
+export function isMonitorAiJobEvent(event: AiJobEventPayload): boolean {
+  return event.type !== "token";
+}
+
 export function isTerminalAiJobEvent(event: AiJobEventPayload): boolean {
   return event.type === "completed" || event.type === "failed" || event.type === "budget_exhausted";
 }
@@ -45,13 +54,14 @@ export async function publishAiJobEvent(
   const seq = await redis.incr(sequenceKey(prefix, jobId));
   const event: AiJobEvent = { ...payload, seq, jobId, at: new Date().toISOString() };
   const serialized = JSON.stringify(event);
-  await redis
+  const tx = redis
     .multi()
     .rpush(eventLogKey(prefix, jobId), serialized)
     .expire(eventLogKey(prefix, jobId), AI_JOB_EVENT_LOG_TTL_SECONDS)
     .expire(sequenceKey(prefix, jobId), AI_JOB_EVENT_LOG_TTL_SECONDS)
-    .publish(aiJobChannel(prefix, jobId), serialized)
-    .exec();
+    .publish(aiJobChannel(prefix, jobId), serialized);
+  if (isMonitorAiJobEvent(payload)) tx.publish(aiMonitorChannel(prefix), serialized);
+  await tx.exec();
   return event;
 }
 
@@ -74,8 +84,22 @@ export async function subscribeAiJobEvents(
   jobId: string,
   onEvent: (event: AiJobEvent) => void,
 ): Promise<AiJobEventSubscription> {
+  return subscribeChannel(aiJobChannel(prefix, jobId), onEvent);
+}
+
+/** Subscribes to every job's lifecycle events (Admin live job monitor). */
+export async function subscribeAiMonitorEvents(
+  prefix: string,
+  onEvent: (event: AiJobEvent) => void,
+): Promise<AiJobEventSubscription> {
+  return subscribeChannel(aiMonitorChannel(prefix), onEvent);
+}
+
+async function subscribeChannel(
+  channel: string,
+  onEvent: (event: AiJobEvent) => void,
+): Promise<AiJobEventSubscription> {
   const subscriber = createWorkerConnection();
-  const channel = aiJobChannel(prefix, jobId);
   subscriber.on("message", (incoming: string, message: string) => {
     if (incoming !== channel) return;
     try {

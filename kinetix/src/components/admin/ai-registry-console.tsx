@@ -135,10 +135,10 @@ function JobMonitor() {
   return (
     <section
       aria-labelledby="ai-monitor-heading"
-      className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]"
+      className="min-w-0 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-hairline)] px-5 py-4 sm:px-6">
-        <div className="flex items-center gap-2 text-[var(--color-rail)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-hairline)] px-4 py-4 sm:px-6">
+        <div className="flex items-center gap-2 text-[var(--color-ink)]">
           <Radio className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
           <h2 id="ai-monitor-heading" className="text-base font-medium">
             Live AI jobs
@@ -165,20 +165,25 @@ function JobMonitor() {
         {MONITOR_STATUSES.map((status) => (
           <div key={status} className="bg-[var(--color-surface)] px-4 py-3">
             <dt className="text-xs text-[var(--color-muted)]">{STATUS_LABEL[status]}</dt>
-            <dd className="mt-0.5 text-lg font-medium tabular-nums text-[var(--color-rail)]">
+            <dd className="mt-0.5 text-lg font-medium tabular-nums text-[var(--color-ink)]">
               {counts[status] ?? 0}
             </dd>
           </div>
         ))}
       </dl>
-      <p className="px-5 pt-3 text-xs text-[var(--color-muted)] sm:px-6">Counts cover jobs created this month.</p>
+      <p className="px-4 pt-3 text-xs text-[var(--color-muted)] sm:px-6">Counts cover jobs created this month.</p>
 
       {jobs.length === 0 ? (
-        <p className="px-5 py-8 text-center text-sm text-[var(--color-muted)] sm:px-6">
+        <p className="px-4 py-8 text-center text-sm text-[var(--color-muted)] sm:px-6">
           No AI jobs yet. New jobs appear here as soon as they are queued.
         </p>
       ) : (
-        <div className="mt-2 overflow-x-auto">
+        <div
+          role="region"
+          aria-label="Recent AI jobs table"
+          tabIndex={0}
+          className="mt-2 overflow-x-auto focus-visible:outline-offset-[-3px]"
+        >
           <table className="w-full min-w-[640px] border-collapse text-left text-sm">
             <caption className="sr-only">Most recently updated AI jobs</caption>
             <thead>
@@ -195,7 +200,7 @@ function JobMonitor() {
               {jobs.map((job) => (
                 <tr key={job.id} className="align-top">
                   <td className="px-4 py-2.5">
-                    <span className="font-medium text-[var(--color-rail)]">{job.functionId}</span>
+                    <span className="font-medium text-[var(--color-ink)]">{job.functionId}</span>
                     <span className="block text-xs text-[var(--color-muted)]">{job.functionName}</span>
                   </td>
                   <td className="px-4 py-2.5">
@@ -250,13 +255,13 @@ function MetricsGrid({ fn, period }: { fn: AiRegistryFunctionView; period: strin
   ];
   return (
     <div>
-      <h3 className="text-sm font-medium text-[var(--color-rail)]">Usage in {period}</h3>
-      <dl className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <h3 className="text-sm font-medium text-[var(--color-ink)]">Usage in {period}</h3>
+      <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-4 border-y border-[var(--color-hairline)] py-4 min-[400px]:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
-          <div key={item.label} className="rounded-lg border border-[var(--color-hairline)] px-3.5 py-3">
+          <div key={item.label} className="min-w-0">
             <dt className="text-xs text-[var(--color-muted)]">{item.label}</dt>
-            <dd className="mt-0.5 text-lg font-medium tabular-nums text-[var(--color-rail)]">{item.value}</dd>
-            <dd className="text-xs text-[var(--color-muted)]">{item.hint}</dd>
+            <dd className="mt-0.5 text-lg font-medium tabular-nums text-[var(--color-ink)]">{item.value}</dd>
+            <dd className="text-xs break-words text-[var(--color-muted)]">{item.hint}</dd>
           </div>
         ))}
       </dl>
@@ -333,12 +338,12 @@ function ConfigEditor({
   }
 
   const fieldClass =
-    "mt-1 w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none disabled:cursor-not-allowed disabled:bg-[var(--color-canvas)] disabled:text-[var(--color-muted)]";
+    "mt-1 min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] sm:text-sm disabled:cursor-not-allowed disabled:border-[var(--color-line-strong)] disabled:bg-[var(--color-canvas)] disabled:text-[var(--color-slate)]";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-sm font-medium text-[var(--color-rail)]">
+        <h3 className="text-sm font-medium text-[var(--color-ink)]">
           Configuration · version {fn.config.version}
         </h3>
         <span className="text-xs text-[var(--color-muted)]">
@@ -356,7 +361,7 @@ function ConfigEditor({
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_180px]">
         <div>
-          <label htmlFor={`ai-model-${fn.id}`} className="block text-xs font-medium text-[var(--color-muted)]">
+          <label htmlFor={`ai-model-${fn.id}`} className="block text-xs font-medium text-[var(--color-ink)]">
             Model
           </label>
           <input
@@ -368,10 +373,10 @@ function ConfigEditor({
             spellCheck={false}
             className={fieldClass}
           />
-          <p className="mt-1 text-xs text-[var(--color-muted)]">.env default: {fn.envModel}</p>
+          <p className="mt-1 text-xs break-all text-[var(--color-muted)]">.env default: {fn.envModel}</p>
         </div>
         <div>
-          <label htmlFor={`ai-threshold-${fn.id}`} className="block text-xs font-medium text-[var(--color-muted)]">
+          <label htmlFor={`ai-threshold-${fn.id}`} className="block text-xs font-medium text-[var(--color-ink)]">
             Confidence threshold
           </label>
           <input
@@ -394,7 +399,7 @@ function ConfigEditor({
       </div>
 
       <div>
-        <label htmlFor={`ai-instructions-${fn.id}`} className="block text-xs font-medium text-[var(--color-muted)]">
+        <label htmlFor={`ai-instructions-${fn.id}`} className="block text-xs font-medium text-[var(--color-ink)]">
           Instructions (prompt)
         </label>
         <textarea
@@ -443,7 +448,7 @@ function ConfigEditor({
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Save className="h-4 w-4" aria-hidden="true" />
           <span>{saving ? "Saving version…" : `Save as version ${fn.config.version + 1}`}</span>
@@ -476,7 +481,7 @@ function VersionHistory({ functionId }: { functionId: string }) {
 
   return (
     <div>
-      <h3 className="flex items-center gap-2 text-sm font-medium text-[var(--color-rail)]">
+      <h3 className="flex items-center gap-2 text-sm font-medium text-[var(--color-ink)]">
         <History className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
         Version history
       </h3>
@@ -485,11 +490,11 @@ function VersionHistory({ functionId }: { functionId: string }) {
       ) : versions === null ? (
         <p className="mt-2 text-sm text-[var(--color-muted)]">Loading versions…</p>
       ) : (
-        <ol className="mt-2 divide-y divide-[var(--color-hairline)] rounded-lg border border-[var(--color-hairline)]">
+        <ol className="mt-2 divide-y divide-[var(--color-hairline)] border-y border-[var(--color-hairline)]">
           {versions.map((v) => (
-            <li key={v.id} className="px-3.5 py-2.5 text-sm">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="font-medium text-[var(--color-rail)]">
+            <li key={v.id} className="py-2.5 text-sm">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <span className="min-w-0 font-medium break-words text-[var(--color-ink)]">
                   v{v.version} · {v.model} · threshold {v.threshold.toFixed(2)}
                 </span>
                 <span className="text-xs text-[var(--color-muted)]">{formatTime(v.createdAt)}</span>
@@ -547,16 +552,23 @@ export function AiRegistryConsole({ initialRegistry, reasonMinLength }: AiRegist
     <>
       <aside
         aria-label="AI function registry"
-        className="w-full shrink-0 border-b border-[var(--color-hairline)] bg-[var(--color-surface)] p-4 sm:p-5 md:w-[268px] md:border-r md:border-b-0 md:p-6"
+        className="w-full shrink-0 border-b border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-4 md:sticky md:top-0 md:h-screen md:w-[268px] md:overflow-y-auto md:border-r md:border-b-0 md:py-5 md:pr-4 md:pl-5"
       >
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="whitespace-nowrap text-sm font-medium text-[var(--color-rail)]">
+          <h2 className="whitespace-nowrap text-[15px] font-medium text-[var(--color-ink)] tabular-nums">
             AI registry {live}/{total}
           </h2>
           <span className="whitespace-nowrap text-xs text-[var(--color-muted)]">Live now</span>
         </div>
 
-        <div aria-hidden="true" className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-track)] md:hidden">
+        <div
+          role="progressbar"
+          aria-label="AI functions live in this increment"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={threadPercent}
+          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-track)] md:hidden"
+        >
           <div className="h-full rounded-full" style={{ width: `${threadPercent}%`, backgroundImage: SILK }} />
         </div>
 
@@ -571,7 +583,7 @@ export function AiRegistryConsole({ initialRegistry, reasonMinLength }: AiRegist
               setSelectedId(e.target.value);
               setNotice(null);
             }}
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)]"
+            className="mt-1 min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] sm:text-sm"
           >
             {registry.functions.map((fn) => (
               <option key={fn.id} value={fn.id}>
@@ -582,71 +594,77 @@ export function AiRegistryConsole({ initialRegistry, reasonMinLength }: AiRegist
           </select>
         </div>
 
-        <ol className="relative mt-5 hidden space-y-1 md:block">
+        <div className="relative mt-5 hidden md:block">
           <span aria-hidden="true" className="absolute top-3 bottom-3 left-[7px] w-[3px] rounded-full bg-[var(--color-track)]" />
           <span
             aria-hidden="true"
             className="absolute top-3 left-[7px] w-[3px] rounded-full"
             style={{ height: `calc(${threadPercent}% - 12px)`, backgroundImage: SILK_VERTICAL }}
           />
-          {registry.functions.map((fn, index) => {
-            const isSelected = fn.id === selected.id;
-            const firstLater = !fn.live && (index === 0 || registry.functions[index - 1]?.live);
-            return (
-              <li key={fn.id} className="relative">
-                {firstLater ? (
-                  <p className="mt-3 mb-1 pl-6 text-[11px] font-medium tracking-[0.12em] text-[var(--color-muted)] uppercase">
-                    Increment 2
-                  </p>
-                ) : null}
-                <button
-                  type="button"
-                  aria-current={isSelected ? "true" : undefined}
-                  onClick={() => {
-                    setSelectedId(fn.id);
-                    setNotice(null);
-                  }}
-                  className={`relative flex w-full items-start gap-3 rounded-lg py-2 pr-2.5 pl-6 text-left transition-colors hover:bg-[var(--color-canvas)] ${
-                    isSelected ? "bg-[var(--color-accent-soft)] hover:bg-[var(--color-accent-soft)]" : ""
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`absolute top-3 left-[2px] h-3.5 w-3.5 rounded-full border-2 ${
-                      fn.live
-                        ? "border-[var(--color-accent)] bg-[var(--color-accent)]"
-                        : "border-[var(--color-line-strong)] bg-white"
+          <ol aria-label="Registered AI functions" className="relative space-y-1">
+            {registry.functions.map((fn, index) => {
+              const isSelected = fn.id === selected.id;
+              const firstLater = !fn.live && (index === 0 || registry.functions[index - 1]?.live);
+              return (
+                <li key={fn.id} className="relative">
+                  {firstLater ? (
+                    <p className="mt-3 mb-1 pl-6 text-xs font-medium text-[var(--color-muted)]">
+                      Increment 2
+                    </p>
+                  ) : null}
+                  <button
+                    type="button"
+                    aria-current={isSelected ? "true" : undefined}
+                    onClick={() => {
+                      setSelectedId(fn.id);
+                      setNotice(null);
+                    }}
+                    className={`relative flex min-h-[44px] w-full items-start gap-3 rounded-lg py-2 pr-2.5 pl-6 text-left transition-colors hover:bg-[var(--color-canvas)] ${
+                      isSelected ? "bg-[var(--color-accent-soft)] hover:bg-[var(--color-accent-soft)]" : ""
                     }`}
-                  />
-                  <span className="min-w-0">
-                    <span className="block text-sm font-medium text-[var(--color-ink)]">
-                      {fn.id} · {fn.name}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-3 left-[2px] h-3.5 w-3.5 rounded-full border-2 ${
+                        fn.live
+                          ? "border-[var(--color-accent)] bg-[var(--color-accent)]"
+                          : "border-[var(--color-line-strong)] bg-white"
+                      }`}
+                    />
+                    <span className="min-w-0">
+                      <span className={`block text-[13px] leading-snug text-[var(--color-ink)] ${isSelected ? "font-medium" : "font-normal"}`}>
+                        {fn.id} · {fn.name}
+                      </span>
+                      <span className="block truncate text-xs text-[var(--color-muted)]">
+                        {fn.live ? `Live · v${fn.config.version} · ${fn.config.model}` : "Increment 2 · not runnable"}
+                      </span>
+                      {fn.drift ? (
+                        <span className="mt-0.5 block text-xs font-medium text-[var(--color-warn)]">Differs from .env</span>
+                      ) : null}
                     </span>
-                    <span className="block truncate text-xs text-[var(--color-muted)]">
-                      {fn.live ? `Live · v${fn.config.version} · ${fn.config.model}` : "Increment 2 · not runnable"}
-                    </span>
-                    {fn.drift ? (
-                      <span className="mt-0.5 block text-xs font-medium text-[var(--color-warn)]">Differs from .env</span>
-                    ) : null}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </aside>
 
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
-        <div className="mx-auto max-w-5xl space-y-6">
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline)] pb-5">
-            <div>
-              <p className="text-xs font-medium tracking-[0.14em] text-[var(--color-accent)] uppercase">
-                Admin Control Tower
+      <main
+        id="admin-main"
+        tabIndex={-1}
+        className="min-w-0 flex-1 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom,0px))] sm:px-7 sm:pt-7 md:pb-8"
+      >
+        <div className="mx-auto max-w-5xl space-y-5">
+          <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-b border-[var(--color-hairline)] pb-4">
+            <div className="min-w-0">
+              <h1 className="text-2xl font-medium tracking-tight text-[var(--color-ink)]">AI registry</h1>
+              <p className="mt-1 text-sm text-[var(--color-muted)]">
+                Twelve registered functions, their monthly budget and the live job monitor.
               </p>
-              <h1 className="mt-1 text-2xl font-medium tracking-tight text-[var(--color-rail)]">AI registry</h1>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-muted)]">
-              <Cpu className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-slate)]">
+              <Cpu className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
               <span>Every change is a new audited version</span>
             </div>
           </header>
@@ -654,7 +672,7 @@ export function AiRegistryConsole({ initialRegistry, reasonMinLength }: AiRegist
           {registry.drift.length > 0 ? (
             <div
               role="status"
-              className="flex items-start gap-3 rounded-xl border border-[#f0d9a8] bg-[var(--color-warn-surface)] px-4 py-3.5 text-sm text-[var(--color-warn)]"
+              className="flex items-start gap-3 rounded-xl border border-[var(--color-warn-line)] bg-[var(--color-warn-surface)] px-4 py-3.5 text-sm text-[var(--color-warn)]"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <div className="min-w-0">
@@ -679,10 +697,10 @@ export function AiRegistryConsole({ initialRegistry, reasonMinLength }: AiRegist
 
           <section
             aria-labelledby="ai-budget-heading"
-            className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-5 sm:p-6"
+            className="min-w-0 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-4 sm:p-6"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 id="ai-budget-heading" className="text-base font-medium text-[var(--color-rail)]">
+              <h2 id="ai-budget-heading" className="text-base font-medium text-[var(--color-ink)]">
                 Monthly token budget · {budget.periodMonth}
               </h2>
               <span className={`inline-flex rounded-md px-2 py-0.5 text-xs font-medium ${budgetTone.chip}`}>
@@ -690,7 +708,7 @@ export function AiRegistryConsole({ initialRegistry, reasonMinLength }: AiRegist
               </span>
             </div>
             <p className="mt-2 text-sm text-[var(--color-ink)]">
-              <span className="text-lg font-medium tabular-nums text-[var(--color-rail)]">{formatTokens(budget.used)}</span>{" "}
+              <span className="text-lg font-medium tabular-nums text-[var(--color-ink)]">{formatTokens(budget.used)}</span>{" "}
               of {formatTokens(budget.budget)} tokens used ({budgetPercent}%)
             </p>
             <div
@@ -717,11 +735,11 @@ export function AiRegistryConsole({ initialRegistry, reasonMinLength }: AiRegist
 
           <section
             aria-labelledby="ai-function-heading"
-            className="space-y-6 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-5 sm:p-6"
+            className="min-w-0 space-y-6 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-4 sm:p-6"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 id="ai-function-heading" className="text-lg font-medium text-[var(--color-rail)]">
+                <h2 id="ai-function-heading" className="text-lg font-medium text-[var(--color-ink)]">
                   {selected.id} · {selected.name}
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--color-muted)]">

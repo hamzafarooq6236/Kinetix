@@ -217,17 +217,21 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
     <>
       <aside
         aria-label="Audit access gate"
-        className="w-full shrink-0 border-b border-[var(--color-hairline)] bg-[var(--color-surface)] p-5 md:w-[268px] md:border-r md:border-b-0 md:p-6"
+        className="w-full shrink-0 border-b border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-4 md:sticky md:top-0 md:h-screen md:w-[268px] md:overflow-y-auto md:border-r md:border-b-0 md:py-5 md:pr-4 md:pl-5"
       >
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-sm font-medium text-[var(--color-rail)]">
-            Audit Gate {completedSteps}/{gateSteps.length}
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-[15px] font-medium text-[var(--color-ink)] tabular-nums">
+            Audit gate {completedSteps}/{gateSteps.length}
           </h2>
           <span className="text-xs text-[var(--color-muted)]">Append-only</span>
         </div>
 
         <div
-          aria-hidden="true"
+          role="progressbar"
+          aria-label="Audit access gate"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progressPercent}
           className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-track)] md:hidden"
         >
           <div
@@ -240,7 +244,7 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
           />
         </div>
 
-        <ol className="relative mt-5 hidden space-y-3 md:block">
+        <div className="relative mt-5 hidden md:block">
           <span
             aria-hidden="true"
             className="absolute top-3 bottom-3 left-[7px] w-[3px] rounded-full bg-[var(--color-track)]"
@@ -254,65 +258,80 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                 "linear-gradient(180deg, #7fd8d0 0%, #c9b8f0 55%, #5b4fd6 100%)",
             }}
           />
-          {gateSteps.map((step, index) => {
-            const isCurrent =
-              !step.done && gateSteps.slice(0, index).every((prev) => prev.done);
-            return (
-              <li
-                key={step.label}
-                className={`relative flex items-start gap-3 rounded-lg py-2 pr-2.5 pl-6 ${
-                  isCurrent ? "bg-[var(--color-accent-soft)]" : ""
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-3 left-[2px] h-3.5 w-3.5 rounded-full border-2 ${
-                    step.done
-                      ? "border-[var(--color-accent)] bg-[var(--color-accent)]"
-                      : "border-[#d7d9e3] bg-white"
+          <ol aria-label="Audit access steps" className="relative space-y-3">
+            {gateSteps.map((step, index) => {
+              const isCurrent =
+                !step.done && gateSteps.slice(0, index).every((prev) => prev.done);
+              return (
+                <li
+                  key={step.label}
+                  aria-current={isCurrent ? "step" : undefined}
+                  className={`relative flex items-start gap-3 rounded-lg py-2 pr-2.5 pl-6 ${
+                    isCurrent ? "bg-[var(--color-accent-soft)]" : ""
                   }`}
-                />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-[var(--color-ink)]">
-                    {step.label}
-                  </p>
-                  <p className="truncate text-xs text-[var(--color-muted)]">
-                    {step.detail}
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-3 left-[2px] h-3.5 w-3.5 rounded-full border-2 ${
+                      step.done
+                        ? "border-[var(--color-accent)] bg-[var(--color-accent)]"
+                        : "border-[var(--color-line-strong)] bg-white"
+                    }`}
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-[var(--color-ink)]">
+                      {step.label}
+                    </p>
+                    <p className="truncate text-xs text-[var(--color-muted)]">
+                      <span className="sr-only">{step.done ? "Done: " : "Open: "}</span>
+                      {step.detail}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </aside>
 
-      <main className="flex-1 px-5 py-6 sm:px-8 sm:py-8">
-        <div className="mx-auto max-w-5xl space-y-6">
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-hairline)] pb-5">
-            <div>
-              <p className="text-xs font-medium tracking-[0.14em] text-[var(--color-accent)] uppercase">
-                Admin Control Tower
-              </p>
-              <h1 className="mt-1 text-2xl font-medium tracking-tight text-[var(--color-rail)]">
+      <main
+        id="admin-main"
+        tabIndex={-1}
+        className="min-w-0 flex-1 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom,0px))] sm:px-7 sm:pt-7 md:pb-8"
+      >
+        <div className="mx-auto max-w-5xl space-y-5">
+          <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-b border-[var(--color-hairline)] pb-4">
+            <div className="min-w-0">
+              <h1 className="text-2xl font-medium tracking-tight text-[var(--color-ink)]">
                 Append-only audit log
               </h1>
+              <p className="mt-1 text-sm text-[var(--color-muted)]">
+                State a purpose, then view or export. Every inspection is itself recorded.
+              </p>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-muted)]">
-              <Lock className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-slate)]">
+              <Lock className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
               <span>UPDATE &amp; DELETE blocked at DB trigger</span>
             </div>
           </header>
 
-          <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6">
+          <section
+            aria-label="Audit query"
+            className="min-w-0 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] p-4 sm:p-6"
+          >
             <form onSubmit={handleInspect} className="space-y-4" noValidate>
               <div>
                 <label
                   htmlFor="audit-purpose"
                   className="block text-sm font-medium text-[var(--color-ink)]"
                 >
-                  Audit purpose <span className="text-[var(--color-fail)]">*</span>
+                  Audit purpose{" "}
+                  <span aria-hidden="true" className="text-[var(--color-fail)]">
+                    *
+                  </span>
+                  <span className="sr-only">(required)</span>
                 </label>
-                <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+                <p id="audit-purpose-hint" className="mt-0.5 text-xs text-[var(--color-muted)]">
                   Required before viewing or exporting events (minimum 5
                   characters). Every view and CSV export records a new audit
                   event with this purpose.
@@ -326,16 +345,17 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                   maxLength={500}
                   value={purpose}
                   onChange={(e) => setPurpose(e.target.value)}
+                  aria-describedby="audit-purpose-hint"
                   placeholder="e.g. Investigating admin provisioning and verification review activity"
-                  className="mt-2 w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] focus:outline-none"
+                  className="mt-2 min-h-[44px] w-full rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] sm:text-sm"
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(2,minmax(0,1fr))_repeat(2,minmax(0,1.2fr))_minmax(0,0.7fr)]">
                 <div>
                   <label
                     htmlFor="audit-action"
-                    className="block text-xs font-medium text-[var(--color-muted)]"
+                    className="block text-xs font-medium text-[var(--color-ink)]"
                   >
                     Action filter
                   </label>
@@ -346,14 +366,14 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                     value={action}
                     onChange={(e) => setAction(e.target.value)}
                     placeholder="ADMIN_PROVISIONED"
-                    className="mt-1 w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full min-w-0 rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] sm:text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="audit-target-type"
-                    className="block text-xs font-medium text-[var(--color-muted)]"
+                    className="block text-xs font-medium text-[var(--color-ink)]"
                   >
                     Target type
                   </label>
@@ -364,14 +384,14 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                     value={targetType}
                     onChange={(e) => setTargetType(e.target.value)}
                     placeholder="Account"
-                    className="mt-1 w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full min-w-0 rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] sm:text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="audit-from"
-                    className="block text-xs font-medium text-[var(--color-muted)]"
+                    className="block text-xs font-medium text-[var(--color-ink)]"
                   >
                     From
                   </label>
@@ -381,14 +401,14 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                     type="datetime-local"
                     value={from}
                     onChange={(e) => setFrom(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full min-w-0 rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] sm:text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="audit-to"
-                    className="block text-xs font-medium text-[var(--color-muted)]"
+                    className="block text-xs font-medium text-[var(--color-ink)]"
                   >
                     To
                   </label>
@@ -398,14 +418,14 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                     type="datetime-local"
                     value={to}
                     onChange={(e) => setTo(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full min-w-0 rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] sm:text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="audit-limit"
-                    className="block text-xs font-medium text-[var(--color-muted)]"
+                    className="block text-xs font-medium text-[var(--color-ink)]"
                   >
                     Row limit
                   </label>
@@ -417,7 +437,7 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                     max={500}
                     value={limit}
                     onChange={(e) => setLimit(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] focus:border-[var(--color-accent)] focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full min-w-0 rounded-lg border border-[var(--color-field-border)] bg-[var(--color-surface)] px-3 py-2 text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] sm:text-sm"
                   />
                 </div>
               </div>
@@ -425,10 +445,9 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
               {errorMessage ? (
                 <div
                   role="alert"
-                  aria-live="polite"
-                  className="flex items-center gap-2 rounded-lg bg-[var(--color-fail-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fail)]"
+                  className="flex items-start gap-2 rounded-lg border border-[var(--color-fail-line)] bg-[var(--color-fail-surface)] px-3.5 py-2.5 text-sm text-[var(--color-fail)]"
                 >
-                  <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{errorMessage}</span>
                 </div>
               ) : null}
@@ -437,10 +456,10 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex items-center gap-2 rounded-lg bg-[var(--color-ok-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ok)]"
+                  className="flex items-start gap-2 rounded-lg border border-[var(--color-ok-line)] bg-[var(--color-ok-surface)] px-3.5 py-2.5 text-sm text-[var(--color-ok)]"
                 >
-                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{statusMessage}</span>
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 break-words">{statusMessage}</span>
                 </div>
               ) : null}
 
@@ -448,7 +467,7 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                 <button
                   type="submit"
                   disabled={loading || exporting}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                   <span>{loading ? "Loading events…" : "View audit log"}</span>
@@ -458,7 +477,7 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                   type="button"
                   onClick={handleExportCsv}
                   disabled={loading || exporting}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>{exporting ? "Exporting CSV…" : "Export CSV"}</span>
@@ -467,16 +486,21 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
             </form>
           </section>
 
-          <section className="rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-            <div className="flex items-center justify-between border-b border-[var(--color-hairline)] px-6 py-4">
-              <div className="flex items-center gap-2 text-[var(--color-rail)]">
+          <section
+            aria-labelledby="audit-events-heading"
+            className="min-w-0 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-hairline)] px-4 py-4 sm:px-6">
+              <div className="flex items-center gap-2 text-[var(--color-ink)]">
                 <ScrollText
                   className="h-4 w-4 text-[var(--color-accent)]"
                   aria-hidden="true"
                 />
-                <h2 className="text-base font-medium">Audit events</h2>
+                <h2 id="audit-events-heading" className="text-base font-medium">
+                  Audit events
+                </h2>
               </div>
-              <span className="text-xs text-[var(--color-muted)]">
+              <span className="text-xs text-[var(--color-muted)] tabular-nums">
                 {events === null
                   ? "Locked until purpose submitted"
                   : `${events.length} event(s)`}
@@ -484,7 +508,7 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
             </div>
 
             {events === null ? (
-              <div className="px-6 py-10 text-center">
+              <div className="px-4 py-10 text-center sm:px-6">
                 <p className="text-sm font-medium text-[var(--color-ink)]">
                   Audit events are hidden until you state an inspection purpose.
                 </p>
@@ -494,29 +518,37 @@ export function AuditLogViewer({ adminEmail }: AuditLogViewerProps) {
                 </p>
               </div>
             ) : events.length === 0 ? (
-              <div className="px-6 py-10 text-center text-sm text-[var(--color-muted)]">
+              <div className="px-4 py-10 text-center text-sm text-[var(--color-muted)] sm:px-6">
                 No audit events matched the selected filters.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
+              <div
+                role="region"
+                aria-label="Audit events table"
+                tabIndex={0}
+                className="overflow-x-auto focus-visible:outline-offset-[-3px]"
+              >
+                <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+                  <caption className="sr-only">
+                    Audit events matching the stated purpose and filters, newest first
+                  </caption>
                   <thead>
                     <tr className="border-b border-[var(--color-hairline)] bg-[var(--color-canvas)] text-xs font-medium text-[var(--color-muted)]">
-                      <th className="px-4 py-3">Timestamp (UTC)</th>
-                      <th className="px-4 py-3">Action</th>
-                      <th className="px-4 py-3">Target</th>
-                      <th className="px-4 py-3">Actor</th>
-                      <th className="px-4 py-3">Outcome</th>
-                      <th className="px-4 py-3">Reason</th>
+                      <th scope="col" className="px-4 py-3">Timestamp (UTC)</th>
+                      <th scope="col" className="px-4 py-3">Action</th>
+                      <th scope="col" className="px-4 py-3">Target</th>
+                      <th scope="col" className="px-4 py-3">Actor</th>
+                      <th scope="col" className="px-4 py-3">Outcome</th>
+                      <th scope="col" className="px-4 py-3">Reason</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--color-hairline)]">
                     {events.map((evt) => (
                       <tr key={evt.id} className="align-top">
-                        <td className="whitespace-nowrap px-4 py-3 text-xs text-[var(--color-muted)]">
+                        <td className="whitespace-nowrap px-4 py-3 text-xs text-[var(--color-muted)] tabular-nums">
                           {new Date(evt.at).toISOString().replace("T", " ").slice(0, 19)}
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3 font-medium text-[var(--color-rail)]">
+                        <td className="whitespace-nowrap px-4 py-3 font-medium text-[var(--color-ink)]">
                           {evt.action}
                         </td>
                         <td className="whitespace-nowrap px-4 py-3 text-xs text-[var(--color-ink)]">

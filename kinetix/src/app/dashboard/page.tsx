@@ -257,10 +257,13 @@ export default async function DashboardPage() {
                   </div>
 
                   {prdGate.allowed ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-ok-surface)] px-3 py-1 text-xs font-medium text-[var(--color-ok)]">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Draft PRD unlocked
-                    </span>
+                    <Link
+                      href="/projects"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+                    >
+                      <Sparkles className="h-4 w-4" aria-hidden="true" />
+                      Draft PRD
+                    </Link>
                   ) : (
                     <button
                       type="button"

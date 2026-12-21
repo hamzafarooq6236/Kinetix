@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import {
   BadgeCheck,
   ClipboardCheck,
+  FolderKanban,
   LayoutDashboard,
   ScrollText,
   ShieldCheck,
@@ -15,6 +16,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 export type WorkspaceNavKey =
   | "home"
   | "onboarding"
+  | "projects"
   | "verify"
   | "passport"
   | "profile"
@@ -44,6 +46,8 @@ export interface GateSpineShellProps {
   progressPercent: number;
   onStepClick?: (stepIndex: number) => void;
   spineFooter?: ReactNode;
+  /** Widens the work area (e.g. ScopeScribe canvas + a right rail column). */
+  wide?: boolean;
   children: ReactNode;
 }
 
@@ -57,6 +61,7 @@ interface NavItemConfig {
 const MARKETPLACE_NAV_ITEMS: readonly NavItemConfig[] = [
   { key: "home", href: "/dashboard", label: "Home", Icon: LayoutDashboard },
   { key: "onboarding", href: "/onboarding", label: "Setup", Icon: ClipboardCheck },
+  { key: "projects", href: "/projects", label: "Projects", Icon: FolderKanban },
   { key: "verify", href: "/verification", label: "Verify", Icon: ShieldCheck },
   { key: "passport", href: "/passport", label: "Passport", Icon: BadgeCheck },
   { key: "profile", href: "/profile", label: "Profile", Icon: UserCog },
@@ -87,6 +92,7 @@ export function GateSpineShell({
   progressPercent,
   onStepClick,
   spineFooter,
+  wide = false,
   children,
 }: GateSpineShellProps) {
   const clampedPercent = Math.max(0, Math.min(100, Math.round(progressPercent)));
@@ -323,7 +329,7 @@ export function GateSpineShell({
         tabIndex={-1}
         className="min-w-0 flex-1 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom,0px))] sm:px-7 sm:pt-7 md:pb-8"
       >
-        <div className="mx-auto max-w-4xl">{children}</div>
+        <div className={`mx-auto ${wide ? "max-w-[1180px]" : "max-w-4xl"}`}>{children}</div>
       </main>
     </div>
   );

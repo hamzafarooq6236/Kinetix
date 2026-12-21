@@ -27,5 +27,6 @@ export const config = {
     "/verification/:path*",
     "/passport",
     "/admin/:path*",
+    "/projects/:path*",
   ],
 };
